@@ -103,6 +103,7 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
 	protected JComboBox modifieslilacCombo;
 	protected JComboBox modifiesskyCombo;
 	protected JComboBox modifiesleafCombo;
+	protected JComboBox hox4boostCombo;
 	protected JComboBox selfishCombo;
 
 	protected int symmetry=2;
@@ -142,6 +143,7 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
 	protected boolean modifieslilac = false;
 	protected boolean modifiessky = false;
 	protected boolean modifiesleaf = false;
+	protected boolean hox4boost = false;
 	protected boolean selfish = false;
 
 	public LabWindow(MainWindow v, GeneticCode gc) {
@@ -175,7 +177,7 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
             		mainWindow.getVisibleWorld().setClippedGeneticCode(new GeneticCode(genesList, symmetry, hox, mirror, mutationrate, clonerate, homeX, homeY, base1X, base1Y,
             		base2X, base2Y, activity, modifiesmaroon, modifiescream, modifiescrimson, modifiesfallow, modifiesspore, adaptspore, modifiesblack, adaptblack, plague,
             		disperseChildren, generationBattle, siblingBattle, altruist, familial, social, peaceful, passive, clockwise, modifiesdrift, modifiespink, modifieslilac,
-            		modifiessky, modifiesleaf, selfish));
+            		modifiessky, modifiesleaf, hox4boost, selfish));
             	else
             		mainWindow.getVisibleWorld().removeClippedGeneticCode();
             	dispose();
@@ -220,6 +222,7 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
 		modifieslilac = g.getModifieslilac();
 		modifiessky = g.getModifiessky();
 		modifiesleaf = g.getModifiesleaf();
+		hox4boost = g.getHox4boost();
 		selfish = g.getSelfish();
 		mirror = g.getMirror();
 		symmetry = g.getSymmetry();
@@ -843,6 +846,20 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
 			}
 		});
 		generalPanel.add(activityCombo, gridBagConstraints);
+		gridBagConstraints.gridx = 6;
+		gridBagConstraints.gridy = 6;
+		generalPanel.add(new JLabel(Messages.getString("T_HOX4_BOOST"),SwingConstants.CENTER), gridBagConstraints); //$NON-NLS-1$
+		gridBagConstraints.gridx = 7;
+		gridBagConstraints.gridy = 6;
+		hox4boostCombo = new JComboBox(noyesValues);
+		hox4boostCombo.setSelectedIndex(hox4boost==false?0:1);
+		hox4boostCombo.addItemListener(new ItemListener() {
+			public void itemStateChanged(ItemEvent evt) {
+				if (evt.getStateChange() == ItemEvent.SELECTED)
+					hox4boost = hox4boostCombo.getSelectedIndex()==0? false: true;
+			}
+		});
+		generalPanel.add(hox4boostCombo, gridBagConstraints);
 
 		getContentPane().add(generalPanel,BorderLayout.NORTH);
 		genesPanel = new JPanel();
@@ -911,6 +928,7 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
             	modifieslilac = false;
             	modifiessky = false;
             	modifiesleaf = false;
+            	hox4boost = false;
             	selfish = false;
             	mutationLabel.setText(Integer.toString(mutationrate));
             	cloneLabel.setText(Integer.toString(clonerate));
@@ -943,6 +961,7 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
 				plagueCombo.setSelectedIndex(plague==false?0:1);
 				modifiesskyCombo.setSelectedIndex(modifiessky==false?0:1);
 				modifiesleafCombo.setSelectedIndex(modifiesleaf==false?0:1);
+				hox4boostCombo.setSelectedIndex(hox4boost==false?0:1);
 				modifiesfallowCombo.setSelectedItem(Integer.toString(modifiesfallow));
 				adaptsporeCombo.setSelectedItem(Integer.toString(adaptspore));
 				adaptblackCombo.setSelectedItem(Integer.toString(adaptblack));
@@ -999,6 +1018,7 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
 							plagueCombo.setSelectedIndex(plague==false?0:1);
 							modifiesskyCombo.setSelectedIndex(modifiessky==false?0:1);
 							modifiesleafCombo.setSelectedIndex(modifiesleaf==false?0:1);
+							hox4boostCombo.setSelectedIndex(hox4boost==false?0:1);
 							modifiesfallowCombo.setSelectedItem(Integer.toString(modifiesfallow));
 							adaptsporeCombo.setSelectedItem(Integer.toString(adaptspore));
 							adaptblackCombo.setSelectedItem(Integer.toString(adaptblack));
@@ -1025,7 +1045,7 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
 				if (genesList.size() > 0) {
 					GeneticCode exportcode = new GeneticCode(genesList, symmetry, hox, mirror, mutationrate, clonerate, homeX, homeY, base1X, base1Y, base2X, base2Y, activity,
 							modifiesmaroon, modifiescream, modifiescrimson, modifiesfallow, modifiesspore, adaptspore, modifiesblack, adaptblack, plague, disperseChildren, generationBattle,
-							siblingBattle, altruist, familial, social, peaceful, passive, clockwise, modifiesdrift, modifiespink, modifieslilac, modifiessky, modifiesleaf,
+							siblingBattle, altruist, familial, social, peaceful, passive, clockwise, modifiesdrift, modifiespink, modifieslilac, modifiessky, modifiesleaf, hox4boost,
 							selfish);
 					mainWindow.saveObjectAs(LabWindow.this, exportcode);
 				}
@@ -1477,7 +1497,7 @@ public class LabWindow extends JDialog implements ActionListener, ChangeListener
 	}
 
 	protected void draw(Graphics g) {
-		GeneticCode code = new GeneticCode(genesList, symmetry, hox, mirror, mutationrate, clonerate, homeX, homeY, base1X, base1Y, base2X, base2Y, activity, modifiesmaroon, modifiescream, modifiescrimson, modifiesfallow, modifiesspore, adaptspore, modifiesblack, adaptblack, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false);
+		GeneticCode code = new GeneticCode(genesList, symmetry, hox, mirror, mutationrate, clonerate, homeX, homeY, base1X, base1Y, base2X, base2Y, activity, modifiesmaroon, modifiescream, modifiescrimson, modifiesfallow, modifiesspore, adaptspore, modifiesblack, adaptblack, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false);
 		code.draw(g, drawPanel.getSize().width, drawPanel.getSize().height);
 	}
 

@@ -90,6 +90,7 @@ public class BioXMLParser implements ErrorHandler {
 		ps.println("<!ATTLIST genetic_code modifieslilac (yes|no) #REQUIRED>"); //$NON-NLS-1$
 		ps.println("<!ATTLIST genetic_code modifiessky (yes|no) #REQUIRED>"); //$NON-NLS-1$
 		ps.println("<!ATTLIST genetic_code modifiesleaf (yes|no) #REQUIRED>"); //$NON-NLS-1$
+		ps.println("<!ATTLIST genetic_code hox4boost (yes|no) #REQUIRED>"); //$NON-NLS-1$
 		ps.println("<!ATTLIST genetic_code selfish (yes|no) #REQUIRED>"); //$NON-NLS-1$
 		ps.println("<!ELEMENT gene EMPTY>"); //$NON-NLS-1$
 		ps.println("<!ATTLIST gene length CDATA #REQUIRED>"); //$NON-NLS-1$
@@ -176,6 +177,7 @@ public class BioXMLParser implements ErrorHandler {
 				"\" modifieslilac=\""+(geneticCode.getModifieslilac()?"yes":"no")+  //$NON-NLS-1$//$NON-NLS-2$ //$NON-NLS-3$
 				"\" modifiessky=\""+(geneticCode.getModifiessky()?"yes":"no")+  //$NON-NLS-1$//$NON-NLS-2$ //$NON-NLS-3$
 				"\" modifiesleaf=\""+(geneticCode.getModifiesleaf()?"yes":"no")+  //$NON-NLS-1$//$NON-NLS-2$ //$NON-NLS-3$
+				"\" hox4boost=\""+(geneticCode.getHox4boost()?"yes":"no")+  //$NON-NLS-1$//$NON-NLS-2$ //$NON-NLS-3$
 				"\" selfish=\""+(geneticCode.getSelfish()?"yes":"no")+  //$NON-NLS-1$//$NON-NLS-2$ //$NON-NLS-3$
 				"\">"); //$NON-NLS-1$
 		for (int i=0; i<geneticCode.getNGenes(); i++)
@@ -252,6 +254,7 @@ public class BioXMLParser implements ErrorHandler {
 		boolean modifieslilac;
 		boolean modifiessky;
 		boolean modifiesleaf;
+		boolean hox4boost;
 		boolean selfish;
 		List<Gene> genes = new ArrayList<Gene>();
 		String s;
@@ -538,6 +541,14 @@ public class BioXMLParser implements ErrorHandler {
 					modifiesleaf = false;
 				else
 					throw new SAXException("Modifiesleaf has not an allowed value."); //$NON-NLS-1$
+			s = geneticCode.getAttribute("hox4boost"); //$NON-NLS-1$
+			if (s.equals("yes")) //$NON-NLS-1$
+				hox4boost = true;
+			else
+				if (s.equals("no")) //$NON-NLS-1$
+					hox4boost = false;
+				else
+					throw new SAXException("Hox4boost has not an allowed value."); //$NON-NLS-1$
 			s = geneticCode.getAttribute("selfish"); //$NON-NLS-1$
 			if (s.equals("yes")) //$NON-NLS-1$
 				selfish = true;
@@ -553,7 +564,7 @@ public class BioXMLParser implements ErrorHandler {
 				genes.add(parseGene((Element)gene));
 				gene = getNextElement(gene.getNextSibling());
 			}
-			return new GeneticCode(genes, symmetry, hox, mirror, mutationrate, clonerate, homeX, homeY, base1X, base1Y, base2X, base2Y, activity, modifiesmaroon, modifiescream, modifiescrimson, modifiesfallow, modifiesspore, adaptspore, modifiesblack, adaptblack, plague, disperse, generation, sibling, altruist, familial, social, peaceful, passive, clockwise, modifiesdrift, modifiespink, modifieslilac, modifiessky, modifiesleaf, selfish);
+			return new GeneticCode(genes, symmetry, hox, mirror, mutationrate, clonerate, homeX, homeY, base1X, base1Y, base2X, base2Y, activity, modifiesmaroon, modifiescream, modifiescrimson, modifiesfallow, modifiesspore, adaptspore, modifiesblack, adaptblack, plague, disperse, generation, sibling, altruist, familial, social, peaceful, passive, clockwise, modifiesdrift, modifiespink, modifieslilac, modifiessky, modifiesleaf, hox4boost, selfish);
 		}
 		throw new SAXException("This file does not contain a genetic_code."); //$NON-NLS-1$
 	}
