@@ -86,11 +86,11 @@ public final class Utils {
 	/**
 	 * This is the default amount of N2 that exists in a newly created world.
 	 */
-	final static double DEF_INITIAL_N2 = 45000;
+	final static double DEF_INITIAL_N2 = 50000;
 	/**
 	 * This is the default amount of NH3 that exists in a newly created world.
 	 */
-	final static double DEF_INITIAL_NH3 = 15000;
+	final static double DEF_INITIAL_NH3 = 10000;
 	/**
 	 * This is the initial size of the organisms vector.
 	 */
@@ -192,7 +192,7 @@ public final class Utils {
 	 * The energy that the target lost is multiplied by this value and the result
 	 * is added to the atmospheric CO2. The rest is added to the attacker's energy.
 	 */
-	final static double DEF_CREAM_ORGANIC_SUBS_PRODUCED = 0.0125d;
+	final static double DEF_CREAM_ORGANIC_SUBS_PRODUCED = 0.01d;
 	/**
 	 * This is the default healing efficiency.
 	 * Healing is more efficient, if this value is lower.
@@ -229,7 +229,7 @@ public final class Utils {
 	/**
 	 * This is the CO2 fail threshold of Hox4 plants.
 	 */
-	final static int DEF_HOX4_THRESHOLD = 900;
+	final static int DEF_HOX4_THRESHOLD = 1125;
 	/**
 	 * This is the default energy that is consumed when a red segment is used.
 	 */
@@ -309,7 +309,7 @@ public final class Utils {
 	/**
 	 * This is the default effectivity for Hox4 boosting plant photosynthesis.
 	 */
-	final static double DEF_HOX4_ENERGY_CONSUMPTION = 0.28175d;
+	final static double DEF_HOX4_ENERGY_CONSUMPTION = 0.25d;
 	/**
 	 * This is the default energy that is consumed when a spring segment is used.
 	 */

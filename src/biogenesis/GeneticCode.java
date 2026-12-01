@@ -224,6 +224,10 @@ public class GeneticCode implements Cloneable, Serializable {
 	 */
 	protected boolean _modifiesleaf;
 	/**
+	 * Indicates if a Hox4 autotroph will boost or not
+	 */
+	protected boolean _hox4boost;
+	/**
 	 * Indicates if organisms will always retain half of their energy if they reproduce.
 	 */
 	protected boolean _selfish;
@@ -524,6 +528,14 @@ public class GeneticCode implements Cloneable, Serializable {
 	 */
 	public boolean getModifiesleaf() {
 		return _modifiesleaf;
+	}
+	/**
+	 * Returns if Hox4 is boosted or not.
+	 * 
+	 * @return  true if Hox4 is boosted, false otherwise.
+	 */
+	public boolean getHox4boost() {
+		return _hox4boost;
 	}
 	/**
 	 * Returns if organisms with this genetic code will always retain half of their energy if they reproduce or not.
@@ -996,6 +1008,12 @@ public class GeneticCode implements Cloneable, Serializable {
 		_modifiesleaf =  Utils.random.nextBoolean();
 	}
 	/**
+	 * Decide randomly if Hox4 is boosted or not.
+	 */
+	private void randomHox4boost() {
+		_hox4boost =  Utils.random.nextBoolean();
+	}
+	/**
 	 * Decide randomly if organisms with this genetic code will always retain half of their energy if they reproduce or not.
 	 */
 	private void randomSelfish() {
@@ -1041,6 +1059,7 @@ public class GeneticCode implements Cloneable, Serializable {
 		randomModifieslilac();
 		randomModifiessky();
 		randomModifiesleaf();
+		randomHox4boost();
 		randomSelfish();
 	}	
 	/**
@@ -1083,13 +1102,14 @@ public class GeneticCode implements Cloneable, Serializable {
 	 * @param modifieslilac  true if the function of lilac is modified.
 	 * @param modifiessky  true if the function of sky is modified.
 	 * @param modifiesleaf  true if the function of leaf is modified.
+	 * @param hox4boost  true if Hox4 is boosted.
 	 * @param selfish  true if the organism retains half of its energy if it reproduces.
 	 */
 	public GeneticCode(List<Gene> genes, int symmetry, int hox, int mirror, int mutationrate, int clonerate, double homeX, double homeY, double base1X, double base1Y,
 		double base2X, double base2Y, int activity, int modifiesmaroon, int modifiescream, int modifiescrimson, int modifiesfallow, int modifiesspore, int adaptspore,
 		int modifiesblack, int adaptblack, boolean plague, boolean disperseChildren, boolean generationBattle, boolean siblingBattle, boolean altruist, boolean familial,
 		boolean social, boolean peaceful, boolean passive, boolean clockwise, boolean modifiesdrift, boolean modifiespink, boolean modifieslilac, boolean modifiessky,
-		boolean modifiesleaf, boolean selfish) {
+		boolean modifiesleaf, boolean hox4boost, boolean selfish) {
 		int nGenes = genes.size();
 		_genes = new Gene[nGenes];
 		genes.toArray(_genes);
@@ -1128,6 +1148,7 @@ public class GeneticCode implements Cloneable, Serializable {
 		_modifieslilac = modifieslilac;
 		_modifiessky = modifiessky;
 		_modifiesleaf = modifiesleaf;
+		_hox4boost = hox4boost;
 		_selfish = selfish;
 	}
 	/**
@@ -2137,6 +2158,10 @@ public class GeneticCode implements Cloneable, Serializable {
 			randomModifiesleaf();
 		else
 			_modifiesleaf = parentCode.getModifiesleaf();
+		if (Utils.random.nextInt(10000) < _mutationrate)
+			randomHox4boost();
+		else
+			_hox4boost = parentCode.getHox4boost();
 		if (Utils.random.nextInt(10000) < _mutationrate)
 			randomSelfish();
 		else
