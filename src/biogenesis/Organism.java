@@ -256,7 +256,7 @@ public class Organism extends Rectangle {
 	 */
 	protected boolean _isaplant;
 	/**
-	 * Indicates if this organism is a hox4 plant
+	 * Indicates if this organism is a boosted hox4 plant
 	 */
 	protected boolean _ishox4;
 	/**
@@ -1110,7 +1110,7 @@ public class Organism extends Rectangle {
 		}
 		// Calculate jade delay used in restoration of the color
 		if (_jadefactor > 1) {
-			if (_symmetry <= 2) {
+			if (_symmetry <= 1) {
 				_jadefactor = Utils.DARKJADE_DELAY * 2;
 			} else {
 				if (_geneticCode.getHox() != 4) {
@@ -1453,7 +1453,7 @@ public class Organism extends Rectangle {
 		}
 		// Calculate jade delay used in restoration of the color
 		if (_jadefactor > 1) {
-			if (_symmetry <= 2) {
+			if (_symmetry <= 1) {
 				_jadefactor = Utils.DARKJADE_DELAY * 2;
 			} else {
 				if (_geneticCode.getHox() != 4) {
@@ -1650,7 +1650,6 @@ public class Organism extends Rectangle {
 		boolean ispink =false;
 		int alsododgesorspins = 0;
 		_updateEffects = 2;
-		_nitrogenMax = _geneticCode.getNGenes();
 		if (_geneticCode.getSiblingBattle()) {
 			_siblingbattle =true;
 		}
@@ -1698,11 +1697,15 @@ public class Organism extends Rectangle {
 			// Manteniment
 			switch (getTypeColor(_segColor[i])) {
 			case GREEN:
-				_mphoto[i] = Utils.GREEN_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				if (createall) {
+					_mphoto[i] = Utils.GREEN_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				}
 				_isaplant =true;
 				break;
 			case GRASS:
-				_mphoto[i] = Utils.GRASS_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				if (createall) {
+					_mphoto[i] = Utils.GRASS_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				}
 				_isaplant =true;
 				break;
 			case BARK:
@@ -1714,7 +1717,9 @@ public class Organism extends Rectangle {
 				break;
 			case SUMMER:
 			case WINTER:
-				_mphoto[i] = Utils.SUMMER_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				if (createall) {
+					_mphoto[i] = Utils.SUMMER_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				}
 				_isaplant =true;
 				if (_summerinactivity == -1) {
 					if (_geneticCode.getActivity() == 0) {
@@ -1734,16 +1739,20 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case LEAF:
-				if (_geneticCode.getModifiesleaf()) {
-					_mphoto[i] = Utils.MODLEAF_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
-					_modifiesleaf =true;
-				} else {
-					_mphoto[i] = Utils.LEAF_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				if (createall) {
+					if (_geneticCode.getModifiesleaf()) {
+						_mphoto[i] = Utils.MODLEAF_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+						_modifiesleaf =true;
+					} else {
+						_mphoto[i] = Utils.LEAF_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+					}
 				}
 				_isaplant =true;
 				break;
 			case FOREST:
-				_mphoto[i] = Utils.FOREST_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				if (createall) {
+					_mphoto[i] = Utils.FOREST_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				}
 				_isaplant =true;
 				_forestphoto = 1;
 				if (_segmentpretoucheffects == 0) {
@@ -1761,13 +1770,17 @@ public class Organism extends Rectangle {
 				_ivyparasitism += _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
 				break;
 			case LIME:
-				_mphoto[i] = Utils.LIME_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				if (createall) {
+					_mphoto[i] = Utils.LIME_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				}
 				_isaplant =true;
 				_islime =true;
 				break;
 			case JADE:
 			case DARKJADE:
-				_mphoto[i] = Utils.JADE_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				if (createall) {
+					_mphoto[i] = Utils.JADE_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				}
 				_isaplant =true;
 				_jadefactor = 2;
 				break;
@@ -1778,7 +1791,9 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case SPRING:
-				_mphoto[i] = Utils.SPRING_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				if (createall) {
+					_mphoto[i] = Utils.SPRING_ENERGY_CONSUMPTION * photomultiplier * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength();
+				}
 				_spin += (int)(10 * _geneticCode.getGene(i%_geneticCode.getNGenes()).getLength());
 				if (_geneticCode.getClockwise()) {
 					_clockwise =true;
@@ -1858,17 +1873,19 @@ public class Organism extends Rectangle {
 				if (_creamversion == 0) {
 					if (_geneticCode.getModifiescream() == 1) {
 						_creamversion = 1;
+						_isaconsumer =true;
 					} else {
 						if (_geneticCode.getModifiescream() == 2) {
 							_creamversion = 2;
+							_isafungus =true;
 						} else {
 							if (_geneticCode.getModifiescream() == 3) {
 								_creamversion = 3;
+								_isaconsumer =true;
 							}
 						}
 					}
 				}
-				_isaconsumer =true;
 				_mphoto[i] = -1;
 				break;
 			case MAROON:
@@ -2240,7 +2257,7 @@ public class Organism extends Rectangle {
 				_isaconsumer =true;
 			}
 			if (_issilver) {
-				if (ispink) {
+				if ((ispink) || (_creamversion == 2)) {
 					_isaconsumer =true;
 				}
 				if (_iscoral) {
@@ -2251,7 +2268,40 @@ public class Organism extends Rectangle {
 				}
 			}
 		}
+		if ((_isspike) && (!_isenhanced)) {
+			if (_age == 0) {
+				_nitrogenMax -= 0.5;
+			}
+		}
+		if (_creamversion > 0) {
+			if (_age == 0) {
+				_nitrogenMax -= 0.5;
+			}
+			if (_creamversion == 2) {
+				int c;
+				for (c=_segments-1; c>=0; c--) {
+		            if (_segColor[c].equals(Utils.ColorCREAM)) {
+		            	_reproduceEnergy -= 3;
+					}
+				}
+			}
+		}
+		if (_maroonversion > 0) {
+			if (_age == 0) {
+				_nitrogenMax -= 0.5;
+			}
+		}
+		if ((_useframemovement) && (!_canreact) && (!_haseyes)) {
+			if (_age == 0) {
+				_nitrogenMax -= 0.5;
+			}
+		}
 		if (_blackversion != 0) {
+			if (_blackversion >= -1) {
+				if (_age == 0) {
+					_nitrogenMax -= 0.5;
+				}
+			}
 			if (((_geneticCode.getModifiesblack() == 4) || (_geneticCode.getModifiesblack() == 6)) && (_reproducelate == 0) && (_age == 0)) {
 				int b;
 				for (b=_segments-1; b>=0; b--) {
@@ -2414,11 +2464,8 @@ public class Organism extends Rectangle {
 			if ((!_isaplant) && (_methanotrophy == 0) && (_isplankton == 0) && (_age == 0)) {
 				if ((!_isaconsumer) && (!_isafungus) && (_blackversion >= -1)) {
 					_jadefactor = -1;
-					if ((!_isinfectious) && (_earlyReproduceEnergy == 0) && (_reproducelate == 0)) {
-						_isonlyivy = 2;
-					} else {
-						_isonlyivy = 1;
-					}
+					_isonlyivy = 2;
+					_nitrogenMax -= 0.5;
 				} else {
 					_isonlyivy = 1;
 				}
@@ -2454,7 +2501,7 @@ public class Organism extends Rectangle {
 		}
 		// Calculate jade delay used in restoration of the color
 		if (_jadefactor > 1) {
-			if (_symmetry <= 2) {
+			if (_symmetry <= 1) {
 				_jadefactor = Utils.DARKJADE_DELAY * 2;
 			} else {
 				if (_geneticCode.getHox() != 4) {
@@ -2474,14 +2521,14 @@ public class Organism extends Rectangle {
 				}
 			} else {
 				if (_geneticCode.getHox() == 4) {
-					if (!_isaplant) {
+					if ((!_isaplant) && (_methanotrophy > 0)) {
 						_nitrogenType = 3;
 					} else {
 						_nitrogenType = 4;
 					}
 				} else {
 					if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1)) {
-						if (!_isaplant) {
+						if ((!_isaplant) && (_methanotrophy > 0)) {
 							_nitrogenType = 3;
 						} else {
 							_nitrogenType = 4;
@@ -2572,6 +2619,9 @@ public class Organism extends Rectangle {
 					}
 				} else {
 					if ((_isinfectious) || (_plagueversion > 0) || (_isprotective) || (_isafungus)) {
+						if (!_isprotective) {
+							_isplankton = 2;
+						}
 						if (_haseyes) {
 							int q;
 							for (q=_segments-1; q>=0; q--) {
@@ -2713,7 +2763,7 @@ public class Organism extends Rectangle {
 				} else {
 					for (p=_segments-1; p>=0; p--) {
 			            if (_segColor[p].equals(Utils.ColorPURPLE)) {
-			            	_mphoto[p] = Utils.PURPLE_ENERGY_CONSUMPTION * photomultiplier * (1.8 + _geneticCode.getGene(p%_geneticCode.getNGenes()).getLength());
+			            	_mphoto[p] = Utils.PURPLE_ENERGY_CONSUMPTION * photomultiplier * (2 + _geneticCode.getGene(p%_geneticCode.getNGenes()).getLength());
 						}
 					}
 				}
@@ -2723,13 +2773,28 @@ public class Organism extends Rectangle {
 		// Photosynthesis multiplicator for Hox4 and lower reproduction energy for moving Hox4
 		if ((_geneticCode.getHox() == 4) && (createall)) {
 			if ((_symmetry > 6) &&(!_isaplant) && (!_isaconsumer) && (!_isafungus) && (_reproducelate == 0) && (_age == 0) && ((_canmove >= 2) || (_drift > 0))) {
-				_reproduceEnergy -= _symmetry;
+				for (int j = 0; j < _geneticCode.getNGenes(); j++) {
+					if (((_geneticCode.getGene(j).getBranch() == 0) && (_geneticCode.getGene(j).getStack() != 0)) || (j==0)) {
+						if (((j==0) && (_geneticCode.getGene(j).getStack() == 0)) || (_geneticCode.getGene(j).getStack() == -1)) {
+							_reproduceEnergy -= (_symmetry + 1);
+						} else {
+							if (_symmetry == 8) {
+								if (_geneticCode.getGene(j).getRadial() < 270) {
+									_reproduceEnergy -= (_symmetry + 1 - (int)(_geneticCode.getGene(j).getRadial() / 30));
+								}								
+							} else {								
+								if (_geneticCode.getGene(j).getRadial() < 240) {
+									_reproduceEnergy -= (_symmetry + 1 - (int)(_geneticCode.getGene(j).getRadial() / 30));
+								}
+							}
+						}
+					}
+				}
 			}
-		if ((_isaplant) && (_symmetry > 1)) {
+		if ((_isaplant) && (_symmetry > 1) && (_geneticCode.getHox4boost() == true)) {
 			double hoxfactor = 0;
-			double hoxdivisor = 0.787;
-			boolean hoxaddition = false;
-			boolean lowerboost = false;
+			double hoxdivisor = (8d/7d);
+			double hoxaddition = 0;
 			int addlowersymmetric = 0;
 			int subtract = 0;
 			int sequence = 0;
@@ -2746,6 +2811,7 @@ public class Organism extends Rectangle {
     				case JADE:                   
     				case C4:
     				case SPRING:
+    					_ishox4 = true;
     				case PURPLE:
     				case SPIN:
     				case SPORE:
@@ -2755,94 +2821,95 @@ public class Organism extends Rectangle {
     				case BLOND:
     				case FLOWER:
     				case GOLD:
-    					_ishox4 = true;
-    					if (_segColor[j].equals(Utils.ColorBARK)) {
-    						hoxdivisor += 0.375;
-    					} else {
-    						hoxdivisor += 0.213;
-    					}
-    					if ((j>0) && (_geneticCode.getGene(j).getFold() > 0) && (_symmetry > 2)) {
-    						hoxdivisor += 0.0125;
-    					}
+    					hoxdivisor *= (7d/8d);
         				if (((j==0) && (_geneticCode.getGene(j).getStack() == 0)) || (_geneticCode.getGene(j).getStack() == -1)) {
-        					if ((j==0) || (_geneticCode.getGene(j).getFold() >= (_symmetry - 2))) {
-        						hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125) * 0.67);
+        					if (j==0) {
+        						hoxfactor += ((_symmetry-1)
+        								* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * (40d / 60d));
+        					} else if (_geneticCode.getGene(j).getFold() >= (_symmetry - 2)) {
+        						hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * (40d / 60d));
         					} else {
         						hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
-        								* (((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125) * 0.67);
-        					} 
-        				} else {
-        					if ((j==0) || (_geneticCode.getGene(j).getFold() >= (_symmetry - 2))) {
-        						if (_geneticCode.getGene(j).getRadial() < 20) {
-        							hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125) * ((40d + (double)_geneticCode.getGene(j).getRadial())/ 60d));
-        						} else {
-        							if (_geneticCode.getGene(j).getStack() == -2) {
-        								if (_geneticCode.getGene(j).getRadial() > 120) {
-            								hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125) * (120d / (double)_geneticCode.getGene(j).getRadial()));
-            							} else {
-            								hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125));
-            							}
-        							} else {
-        								if (_geneticCode.getGene(j).getRadial() > 60) {
-            								hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125) * (60d / (double)_geneticCode.getGene(j).getRadial()));
-            							} else {
-            								hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125));
-            							}
-        							}
-        						}
-        					} else {
-        						if (_geneticCode.getGene(j).getRadial() < 20) {
-        							hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
-        									* (((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125) * ((40d + (double)_geneticCode.getGene(j).getRadial())/ 60d));
-        						} else {
-        							if (_geneticCode.getGene(j).getStack() == -2) {
-        								if (_geneticCode.getGene(j).getRadial() > 120) {
-            								hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
-            										* (((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125) * (120d / (double)_geneticCode.getGene(j).getRadial()));
-            							} else {
-            								hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
-            										* (((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125));
-            							}
-        							} else {
-        								if (_geneticCode.getGene(j).getRadial() > 60) {
-            								hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
-            										* (((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125) * (60d / (double)_geneticCode.getGene(j).getRadial()));
-            							} else {
-            								hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
-            										* (((double)_geneticCode.getGene(j).getLength() - 1.9)/1.125));
-            							}
-        							}
-        						}
-        					} 
-        				}
+        								* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * (40d / 60d));
+        					}
+        				} else if (j==0) {
+        					if (_geneticCode.getGene(j).getRadial() < 20) {
+    							hoxfactor += ((_symmetry-1)
+    									* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * ((40d + (double)_geneticCode.getGene(j).getRadial())/ 60d));
+    						} else if (_geneticCode.getGene(j).getStack() == -2) {
+    							if (_geneticCode.getGene(j).getRadial() > 120) {
+    								hoxfactor += ((_symmetry-1)
+    										* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * (120d / ((120+(3*(double)_geneticCode.getGene(j).getRadial()))/4d)));
+    							} else {
+    								hoxfactor += ((_symmetry-1)
+    										* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125));
+    							}
+							} else {
+								if (_geneticCode.getGene(j).getRadial() > 60) {
+    								hoxfactor += ((_symmetry-1)
+    										* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * (60d / (double)_geneticCode.getGene(j).getRadial()));
+    							} else {
+    								hoxfactor += ((_symmetry-1)
+    										* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125));
+    							}
+							}
+    				    } else if (_geneticCode.getGene(j).getFold() >= (_symmetry - 2)) {
+    						if (_geneticCode.getGene(j).getRadial() < 20) {
+    							hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * ((40d + (double)_geneticCode.getGene(j).getRadial())/ 60d));
+    						} else if (_geneticCode.getGene(j).getStack() == -2) {
+    							if (_geneticCode.getGene(j).getRadial() > 120) {
+    								hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * (120d / ((120+(3*(double)_geneticCode.getGene(j).getRadial()))/4d)));
+    							} else {
+    								hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1)/1.125));
+    							}
+							} else {
+								if (_geneticCode.getGene(j).getRadial() > 60) {
+    								hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * (60d / (double)_geneticCode.getGene(j).getRadial()));
+    							} else {
+    								hoxfactor += ((((double)_geneticCode.getGene(j).getLength() - 1)/1.125));
+    							}
+							}
+    					} else {
+    						if (_geneticCode.getGene(j).getRadial() < 20) {
+    							hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
+    									* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * ((40d + (double)_geneticCode.getGene(j).getRadial())/ 60d));
+    						} else if (_geneticCode.getGene(j).getStack() == -2) {
+    							if (_geneticCode.getGene(j).getRadial() > 120) {
+    								hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
+    										* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * (120d / ((120+(3*(double)_geneticCode.getGene(j).getRadial()))/4d)));
+    							} else {
+    								hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
+    										* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125));
+    							}
+							} else {
+								if (_geneticCode.getGene(j).getRadial() > 60) {
+    								hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
+    										* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125) * (60d / (double)_geneticCode.getGene(j).getRadial()));
+    							} else {
+    								hoxfactor += (((_symmetry-1) - (double)_geneticCode.getGene(j).getFold())
+    										* (((double)_geneticCode.getGene(j).getLength() - 1)/1.125));
+    							}
+							}
+    					} 
     					break;
     				case WHITE:
     				case PLAGUE:
-    				case CORAL:
     				case VIOLET:
-    					lowerboost = true;
-    					addlowersymmetric += (int)(10 * ((double)_geneticCode.getGene(j).getLength() - 2));
-    					if (_symmetry > 2) {
-    						hoxdivisor += 0.0125;
-    					}
-    					break;
+    				case GRAY:
+    				case LILAC:
+    				case SPIKE:
     				case FALLOW:
     				case OCHRE:
     				case OLIVE:
     				case SKY:
-    					addlowersymmetric += (int)(10 * ((double)_geneticCode.getGene(j).getLength() - 2));
-    					if (_symmetry > 2) {
-    						hoxdivisor += 0.0125;
-    					}
+    					addlowersymmetric += 25;
+    					hoxdivisor *= (7d/8d);
+    					hoxfactor += (4d/27d);
     					break;
-    				case GRAY:
-    				case LILAC:
-    				case SPIKE:
-    					addlowersymmetric += (int)(10 * ((double)_geneticCode.getGene(j).getLength() - 2));
-    					if (_symmetry > 2) {
-    						hoxdivisor += 0.0125;
-    					}
-    					break;
+    				case CYAN:
+    				case TEAL:
+    				case DRIFT:
+    				case BLUE:
     				case RED:
 			    	case FIRE:
 			    	case ORANGE:
@@ -2850,121 +2917,131 @@ public class Organism extends Rectangle {
 			    	case CRIMSON:
 			    	case PINK:
 			    	case CREAM:
-			    	case BLUE:
 			    		subtract += _symmetry;
+			    		hoxdivisor *= (7d/8d);
+			    		hoxfactor += (4d/27d);
 			    		break;
     				default:
+    					hoxdivisor *= (7d/8d);
+    					hoxfactor += (4d/27d);
     					break;
     				} 
     			} else {
-    				if ((_geneticCode.getGene(j).getBranch() != 0) || (_geneticCode.getGene(j).getFold() == 0)) {
-    					switch (getTypeColor(_segColor[j])) {
-        				case GREEN:
-        				case GRASS:
-        				case SUMMER:
-        				case LEAF:
-        				case FOREST:
-        				case LIME:
-        				case JADE:                   
-        				case C4:
-        				case SPRING:
-        				case PURPLE:       					
-    					    sequence = 1;
-    					    if ((_geneticCode.getGene(j).getBranch() == 0)) {
-            					hoxaddition = true;
-        					}
-    					    break;
-        				case WHITE:
-        				case PLAGUE:
-        				case CORAL:
-        				case VIOLET:
-        					lowerboost = true;
-        					addlowersymmetric += (int)(10 * ((double)_geneticCode.getGene(j).getLength() - 2));
-        					break;
-        				case FALLOW:
-        				case OCHRE:
-        				case OLIVE:
-        				case SKY:
-        					addlowersymmetric += (int)(10 * ((double)_geneticCode.getGene(j).getLength() - 2));
-        					break;
-        				case GRAY:
-        				case LILAC:
-        				case SPIKE:
-        					addlowersymmetric += (int)(10 * ((double)_geneticCode.getGene(j).getLength() - 2));
-        					break;
-        				case RED:
-    			    	case FIRE:
-    			    	case ORANGE:
-    			    	case MAROON:
-    			    	case CRIMSON:
-    			    	case PINK:
-    			    	case CREAM:
-    			    	case BLUE:
-    			    		subtract += _symmetry;
-    			    		break;
-        				default:
-        					break;
+    				switch (getTypeColor(_segColor[j])) {
+    				case GREEN:
+    				case GRASS:
+    				case SUMMER:
+    				case LEAF:
+    				case FOREST:
+    				case LIME:
+    				case JADE:                   
+    				case C4:
+    				case SPRING:
+    					_ishox4 = true;
+    					sequence = 1;
+					    if (_geneticCode.getGene(j).getStack() == 0) {
+					    	if (_geneticCode.getGene(j).getFold() > 0) {
+					    		hoxaddition = 0.00875;
+					    	} else {
+					    		if (hoxaddition == 0) {
+					    			hoxaddition = 0.0075;
+					    		}
+					    	}
     					}
-    				} else {
-    					switch (getTypeColor(_segColor[j])) {
-    					case WHITE:
-    					case PLAGUE:
-        				case CORAL:
-        				case VIOLET:
-    						lowerboost = true;
-        					addlowersymmetric += (int)(10 * ((double)_geneticCode.getGene(j).getLength() - 2));
-        					break;
-        				case FALLOW:
-        				case OCHRE:
-        				case OLIVE:
-        				case SKY:
-        					addlowersymmetric += (int)(10 * ((double)_geneticCode.getGene(j).getLength() - 2));
-        					break;
-        				case GRAY:
-        				case LILAC:
-        				case SPIKE:
-        					addlowersymmetric += (int)(10 * ((double)_geneticCode.getGene(j).getLength() - 2));
-        					break;
-        				case RED:
-    			    	case FIRE:
-    			    	case ORANGE:
-    			    	case MAROON:
-    			    	case CRIMSON:
-    			    	case PINK:
-    			    	case CREAM:
-    			    	case BLUE:
-    			    		subtract += _symmetry;
-    			    		break;
-    					default:
-        					break;
+					    break;
+    				case PURPLE:       					
+					    sequence = 1;
+					    if (_geneticCode.getGene(j).getStack() == 0) {
+					    	if (_geneticCode.getGene(j).getFold() > 0) {
+					    		hoxaddition = 0.00875;
+					    	} else {
+					    		if (hoxaddition == 0) {
+					    			hoxaddition = 0.0075;
+					    		}
+					    	}
     					}
-    				}
+					    break;
+    				case WHITE:
+    				case PLAGUE:
+    				case VIOLET:
+    				case GRAY:
+    				case LILAC:
+    				case SPIKE:
+    				case FALLOW:
+    				case OCHRE:
+    				case OLIVE:
+    				case SKY:
+    					addlowersymmetric += 25;
+    					if (_geneticCode.getGene(j).getStack() == 0) {
+					    	if (_geneticCode.getGene(j).getFold() > 0) {
+					    		hoxaddition = 0.00875;
+					    	} else {
+					    		if (hoxaddition == 0) {
+					    			hoxaddition = 0.0075;
+					    		}
+					    	}
+    					}
+    					break;
+    				case CYAN:
+    				case TEAL:
+    				case DRIFT:
+    				case BLUE:
+    				case RED:
+			    	case FIRE:
+			    	case ORANGE:
+			    	case MAROON:
+			    	case CRIMSON:
+			    	case PINK:
+			    	case CREAM:
+			    		subtract += _symmetry;
+			    		if (_geneticCode.getGene(j).getStack() == 0) {
+					    	if (_geneticCode.getGene(j).getFold() > 0) {
+					    		hoxaddition = 0.00875;
+					    	} else {
+					    		if (hoxaddition == 0) {
+					    			hoxaddition = 0.0075;
+					    		}
+					    	}
+    					}
+			    		break;
+    				default:
+    					if (_geneticCode.getGene(j).getStack() == 0) {
+					    	if (_geneticCode.getGene(j).getFold() > 0) {
+					    		hoxaddition = 0.00875;
+					    	} else {
+					    		if (hoxaddition == 0) {
+					    			hoxaddition = 0.0075;
+					    		}
+					    	}
+    					}
+    					break;
+					}
     			}
     		}
     		if ((sequence > 0) && (hoxfactor > 0)) {
     			if (_symmetry >= 6) {
     				if (_symmetry == 8) {
-        				_lowersymmetric = Utils.HOX4_THRESHOLD + 50;
+        				_lowersymmetric = Utils.HOX4_THRESHOLD;
         			} else {
         				if (_symmetry == 7) {
-	        				_lowersymmetric = Utils.HOX4_THRESHOLD + 100;
+	        				_lowersymmetric = Utils.HOX4_THRESHOLD;
 	        			} else {
-	        				_lowersymmetric = Utils.HOX4_THRESHOLD + 100;
+	        				_lowersymmetric = Utils.HOX4_THRESHOLD;
 	        			}
         			}
     			} else {
     				if (_symmetry >= 4) {
     					if (_symmetry == 5) {
-	        				_lowersymmetric = Utils.HOX4_THRESHOLD + 100;
+	        				_lowersymmetric = Utils.HOX4_THRESHOLD;
 	        			} else {
-	        				_lowersymmetric = Utils.HOX4_THRESHOLD + 200;
+	        				_lowersymmetric = Utils.HOX4_THRESHOLD;
 	        			}
     				} else {
     					if (_symmetry >= 2) {
     						if (_symmetry == 3) {
-		        				_lowersymmetric = Utils.HOX4_THRESHOLD + 200;
+		        				_lowersymmetric = Utils.HOX4_THRESHOLD;
 		        			} else {
-		        				_lowersymmetric = Utils.HOX4_THRESHOLD + 200;
+		        				_lowersymmetric = Utils.HOX4_THRESHOLD;
 		        			}
     					} else {
     						_lowersymmetric = 1125;
@@ -2972,61 +3049,63 @@ public class Organism extends Rectangle {
     				}
     			}
     			_lowersymmetric += addlowersymmetric;
-    			if (_age == 0) {
+    			if ((_ishox4) && (_age == 0)) {
     				_timeToReproduceMax += (_segments - subtract);
     			}
-    			_nitrogenType = 6;
+    			if (_nitrogenType == 3) {
+    				_nitrogenType = 5;
+    			} else {
+    				if (_nitrogenType == 4) {
+        				_nitrogenType = 6;
+        			}
+    			}
     			int g,h,segment=0;
     			sequence = _segments / _symmetry;
-    			if (hoxaddition) {
-    				hoxdivisor += 0.002;
+    			if (hoxaddition > 0) {
+    				hoxdivisor += hoxaddition;
     			}
     			hoxfactor = ((hoxfactor/(double)(_symmetry-1)) / hoxdivisor);
     			if ((!_isaconsumer) && (!_isafungus) && (!_isakiller) && (_isplankton == 0) && (_blackversion >= -1)) {
-    				if (_symmetry >= 4) {
-    					if ((!lowerboost) && (!_isenhanced) && (!_isblond)) {
+    				if (_symmetry >= 3) {
+    					if ((!_isinfectious) && (!_isenhanced)) {
     						hoxfactor = (Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
     					} else {
-    						hoxfactor = (0.95 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
+    						hoxfactor = (0.94 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
     					}
     				} else {
-    					if (_symmetry == 3) {
-    						if ((!lowerboost) && (!_isenhanced) && (!_isblond)) {
-        						hoxfactor = (0.7625 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
-        					} else {
-        						hoxfactor = (0.724375 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
-        					}
+    					if ((!_isinfectious) && (!_isenhanced)) {
+    						hoxfactor = (0.8 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
     					} else {
-    						if ((!lowerboost) && (!_isenhanced) && (!_isblond)) {
-        						hoxfactor = (0.3625 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
-        					} else {
-        						hoxfactor = (0.344375 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
-        					}
+    						hoxfactor = (0.752 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
     					}
     				}
     			} else {
-    				if (_symmetry >= 4) {
+    				if (_symmetry >= 3) {
     					hoxfactor = (0.0875 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
     				} else {
-    					if (_symmetry == 3) {
-    						hoxfactor = (0.06671875 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
-    					} else {
-    						hoxfactor = (0.03171875 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
-    					}
+    					hoxfactor = (0.07 * Utils.HOX4_ENERGY_CONSUMPTION * hoxfactor) + 1;
     				}
     			}
     			for (g=0; g<_symmetry; g++) {
 					for (h=0; h<sequence; h++,segment++) {
-						if ((h > 0) && (_mphoto[segment] > 0)) {
-							if ((_geneticCode.getGene(h).getBranch() != 0) || ((_geneticCode.getGene(h).getStack() == 0) && (_geneticCode.getGene(h).getFold() == 0))) {
-								if ((_segColor[segment].equals(Utils.ColorBARK)) || (_segColor[segment].equals(Utils.ColorIVY))) {
+						if (((_geneticCode.getGene(h).getBranch() == 0) && (_geneticCode.getGene(h).getStack() != 0)) || (h==0)) {
+							if (_segColor[segment].equals(Utils.ColorBARK)) {
+								_segColor[segment] = Utils.ColorOLDBARK;
+								_mphoto[segment] = -0.5;
+							}
+						} else {
+							if (_mphoto[segment] > 0) {
+								if ((_segColor[segment].equals(Utils.ColorBARK)) || (_segColor[segment].equals(Utils.ColorIVY))
+										|| (_segColor[segment].equals(Utils.ColorPLANKTON))) {
 		    	            	} else {
 		    	            		_mphoto[segment] = hoxfactor * _mphoto[segment];
 		    	            	}
-							}
-	    				}
+		    				}
+						}
 					}
     			}
+    		} else {
+    			_ishox4 = false;
     		}
 		}
 		}
@@ -3082,6 +3161,9 @@ public class Organism extends Rectangle {
 							_timeToReproduce = 20;
 						}
 					}
+	           		if (_sporeversion == 5) {
+	           			_nitrogenMax -= 0.5;
+	           		}
 				} else {
 					if (_geneticCode.getModifiesspore() <= 9) {
 						_sporeversion = -2;
@@ -3143,6 +3225,11 @@ public class Organism extends Rectangle {
 			}
 		}
 		if (_drift > 0) {
+			if (_geneticCode.getModifiesdrift() == false) {
+				if (_age == 0) {
+					_nitrogenMax -= 0.5;
+				}
+			}
 			if (_switchdrift < 0) {
 				_switchdrift = 0;
 				_timeToReproduceMax -= (_geneticCode.getNGenes() - 1);
@@ -3169,6 +3256,7 @@ public class Organism extends Rectangle {
 		// Reduce time to reproduce maximum for spinners
 		if (alsododgesorspins == 2) {
 			if (_age == 0) {
+				_nitrogenMax -= 0.5;
 				_timeToReproduceMax -= 6;
 				if (_timeToReproduceMax < 14) {
 					_timeToReproduceMax = 14;
@@ -3331,12 +3419,18 @@ public class Organism extends Rectangle {
 				} else {
 					_reproduceEnergy = (40 + 3 * _segments) + (int)(_reproducelate*Utils.scale[_growthRatio-1]);
 				}
+				if (_age == 0) {
+					_nitrogenMax -= 1;
+				}
 			} else {
 				if ((_reproducelate - (3 * _symmetry)) > 0) {
 					_reproduceEnergy = (40 + 3 * _segments) + _reproducelate - (3 * _symmetry);
 				}
-				if ((_age == 0) && (_sporeversion != 6)) {
-					_timeToReproduceMax = 14;
+				if (_age == 0) {
+					_nitrogenMax -= 1;
+					if (_sporeversion != 6) {
+						_timeToReproduceMax = 14;
+					}
 				}
 			}
 		}
@@ -3614,6 +3708,8 @@ public class Organism extends Rectangle {
 			_max_age = Utils.MAX_AGE + (int) (_segments/Utils.AGE_DIVISOR);
 			// Calculates the energy required to reproduce this genetic code.
             _reproduceEnergy = (40 + 3 * _segments);
+            // Nitrogen that needs to be stored to fully grow
+            _nitrogenMax = _geneticCode.getNGenes();
 			// Maximum time that needs to elapse after a reproduction attempt
             if ((_geneticCode.getNGenes() > 1) || (_geneticCode.getHox() <= 3)) {
             	_timeToReproduceMax = 8;
@@ -3625,8 +3721,12 @@ public class Organism extends Rectangle {
     			if ((_geneticCode.getGene(j).getBranch() != 0) || (j==0)) {
     				if (j==0) {
     					if (_geneticCode.getHox() == 4) {
-    						if ((_symmetry > 1) && (_geneticCode.getNGenes() > 2)) {
-    							_timeToReproduceMax += 6 - ((4 * _geneticCode.getNGenes()) - 11);
+    						if (_symmetry > 1) {
+    							if (_geneticCode.getNGenes() > 2) {
+        							_timeToReproduceMax += 5 - ((4 * _geneticCode.getNGenes()) - 11);
+        						} else {
+        							_timeToReproduceMax += 5;
+        						}
     						} else {
     							_timeToReproduceMax += 6;
     						}
@@ -3639,7 +3739,7 @@ public class Organism extends Rectangle {
     	    						}
     								_timeToReproduceMax += 6;
     							} else {
-    								if ((_symmetry == 5) || (_symmetry == 7) || ((_symmetry >= 6) && (_geneticCode.getGene(0).getChiral() < 0))) {
+    								if ((_symmetry != 1) && ((_symmetry%2 != 0) || (_geneticCode.getGene(0).getChiral() < 0))) {
     									_timeToReproduceMax += 7;
     								} else {
     									_timeToReproduceMax += 6;
@@ -3651,10 +3751,10 @@ public class Organism extends Rectangle {
     					}
     				} else {
     					if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1)) {
-    						if (_symmetry <= 4) {
+    						if ((_symmetry <= 3) || ((_symmetry == 4) && (_geneticCode.getGene(0).getChiral() > 0))) {
 								_timeToReproduceMax += 6;
 							} else {
-								if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+								if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
 									_timeToReproduceMax += 5;
 								}
 							}
@@ -3672,8 +3772,13 @@ public class Organism extends Rectangle {
         				}
     				} else {
     					if (_geneticCode.getHox() == 4) {
-    						if ((_geneticCode.getGene(j).getStack() == 0) && (_symmetry <= 3)) {
-    							_timeToReproduceMax += 7;
+    						if ((_geneticCode.getGene(j).getStack() == 0) && (additionalcentersegments == 0)) {
+    							additionalcentersegments = -2;
+    							if (_symmetry <= 3) {
+    								_timeToReproduceMax += 8;
+    							} else {
+    								_timeToReproduceMax += 7;
+    							}
     						} else {
     							_timeToReproduceMax += 6;
     						}
@@ -3689,7 +3794,7 @@ public class Organism extends Rectangle {
             								}
         								}
         	        				} else {
-        	        					if (_symmetry <= 4) {
+        	        					if ((((_symmetry == 2) || (_symmetry == 4)) && (_geneticCode.getGene(0).getChiral() > 0)) || (_symmetry == 1)) {
         	        						if ((_geneticCode.getGene(0).getStack() == -2) || (_geneticCode.getGene(0).getStack() == 2)) {
         	        							if (((_geneticCode.getGene(j).getStack() == -1) || (_geneticCode.getGene(j).getStack() == 2))
         	        								&& (_geneticCode.getGene(j).getStack() != additionalcentersegments)) {
@@ -3723,18 +3828,31 @@ public class Organism extends Rectangle {
             	        						additionalcentersegments = 10;
             	        					}
         	        					} else {
-        									if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
-        										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
-        											_timeToReproduceMax += 5;
+        	        						if (_symmetry <= 3) {
+        	        							if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+        											_timeToReproduceMax += 6;
         										} else {
         											if (additionalcentersegments != 0) {
-        												_timeToReproduceMax += 5;
+        												_timeToReproduceMax += 6;
         											} else {
-        												_timeToReproduceMax -= 1;
+        												_timeToReproduceMax += 4;
         												additionalcentersegments = -10;
         											}
         										}
-        									}
+        	        						} else {
+        	        							if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+            										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+            											_timeToReproduceMax += 5;
+            										} else {
+            											if (additionalcentersegments != 0) {
+            												_timeToReproduceMax += 5;
+            											} else {
+            												_timeToReproduceMax += (2 - _geneticCode.getNGenes());
+            												additionalcentersegments = -10;
+            											}
+            										}
+            									}
+        	        						}
         								}
         	        				}
         						} else {
@@ -3748,8 +3866,9 @@ public class Organism extends Rectangle {
             	    									_timeToReproduceMax += (_symmetry - 1);
             	    									additionalcentersegments = -1;
             	    								} else {
-            	    									if ((_symmetry <= 6) || ((parent._isplankton == 0) && (useBreathing(0.16125 * ((double)_symmetry - 2.5))))
-            	    											|| (useBreathing(0.3225 * ((double)_symmetry - 2.5))) || (useBreathing(_energy))) {
+            	    									if ((_symmetry <= 6) || ((parent._isplankton == 0) && (useBreathing(0.726)))
+            	    											|| ((parent._isplankton > 1) && (useBreathing(1.452))) || ((parent._isplankton == 1) && (useBreathing(1.573)))
+            	    											|| (useBreathing(_energy))) {
             	    										_timeToReproduceMax += (_symmetry + 3);
                 	    									additionalcentersegments = -1;
                 	    								}
@@ -3760,8 +3879,9 @@ public class Organism extends Rectangle {
             	    										_timeToReproduceMax += (_symmetry - 2);
                 	    									additionalcentersegments = -1;
             	    									} else {
-            	    										if ((_symmetry <= 6) || ((parent._isplankton == 0) && (useBreathing(0.16125 * ((double)_symmetry - 3.5))))
-            	    												|| (useBreathing(0.3225 * ((double)_symmetry - 3.5))) || (useBreathing(_energy))) {
+            	    										if ((_symmetry <= 6) || ((parent._isplankton == 0) && (useBreathing(0.726)))
+            	    												|| ((parent._isplankton > 1) && (useBreathing(1.452))) || ((parent._isplankton == 1) && (useBreathing(1.573)))
+            	    												|| (useBreathing(_energy))) {
             	    											_timeToReproduceMax += (_symmetry + 2);
                     	    									additionalcentersegments = -1;
                     	    								}
@@ -3774,21 +3894,34 @@ public class Organism extends Rectangle {
         						}    						
         					} else {
         						if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1)) {
-        							if (_symmetry <= 4) {
+        							if ((((_symmetry == 2) || (_symmetry == 4)) && (_geneticCode.getGene(0).getChiral() > 0)) || (_symmetry == 1)) {
         								_timeToReproduceMax += 6;
         							} else {
-        								if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
-        									if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
-    											_timeToReproduceMax += 5;
+        								if (_symmetry <= 3) {
+    	        							if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+    											_timeToReproduceMax += 6;
     										} else {
     											if (additionalcentersegments != 0) {
-    												_timeToReproduceMax += 5;
+    												_timeToReproduceMax += 6;
     											} else {
-    												_timeToReproduceMax -= 1;
+    												_timeToReproduceMax += 4;
     												additionalcentersegments = -10;
     											}
     										}
-        								}
+    	        						} else {
+    	        							if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+        										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+        											_timeToReproduceMax += 5;
+        										} else {
+        											if (additionalcentersegments != 0) {
+        												_timeToReproduceMax += 5;
+        											} else {
+        												_timeToReproduceMax += (2 - _geneticCode.getNGenes());
+        												additionalcentersegments = -10;
+        											}
+        										}
+        									}
+    	        						}
         							}
         						} else {
         							_timeToReproduceMax += 6;
@@ -4432,6 +4565,8 @@ public class Organism extends Rectangle {
 				_max_age = Utils.MAX_AGE + (int) (_segments/Utils.AGE_DIVISOR);
 				// Calculates the energy required to reproduce this genetic code.
                 _reproduceEnergy = (40 + 3 * _segments);
+                // Nitrogen that needs to be stored to fully grow
+                _nitrogenMax = _geneticCode.getNGenes();
 				// Maximum time that needs to elapse after a reproduction attempt
                 if ((_geneticCode.getNGenes() > 1) || (_geneticCode.getHox() <= 3)) {
                 	_timeToReproduceMax = 8;
@@ -4443,8 +4578,12 @@ public class Organism extends Rectangle {
         			if ((_geneticCode.getGene(j).getBranch() != 0) || (j==0)) {
         				if (j==0) {
         					if (_geneticCode.getHox() == 4) {
-        						if ((_symmetry > 1) && (_geneticCode.getNGenes() > 2)) {
-        							_timeToReproduceMax += 6 - ((4 * _geneticCode.getNGenes()) - 11);
+        						if (_symmetry > 1) {
+        							if (_geneticCode.getNGenes() > 2) {
+            							_timeToReproduceMax += 5 - ((4 * _geneticCode.getNGenes()) - 11);
+            						} else {
+            							_timeToReproduceMax += 5;
+            						}
         						} else {
         							_timeToReproduceMax += 6;
         						}
@@ -4457,7 +4596,7 @@ public class Organism extends Rectangle {
         	    						}
         								_timeToReproduceMax += 6;
         							} else {
-        								if ((_symmetry == 5) || (_symmetry == 7) || ((_symmetry >= 6) && (_geneticCode.getGene(0).getChiral() < 0))) {
+        								if ((_symmetry != 1) && ((_symmetry%2 != 0) || (_geneticCode.getGene(0).getChiral() < 0))) {
         									_timeToReproduceMax += 7;
         								} else {
         									_timeToReproduceMax += 6;
@@ -4469,10 +4608,10 @@ public class Organism extends Rectangle {
         					}
         				} else {
         					if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1)) {
-        						if (_symmetry <= 4) {
+        						if ((_symmetry <= 3) || ((_symmetry == 4) && (_geneticCode.getGene(0).getChiral() > 0))) {
     								_timeToReproduceMax += 6;
     							} else {
-    								if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+    								if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
     									_timeToReproduceMax += 5;
     								}
     							}
@@ -4490,8 +4629,13 @@ public class Organism extends Rectangle {
             				}
         				} else {
         					if (_geneticCode.getHox() == 4) {
-        						if ((_geneticCode.getGene(j).getStack() == 0) && (_symmetry <= 3)) {
-        							_timeToReproduceMax += 7;
+        						if ((_geneticCode.getGene(j).getStack() == 0) && (additionalcentersegments == 0)) {
+        							additionalcentersegments = -2;
+        							if (_symmetry <= 3) {
+        								_timeToReproduceMax += 8;
+        							} else {
+        								_timeToReproduceMax += 7;
+        							}
         						} else {
         							_timeToReproduceMax += 6;
         						}
@@ -4507,7 +4651,7 @@ public class Organism extends Rectangle {
 	            								}
 	        								}
             	        				} else {
-            	        					if (_symmetry <= 4) {
+            	        					if ((((_symmetry == 2) || (_symmetry == 4)) && (_geneticCode.getGene(0).getChiral() > 0)) || (_symmetry == 1)) {
             	        						if ((_geneticCode.getGene(0).getStack() == -2) || (_geneticCode.getGene(0).getStack() == 2)) {
             	        							if (((_geneticCode.getGene(j).getStack() == -1) || (_geneticCode.getGene(j).getStack() == 2))
             	        								&& (_geneticCode.getGene(j).getStack() != additionalcentersegments)) {
@@ -4541,18 +4685,31 @@ public class Organism extends Rectangle {
                 	        						additionalcentersegments = 10;
                 	        					}
             	        					} else {
-            									if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
-            										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
-            											_timeToReproduceMax += 5;
+            	        						if (_symmetry <= 3) {
+            	        							if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+            											_timeToReproduceMax += 6;
             										} else {
             											if (additionalcentersegments != 0) {
-            												_timeToReproduceMax += 5;
+            												_timeToReproduceMax += 6;
             											} else {
-            												_timeToReproduceMax -= 1;
+            												_timeToReproduceMax += 4;
             												additionalcentersegments = -10;
             											}
             										}
-            									}
+            	        						} else {
+            	        							if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+                										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+                											_timeToReproduceMax += 5;
+                										} else {
+                											if (additionalcentersegments != 0) {
+                												_timeToReproduceMax += 5;
+                											} else {
+                												_timeToReproduceMax += (2 - _geneticCode.getNGenes());
+                												additionalcentersegments = -10;
+                											}
+                										}
+                									}
+            	        						}
             								}
             	        				}
             						} else {
@@ -4566,7 +4723,7 @@ public class Organism extends Rectangle {
                 	    									_timeToReproduceMax += (_symmetry - 1);
                 	    									additionalcentersegments = -1;
                 	    								} else {
-                	    									_timeToReproduceMax += (_symmetry + 2);
+                	    									_timeToReproduceMax += (_symmetry + 3);
                 	    									additionalcentersegments = -1;
                 	    								}
                 	    							} else {
@@ -4575,7 +4732,7 @@ public class Organism extends Rectangle {
                 	    										_timeToReproduceMax += (_symmetry - 2);
                     	    									additionalcentersegments = -1;
                 	    									} else {
-                	    										_timeToReproduceMax += (_symmetry + 1);
+                	    										_timeToReproduceMax += (_symmetry + 2);
                     	    									additionalcentersegments = -1;
                 	    									}
                 	    								}
@@ -4586,21 +4743,34 @@ public class Organism extends Rectangle {
             						}    						
             					} else {
             						if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1)) {
-            							if (_symmetry <= 4) {
+            							if ((((_symmetry == 2) || (_symmetry == 4)) && (_geneticCode.getGene(0).getChiral() > 0)) || (_symmetry == 1)) {
             								_timeToReproduceMax += 6;
             							} else {
-            								if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
-            									if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
-        											_timeToReproduceMax += 5;
+            								if (_symmetry <= 3) {
+        	        							if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+        											_timeToReproduceMax += 6;
         										} else {
         											if (additionalcentersegments != 0) {
-        												_timeToReproduceMax += 5;
+        												_timeToReproduceMax += 6;
         											} else {
-        												_timeToReproduceMax -= 1;
+        												_timeToReproduceMax += 4;
         												additionalcentersegments = -10;
         											}
         										}
-            								}
+        	        						} else {
+        	        							if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+            										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+            											_timeToReproduceMax += 5;
+            										} else {
+            											if (additionalcentersegments != 0) {
+            												_timeToReproduceMax += 5;
+            											} else {
+            												_timeToReproduceMax += (2 - _geneticCode.getNGenes());
+            												additionalcentersegments = -10;
+            											}
+            										}
+            									}
+        	        						}
             							}
             						} else {
             							_timeToReproduceMax += 6;
@@ -5181,6 +5351,8 @@ public class Organism extends Rectangle {
 				_max_age = Utils.MAX_AGE + (int) (_segments/Utils.AGE_DIVISOR);
 				// Calculates the energy required to reproduce this genetic code.
                 _reproduceEnergy = (40 + 3 * _segments);
+                // Nitrogen that needs to be stored to fully grow
+                _nitrogenMax = _geneticCode.getNGenes();
 				// Maximum time that needs to elapse after a reproduction attempt
                 if ((_geneticCode.getNGenes() > 1) || (_geneticCode.getHox() <= 3)) {
                 	_timeToReproduceMax = 8;
@@ -5192,8 +5364,12 @@ public class Organism extends Rectangle {
         			if ((_geneticCode.getGene(j).getBranch() != 0) || (j==0)) {
         				if (j==0) {
         					if (_geneticCode.getHox() == 4) {
-        						if ((_symmetry > 1) && (_geneticCode.getNGenes() > 2)) {
-        							_timeToReproduceMax += 6 - ((4 * _geneticCode.getNGenes()) - 11);
+        						if (_symmetry > 1) {
+        							if (_geneticCode.getNGenes() > 2) {
+            							_timeToReproduceMax += 5 - ((4 * _geneticCode.getNGenes()) - 11);
+            						} else {
+            							_timeToReproduceMax += 5;
+            						}
         						} else {
         							_timeToReproduceMax += 6;
         						}
@@ -5206,7 +5382,7 @@ public class Organism extends Rectangle {
         	    						}
         								_timeToReproduceMax += 6;
         							} else {
-        								if ((_symmetry == 5) || (_symmetry == 7) || ((_symmetry >= 6) && (_geneticCode.getGene(0).getChiral() < 0))) {
+        								if ((_symmetry != 1) && ((_symmetry%2 != 0) || (_geneticCode.getGene(0).getChiral() < 0))) {
         									_timeToReproduceMax += 7;
         								} else {
         									_timeToReproduceMax += 6;
@@ -5218,10 +5394,10 @@ public class Organism extends Rectangle {
         					}
         				} else {
         					if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1)) {
-        						if (_symmetry <= 4) {
+        						if ((_symmetry <= 3) || ((_symmetry == 4) && (_geneticCode.getGene(0).getChiral() > 0))) {
     								_timeToReproduceMax += 6;
     							} else {
-    								if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+    								if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
     									_timeToReproduceMax += 5;
     								}
     							}
@@ -5239,8 +5415,13 @@ public class Organism extends Rectangle {
             				}
         				} else {
         					if (_geneticCode.getHox() == 4) {
-        						if ((_geneticCode.getGene(j).getStack() == 0) && (_symmetry <= 3)) {
-        							_timeToReproduceMax += 7;
+        						if ((_geneticCode.getGene(j).getStack() == 0) && (additionalcentersegments == 0)) {
+        							additionalcentersegments = -2;
+        							if (_symmetry <= 3) {
+        								_timeToReproduceMax += 8;
+        							} else {
+        								_timeToReproduceMax += 7;
+        							}
         						} else {
         							_timeToReproduceMax += 6;
         						}
@@ -5250,7 +5431,7 @@ public class Organism extends Rectangle {
             							if (additionalcentersegments > 8) {
             	        					_timeToReproduceMax += 6;
             	        				} else {
-            	        					if (_symmetry <= 4) {
+            	        					if ((((_symmetry == 2) || (_symmetry == 4)) && (_geneticCode.getGene(0).getChiral() > 0)) || (_symmetry == 1)) {
             	        						if ((_geneticCode.getGene(0).getStack() == -2) || (_geneticCode.getGene(0).getStack() == 2)) {
             	        							if (((_geneticCode.getGene(j).getStack() == -1) || (_geneticCode.getGene(j).getStack() == 2))
             	        								&& (_geneticCode.getGene(j).getStack() != additionalcentersegments)) {
@@ -5272,18 +5453,31 @@ public class Organism extends Rectangle {
                 	        						additionalcentersegments = 10;
                 	        					}
             	        					} else {
-            									if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
-            										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
-            											_timeToReproduceMax += 5;
+            	        						if (_symmetry <= 3) {
+            	        							if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+            											_timeToReproduceMax += 6;
             										} else {
             											if (additionalcentersegments != 0) {
-            												_timeToReproduceMax += 5;
+            												_timeToReproduceMax += 6;
             											} else {
-            												_timeToReproduceMax -= 1;
+            												_timeToReproduceMax += 4;
             												additionalcentersegments = -10;
             											}
             										}
-            									}
+            	        						} else {
+            	        							if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+                										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+                											_timeToReproduceMax += 5;
+                										} else {
+                											if (additionalcentersegments != 0) {
+                												_timeToReproduceMax += 5;
+                											} else {
+                												_timeToReproduceMax += (2 - _geneticCode.getNGenes());
+                												additionalcentersegments = -10;
+                											}
+                										}
+                									}
+            	        						}
             								}
             	        				}
             						} else {
@@ -5297,7 +5491,7 @@ public class Organism extends Rectangle {
                 	    									_timeToReproduceMax += (_symmetry - 1);
                 	    									additionalcentersegments = -1;
                 	    								} else {
-                	    									_timeToReproduceMax += (_symmetry + 2);
+                	    									_timeToReproduceMax += (_symmetry + 3);
                 	    									additionalcentersegments = -1;
                 	    								}
                 	    							} else {
@@ -5306,7 +5500,7 @@ public class Organism extends Rectangle {
                 	    										_timeToReproduceMax += (_symmetry - 2);
                     	    									additionalcentersegments = -1;
                 	    									} else {
-                	    										_timeToReproduceMax += (_symmetry + 1);
+                	    										_timeToReproduceMax += (_symmetry + 2);
                     	    									additionalcentersegments = -1;
                 	    									}
                 	    								}
@@ -5317,21 +5511,34 @@ public class Organism extends Rectangle {
             						}    						
             					} else {
             						if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1)) {
-            							if (_symmetry <= 4) {
+            							if ((((_symmetry == 2) || (_symmetry == 4)) && (_geneticCode.getGene(0).getChiral() > 0)) || (_symmetry == 1)) {
             								_timeToReproduceMax += 6;
             							} else {
-            								if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
-            									if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
-        											_timeToReproduceMax += 5;
+            								if (_symmetry <= 3) {
+        	        							if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+        											_timeToReproduceMax += 6;
         										} else {
         											if (additionalcentersegments != 0) {
-        												_timeToReproduceMax += 5;
+        												_timeToReproduceMax += 6;
         											} else {
-        												_timeToReproduceMax -= 1;
+        												_timeToReproduceMax += 4;
         												additionalcentersegments = -10;
         											}
         										}
-            								}
+        	        						} else {
+        	        							if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+            										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+            											_timeToReproduceMax += 5;
+            										} else {
+            											if (additionalcentersegments != 0) {
+            												_timeToReproduceMax += 5;
+            											} else {
+            												_timeToReproduceMax += (2 - _geneticCode.getNGenes());
+            												additionalcentersegments = -10;
+            											}
+            										}
+            									}
+        	        						}
             							}
             						} else {
             							_timeToReproduceMax += 6;
@@ -7290,6 +7497,8 @@ public class Organism extends Rectangle {
 				_max_age = Utils.MAX_AGE + (int) (_segments/Utils.AGE_DIVISOR);
 				// Calculates the energy required to reproduce this genetic code.
                 _reproduceEnergy = (40 + 3 * _segments);
+                // Nitrogen that needs to be stored to fully grow
+                _nitrogenMax = _geneticCode.getNGenes();
 				// Maximum time that needs to elapse after a reproduction attempt
                 if ((_geneticCode.getNGenes() > 1) || (_geneticCode.getHox() <= 3)) {
                 	_timeToReproduceMax = 8;
@@ -7301,8 +7510,12 @@ public class Organism extends Rectangle {
         			if ((_geneticCode.getGene(j).getBranch() != 0) || (j==0)) {
         				if (j==0) {
         					if (_geneticCode.getHox() == 4) {
-        						if ((_symmetry > 1) && (_geneticCode.getNGenes() > 2)) {
-        							_timeToReproduceMax += 6 - ((4 * _geneticCode.getNGenes()) - 11);
+        						if (_symmetry > 1) {
+        							if (_geneticCode.getNGenes() > 2) {
+            							_timeToReproduceMax += 5 - ((4 * _geneticCode.getNGenes()) - 11);
+            						} else {
+            							_timeToReproduceMax += 5;
+            						}
         						} else {
         							_timeToReproduceMax += 6;
         						}
@@ -7315,7 +7528,7 @@ public class Organism extends Rectangle {
         	    						}
         								_timeToReproduceMax += 6;
         							} else {
-        								if ((_symmetry == 5) || (_symmetry == 7) || ((_symmetry >= 6) && (_geneticCode.getGene(0).getChiral() < 0))) {
+        								if ((_symmetry != 1) && ((_symmetry%2 != 0) || (_geneticCode.getGene(0).getChiral() < 0))) {
         									_timeToReproduceMax += 7;
         								} else {
         									_timeToReproduceMax += 6;
@@ -7327,10 +7540,10 @@ public class Organism extends Rectangle {
         					}
         				} else {
         					if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1)) {
-        						if (_symmetry <= 4) {
+        						if ((_symmetry <= 3) || ((_symmetry == 4) && (_geneticCode.getGene(0).getChiral() > 0))) {
     								_timeToReproduceMax += 6;
     							} else {
-    								if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+    								if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
     									_timeToReproduceMax += 5;
     								}
     							}
@@ -7348,8 +7561,13 @@ public class Organism extends Rectangle {
             				}
         				} else {
         					if (_geneticCode.getHox() == 4) {
-        						if ((_geneticCode.getGene(j).getStack() == 0) && (_symmetry <= 3)) {
-        							_timeToReproduceMax += 7;
+        						if ((_geneticCode.getGene(j).getStack() == 0) && (additionalcentersegments == 0)) {
+        							additionalcentersegments = -2;
+        							if (_symmetry <= 3) {
+        								_timeToReproduceMax += 8;
+        							} else {
+        								_timeToReproduceMax += 7;
+        							}
         						} else {
         							_timeToReproduceMax += 6;
         						}
@@ -7359,7 +7577,7 @@ public class Organism extends Rectangle {
             							if (additionalcentersegments > 8) {
             	        					_timeToReproduceMax += 6;
             	        				} else {
-            	        					if (_symmetry <= 4) {
+            	        					if ((((_symmetry == 2) || (_symmetry == 4)) && (_geneticCode.getGene(0).getChiral() > 0)) || (_symmetry == 1)) {
             	        						if ((_geneticCode.getGene(0).getStack() == -2) || (_geneticCode.getGene(0).getStack() == 2)) {
             	        							if (((_geneticCode.getGene(j).getStack() == -1) || (_geneticCode.getGene(j).getStack() == 2))
             	        								&& (_geneticCode.getGene(j).getStack() != additionalcentersegments)) {
@@ -7381,18 +7599,31 @@ public class Organism extends Rectangle {
                 	        						additionalcentersegments = 10;
                 	        					}
             	        					} else {
-            									if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
-            										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
-            											_timeToReproduceMax += 5;
+            	        						if (_symmetry <= 3) {
+            	        							if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+            											_timeToReproduceMax += 6;
             										} else {
             											if (additionalcentersegments != 0) {
-            												_timeToReproduceMax += 5;
+            												_timeToReproduceMax += 6;
             											} else {
-            												_timeToReproduceMax -= 1;
+            												_timeToReproduceMax += 4;
             												additionalcentersegments = -10;
             											}
             										}
-            									}
+            	        						} else {
+            	        							if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+                										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+                											_timeToReproduceMax += 5;
+                										} else {
+                											if (additionalcentersegments != 0) {
+                												_timeToReproduceMax += 5;
+                											} else {
+                												_timeToReproduceMax += (2 - _geneticCode.getNGenes());
+                												additionalcentersegments = -10;
+                											}
+                										}
+                									}
+            	        						}
             								}
             	        				}
             						} else {
@@ -7406,7 +7637,7 @@ public class Organism extends Rectangle {
                 	    									_timeToReproduceMax += (_symmetry - 1);
                 	    									additionalcentersegments = -1;
                 	    								} else {
-                	    									_timeToReproduceMax += (_symmetry + 2);
+                	    									_timeToReproduceMax += (_symmetry + 3);
                 	    									additionalcentersegments = -1;
                 	    								}
                 	    							} else {
@@ -7415,7 +7646,7 @@ public class Organism extends Rectangle {
                 	    										_timeToReproduceMax += (_symmetry - 2);
                     	    									additionalcentersegments = -1;
                 	    									} else {
-                	    										_timeToReproduceMax += (_symmetry + 1);
+                	    										_timeToReproduceMax += (_symmetry + 2);
                     	    									additionalcentersegments = -1;
                 	    									}
                 	    								}
@@ -7426,21 +7657,34 @@ public class Organism extends Rectangle {
             						}    						
             					} else {
             						if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1)) {
-            							if (_symmetry <= 4) {
+            							if ((((_symmetry == 2) || (_symmetry == 4)) && (_geneticCode.getGene(0).getChiral() > 0)) || (_symmetry == 1)) {
             								_timeToReproduceMax += 6;
             							} else {
-            								if ((_symmetry == 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
-            									if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
-        											_timeToReproduceMax += 5;
+            								if (_symmetry <= 3) {
+        	        							if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+        											_timeToReproduceMax += 6;
         										} else {
         											if (additionalcentersegments != 0) {
-        												_timeToReproduceMax += 5;
+        												_timeToReproduceMax += 6;
         											} else {
-        												_timeToReproduceMax -= 1;
+        												_timeToReproduceMax += 4;
         												additionalcentersegments = -10;
         											}
         										}
-            								}
+        	        						} else {
+        	        							if ((_symmetry <= 5) || (_symmetry == 7) || (_geneticCode.getGene(0).getChiral() < 0)) {
+            										if ((_geneticCode.getGene(j).getChiral() == -3) || (_geneticCode.getGene(j).getChiral() == 3)) {
+            											_timeToReproduceMax += 5;
+            										} else {
+            											if (additionalcentersegments != 0) {
+            												_timeToReproduceMax += 5;
+            											} else {
+            												_timeToReproduceMax += (2 - _geneticCode.getNGenes());
+            												additionalcentersegments = -10;
+            											}
+            										}
+            									}
+        	        						}
             							}
             						} else {
             							_timeToReproduceMax += 6;
@@ -7730,7 +7974,7 @@ public class Organism extends Rectangle {
 	private void grow() {
 		if ((_growthRatio > 1) && (_energy >= _mass/10)) {
 			if (((active) || (_growthRatio == 16)) && ((_age & 0x07) == 0x07)) {
-				if ((_nitrogenStored >= _nitrogenMax) || (!active)) {
+				if (_nitrogenStored >= _nitrogenMax) {
 					// Grow
 					_growthRatio--;
 					double m = _mass;
@@ -7746,33 +7990,58 @@ public class Organism extends Rectangle {
 						_sporeversion = -1;
 					}
 				} else {
-					if (_nitrogenType <= 2) {
+					if ((_nitrogenType <= 2) || ((_nitrogenType <= 4) && (_world._N2 > _world._NH3))) {
 						if ((_isblond) && (_isaplant)) {
-							_nitrogenStored += _world.nitrogenfixation(0.00009);
+							_nitrogenStored += _world.nitrogenfixation(0.00009375);
 						} else {
 							if (_isinfectious) {
-								_nitrogenStored += _world.nitrogenfixation(0.0001);
+								_nitrogenStored += _world.nitrogenfixation(0.00012);
 							} else {
 								_nitrogenStored += _world.nitrogenfixation(0.0002);
 							}
 						}
-					} else {
-						if ((_isblond) && (_isaplant)) {
-							_nitrogenStored += _world.ammoniafixation(0.00009);
+						if ((!active) && (_sporeversion != 5)) {
+							if (_nitrogenStored > (2 * (_nitrogenMax / 16))) {
+								useNitrogen(_nitrogenStored - (2 * (_nitrogenMax / 16)));
+							}
 						} else {
-							if (_isinfectious) {
-								_nitrogenStored += _world.ammoniafixation(0.0001);
+							if (_nitrogenStored > _nitrogenMax ) {
+								useNitrogen(_nitrogenStored - _nitrogenMax);
+							}
+						}
+					} else {
+						if (_nitrogenType == 6) {
+							if ((_isblond) && (_isaplant)) {
+								_nitrogenStored += _world.ammoniafixation(0.000075);
 							} else {
-								_nitrogenStored += _world.ammoniafixation(0.0002);
+								if (_isinfectious) {
+									_nitrogenStored += _world.ammoniafixation(0.000096);
+								} else {
+									_nitrogenStored += _world.ammoniafixation(0.00016);
+								}
+							}
+						} else {
+							if ((_isblond) && (_isaplant)) {
+								_nitrogenStored += _world.ammoniafixation(0.00009375);
+							} else {
+								if (_isinfectious) {
+									_nitrogenStored += _world.ammoniafixation(0.00012);
+								} else {
+									_nitrogenStored += _world.ammoniafixation(0.0002);
+								}
+							}
+						}
+						if ((!active) && (_sporeversion != 5)) {
+							if (_nitrogenStored > (2 * (_nitrogenMax / 16))) {
+								useAmmonia(_nitrogenStored - (2 * (_nitrogenMax / 16)));
+							}
+						} else {
+							if (_nitrogenStored > _nitrogenMax ) {
+								useAmmonia(_nitrogenStored - _nitrogenMax);
 							}
 						}
 					}
-					if (_nitrogenStored > _nitrogenMax ) {
-						if (_nitrogenType <= 2) {
-							useNitrogen(_nitrogenStored - _nitrogenMax);
-			    		} else {
-			    			useAmmonia(_nitrogenStored - _nitrogenMax);
-			    		}
+					if ((_nitrogenStored >= (2 * (_nitrogenMax / (double)_growthRatio))) || (!active)) {
 						// Grow
 						_growthRatio--;
 						double m = _mass;
@@ -7786,28 +8055,10 @@ public class Organism extends Rectangle {
 						hasGrown = 1;
 						if (_sporeversion < -1) {
 							_sporeversion = -1;
-						}						
-					} else {
-						if (_nitrogenStored >= (_nitrogenMax / ((double)_growthRatio - 1d))) {
-							// Grow
-							_growthRatio--;
-							double m = _mass;
-							double I = _I;
-							symmetric();
-							// Cynetic energy is constant. If mass changes, speed must also change.
-							m = Math.sqrt(m/_mass);
-							dx *= m;
-							dy *= m;
-							dtheta *= Math.sqrt(I/_I);
-							hasGrown = 1;
-							if (_sporeversion < -1) {
-								_sporeversion = -1;
-							}
-						} else {
-							hasGrown = 0;
 						}
+					} else {
+						hasGrown = 0;
 					}
-					
 				}
 			} else {
 				hasGrown = 0;
@@ -8175,7 +8426,7 @@ public class Organism extends Rectangle {
 		Organism newOrg;
 
 		newOrg = new Organism(_world);
-		if (((_issilver) || (!_useframemovement)) && ((_isaconsumer) || (_isafungus)) && (_infectedGeneticCode != null)) {
+		if (((_issilver) || (!_useframemovement)) && ((_isaconsumer) || (_isafungus) || (_isplankton > 0)) && (_infectedGeneticCode != null)) {
 			newOrg._infectedGeneticCode = _infectedGeneticCode;
 		}
 		if (_infectedGeneticCode != null) {
@@ -8187,12 +8438,25 @@ public class Organism extends Rectangle {
 			_nTotalChildren++;
 			_world.addOrganism(newOrg,this);
 			_savedGeneticCode = null;
-			if (_nitrogenType==4) {
-				newOrg._nitrogenStored += 0.375 * _nitrogenStored;
-				_nitrogenStored -= 0.375 * _nitrogenStored;
+			if (((_isonlyc4 == 2) || (_isonlyc4 == -2)) && (_reproducelate > 0) && (!_isinfectious)) {
+				newOrg._nitrogenStored += _nitrogenStored;
+				_nitrogenStored -= _nitrogenStored;
 			} else {
-				newOrg._nitrogenStored += 0.5 * _nitrogenStored;
-				_nitrogenStored -= 0.5 * _nitrogenStored;
+				newOrg._nitrogenStored += 0.75 * _nitrogenStored;
+				_nitrogenStored -= 0.75 * _nitrogenStored;
+			}
+			if (newOrg._nitrogenStored > newOrg._nitrogenMax ) {
+				if (_nitrogenType%2==0) {
+					if (_nitrogenType==6) {
+						newOrg.useAmmonia(0.25 * (newOrg._nitrogenStored - newOrg._nitrogenMax));
+					}
+					newOrg.useNitrogen(newOrg._nitrogenStored - newOrg._nitrogenMax);
+	    		} else {
+	    			if (_nitrogenType==1) {
+	    				newOrg.useNitrogen(0.9 * (newOrg._nitrogenStored - newOrg._nitrogenMax));
+	    			}
+	    			newOrg.useAmmonia(newOrg._nitrogenStored - newOrg._nitrogenMax);
+	    		}
 			}
 		}
 	}
@@ -8498,21 +8762,9 @@ public class Organism extends Rectangle {
 										if ((_drift > 0) && (_world._detritus < 500)) {
 											if (Utils.random.nextInt(500) < _world._detritus) {
 												_energy += _world.filterfeeding(((0.9111 * (Math.abs(dx) + Math.abs(dy))) + (22.78275 * Math.abs(dtheta))) * _filterfeeding);
-											} else {
-												if (_isplankton == 1) {
-													if (_timeToReproduce < _timeToReproduceMax) {
-														_timeToReproduce++;
-													}
-												}
 											}
 										} else {
 											_energy += _world.filterfeeding(((0.9111 * (Math.abs(dx) + Math.abs(dy))) + (22.78275 * Math.abs(dtheta))) * _filterfeeding);
-										}
-									} else {
-										if (_isplankton == 1) {
-											if (_timeToReproduce < _timeToReproduceMax) {
-												_timeToReproduce++;
-											}
 										}
 									}
 								} else {
@@ -8522,12 +8774,6 @@ public class Organism extends Rectangle {
 								if ((_drift > 0) && (_world._detritus < 500)) {
 									if (Utils.random.nextInt(500) < _world._detritus) {
 										_energy += _world.filterfeeding((Math.abs(dx) + Math.abs(dy)) * _filterfeeding);
-									} else {
-										if (_isplankton == 1) {
-											if (_timeToReproduce < _timeToReproduceMax) {
-												_timeToReproduce++;
-											}
-										}
 									}
 								} else {
 									_energy += _world.filterfeeding((Math.abs(dx) + Math.abs(dy)) * _filterfeeding);
@@ -9163,14 +9409,18 @@ public class Organism extends Rectangle {
 		if ((_age >> 8) > _max_age || !canBreath) {
 			// Hox 3 organisms from symmetry 6 - 8 might reproduce at death
 			if ((_geneticCode.getHox() == 3) && (_geneticCode.getMirror() == 1) && (_geneticCode.getNGenes() > 1)) {
-				if ((_symmetry > 4) || ((_symmetry == 4) && (!_isaconsumer) && (!_isafungus))) {
+				if (_symmetry > 3) {
 					if ((_energy > (_reproduceEnergy/2)) && (_growthRatio==1)) {
 						if ((_isaconsumer) || (_isafungus) || (_isaplant) || (_transfersenergy)) {
 							if ((_age >> 8) > _max_age) {
-								if (_symmetry == 8) {
-									_reproduceEnergy = (int)(1.67 * _energy);
+								if ((_symmetry == 8) || ((!_isaconsumer) && (!_isafungus))) {
+									_reproduceEnergy = (int)((5d/3d) * _energy);
 								} else {
-									_reproduceEnergy = (int)(1.5 * _energy);
+									if (_symmetry >= 6) {
+										_reproduceEnergy = (int)(1.5 * _energy);
+									} else {
+										_reproduceEnergy = (int)(_energy);
+									}
 								}
 								reproduceatDeath();
 								_reproduceEnergy = (40 + 3 * _segments);
@@ -9234,13 +9484,13 @@ public class Organism extends Rectangle {
 					active = false;
 					alive = false;
 					if (_nitrogenType%2==0) {
-						if (_nitrogenType==4) {
-		    				useAmmonia(0.875 * _nitrogenStored);
-		    			}
+						if (_nitrogenType==6) {
+							useAmmonia(0.25 * _nitrogenStored);
+						}
 		    			useNitrogen(_nitrogenStored);
 		    		} else {
 		    			if (_nitrogenType==1) {
-		    				useNitrogen(0.875 * _nitrogenStored);
+		    				useNitrogen(0.9 * _nitrogenStored);
 		    			}
 		    			useAmmonia(_nitrogenStored);
 		    		}
@@ -9268,13 +9518,13 @@ public class Organism extends Rectangle {
 					if (_energy <= Utils.tol) {
 						alive = false;
 						if (_nitrogenType%2==0) {
-							if (_nitrogenType==4) {
-			    				useAmmonia(0.875 * _nitrogenStored);
-			    			}
+							if (_nitrogenType==6) {
+								useAmmonia(0.25 * _nitrogenStored);
+							}
 			    			useNitrogen(_nitrogenStored);
 			    		} else {
 			    			if (_nitrogenType==1) {
-			    				useNitrogen(0.875 * _nitrogenStored);
+			    				useNitrogen(0.9 * _nitrogenStored);
 			    			}
 			    			useAmmonia(_nitrogenStored);
 			    		}
@@ -9304,13 +9554,13 @@ public class Organism extends Rectangle {
 					if (_energy <= Utils.tol) {
 						alive = false;
 						if (_nitrogenType%2==0) {
-							if (_nitrogenType==4) {
-			    				useAmmonia(0.875 * _nitrogenStored);
-			    			}
+							if (_nitrogenType==6) {
+								useAmmonia(0.25 * _nitrogenStored);
+							}
 			    			useNitrogen(_nitrogenStored);
 			    		} else {
 			    			if (_nitrogenType==1) {
-			    				useNitrogen(0.875 * _nitrogenStored);
+			    				useNitrogen(0.9 * _nitrogenStored);
 			    			}
 			    			useAmmonia(_nitrogenStored);
 			    		}
@@ -9329,13 +9579,13 @@ public class Organism extends Rectangle {
 					if (_energy <= Utils.tol) {
 						alive = false;
 						if (_nitrogenType%2==0) {
-							if (_nitrogenType==4) {
-			    				useAmmonia(0.875 * _nitrogenStored);
-			    			}
+							if (_nitrogenType==6) {
+								useAmmonia(0.25 * _nitrogenStored);
+							}
 			    			useNitrogen(_nitrogenStored);
 			    		} else {
 			    			if (_nitrogenType==1) {
-			    				useNitrogen(0.875 * _nitrogenStored);
+			    				useNitrogen(0.9 * _nitrogenStored);
 			    			}
 			    			useAmmonia(_nitrogenStored);
 			    		}
@@ -9387,13 +9637,13 @@ public class Organism extends Rectangle {
 						if (_energy <= Utils.tol) {
 							alive = false;
 							if (_nitrogenType%2==0) {
-								if (_nitrogenType==4) {
-				    				useAmmonia(0.875 * _nitrogenStored);
-				    			}
+								if (_nitrogenType==6) {
+									useAmmonia(0.25 * _nitrogenStored);
+								}
 				    			useNitrogen(_nitrogenStored);
 				    		} else {
 				    			if (_nitrogenType==1) {
-				    				useNitrogen(0.875 * _nitrogenStored);
+				    				useNitrogen(0.9 * _nitrogenStored);
 				    			}
 				    			useAmmonia(_nitrogenStored);
 				    		}
@@ -9408,13 +9658,13 @@ public class Organism extends Rectangle {
 									if (_energy <= Utils.tol) {
 										alive = false;
 										if (_nitrogenType%2==0) {
-											if (_nitrogenType==4) {
-							    				useAmmonia(0.875 * _nitrogenStored);
-							    			}
+											if (_nitrogenType==6) {
+												useAmmonia(0.25 * _nitrogenStored);
+											}
 							    			useNitrogen(_nitrogenStored);
 							    		} else {
 							    			if (_nitrogenType==1) {
-							    				useNitrogen(0.875 * _nitrogenStored);
+							    				useNitrogen(0.9 * _nitrogenStored);
 							    			}
 							    			useAmmonia(_nitrogenStored);
 							    		}
@@ -9513,13 +9763,13 @@ public class Organism extends Rectangle {
 					if (_energy <= Utils.tol) {
 						alive = false;
 						if (_nitrogenType%2==0) {
-							if (_nitrogenType==4) {
-			    				useAmmonia(0.875 * _nitrogenStored);
-			    			}
+							if (_nitrogenType==6) {
+								useAmmonia(0.25 * _nitrogenStored);
+							}
 			    			useNitrogen(_nitrogenStored);
 			    		} else {
 			    			if (_nitrogenType==1) {
-			    				useNitrogen(0.875 * _nitrogenStored);
+			    				useNitrogen(0.9 * _nitrogenStored);
 			    			}
 			    			useAmmonia(_nitrogenStored);
 			    		}
@@ -9566,13 +9816,13 @@ public class Organism extends Rectangle {
 						if (_energy <= Utils.tol) {
 							alive = false;
 							if (_nitrogenType%2==0) {
-								if (_nitrogenType==4) {
-				    				useAmmonia(0.875 * _nitrogenStored);
-				    			}
+								if (_nitrogenType==6) {
+									useAmmonia(0.25 * _nitrogenStored);
+								}
 				    			useNitrogen(_nitrogenStored);
 				    		} else {
 				    			if (_nitrogenType==1) {
-				    				useNitrogen(0.875 * _nitrogenStored);
+				    				useNitrogen(0.9 * _nitrogenStored);
 				    			}
 				    			useAmmonia(_nitrogenStored);
 				    		}
@@ -9615,13 +9865,13 @@ public class Organism extends Rectangle {
 					if (_energy <= Utils.tol) {
 						alive = false;
 						if (_nitrogenType%2==0) {
-							if (_nitrogenType==4) {
-			    				useAmmonia(0.875 * _nitrogenStored);
-			    			}
+							if (_nitrogenType==6) {
+								useAmmonia(0.25 * _nitrogenStored);
+							}
 			    			useNitrogen(_nitrogenStored);
 			    		} else {
 			    			if (_nitrogenType==1) {
-			    				useNitrogen(0.875 * _nitrogenStored);
+			    				useNitrogen(0.9 * _nitrogenStored);
 			    			}
 			    			useAmmonia(_nitrogenStored);
 			    		}
@@ -9648,13 +9898,13 @@ public class Organism extends Rectangle {
 			useDecayEnergy(Math.min(_energy, Utils.DECAY_ENERGY));
 			if (_energy <= Utils.tol) {
 				if (_nitrogenType%2==0) {
-					if (_nitrogenType==4) {
-	    				useAmmonia(0.875 * _nitrogenStored);
-	    			}
+					if (_nitrogenType==6) {
+						useAmmonia(0.25 * _nitrogenStored);
+					}
 	    			useNitrogen(_nitrogenStored);
 	    		} else {
 	    			if (_nitrogenType==1) {
-	    				useNitrogen(0.875 * _nitrogenStored);
+	    				useNitrogen(0.9 * _nitrogenStored);
 	    			}
 	    			useAmmonia(_nitrogenStored);
 	    		}
@@ -9776,13 +10026,13 @@ public class Organism extends Rectangle {
 			if (_energy <= Utils.tol) {
 				alive = false;
 				if (_nitrogenType%2==0) {
-					if (_nitrogenType==4) {
-	    				useAmmonia(0.875 * _nitrogenStored);
-	    			}
+					if (_nitrogenType==6) {
+						useAmmonia(0.25 * _nitrogenStored);
+					}
 	    			useNitrogen(_nitrogenStored);
 	    		} else {
 	    			if (_nitrogenType==1) {
-	    				useNitrogen(0.875 * _nitrogenStored);
+	    				useNitrogen(0.9 * _nitrogenStored);
 	    			}
 	    			useAmmonia(_nitrogenStored);
 	    		}
@@ -10122,13 +10372,13 @@ public class Organism extends Rectangle {
 		}
 		if (_energy <= Utils.tol) {
 			if (_nitrogenType%2==0) {
-				if (_nitrogenType==4) {
-    				useAmmonia(0.875 * _nitrogenStored);
-    			}
+				if (_nitrogenType==6) {
+					useAmmonia(0.25 * _nitrogenStored);
+				}
     			useNitrogen(_nitrogenStored);
     		} else {
     			if (_nitrogenType==1) {
-    				useNitrogen(0.875 * _nitrogenStored);
+    				useNitrogen(0.9 * _nitrogenStored);
     			}
     			useAmmonia(_nitrogenStored);
     		}
@@ -10454,7 +10704,7 @@ public class Organism extends Rectangle {
 		}
 		// Calculate jade delay used in restoration of the color
 		if (_jadefactor > 1) {
-			if (_symmetry <= 2) {
+			if (_symmetry <= 1) {
 				_jadefactor = Utils.DARKJADE_DELAY * 2;
 			} else {
 				if (_geneticCode.getHox() != 4) {
@@ -14535,7 +14785,7 @@ public class Organism extends Rectangle {
 			}
 			break;
 		case CREAM:
-			if (!_hasgoodvision) {
+			if ((!_hasgoodvision) || ((org._creamversion == 2) && (org._isenhanced))) {
 				// candodge is used here to make Crimson piercing stop later
 				_candodge =true;
 			}
@@ -14554,7 +14804,7 @@ public class Organism extends Rectangle {
 			}
 			break;
 		case SPIKEPOINT:
-			if ((!org._isenhanced) && ((!_isenhanced) || (_growthRatio > org._growthRatio) || ((_crimsonversion == 0) && (!org._isaplant)))) {
+			if ((!org._isenhanced) && ((!org._isaplant) || (!_isenhanced) || (_growthRatio > org._growthRatio) || ((_crimsonversion == 0) && (!org._isaplant)))) {
 				// candodge is used here to make Crimson piercing stop later
 				_candodge =true;
 			}
@@ -14634,7 +14884,7 @@ public class Organism extends Rectangle {
 						// The other organism will be shown in dark olive
 						org.setColorforLeaf(Utils.ColorDARKOLIVE);
 					}
-					if ((!_isenhanced) || (_growthRatio > org._growthRatio)) {
+					if (!_isenhanced) {
 						// candodge is used here to make Crimson piercing stop later
 						_candodge =true;
 					}
@@ -14842,7 +15092,7 @@ public class Organism extends Rectangle {
     		    setColor(Utils.ColorCRIMSON);
 			} else {
 				// Get energy depending on segment length
-				takenEnergyCrimson = Utils.between((0.5 * _m[seg]) / Utils.CRIMSON_ENERGY_CONSUMPTION, 0, org._energy);
+				takenEnergyCrimson = Utils.between((0.3 * _m[seg]) / Utils.CRIMSON_ENERGY_CONSUMPTION, 0, org._energy);
 				// The other organism will be shown in green brown
 				org.setColor(Utils.ColorGREENBROWN);
 				// This organism will be shown in crimson
@@ -14969,17 +15219,17 @@ public class Organism extends Rectangle {
 		// Check if the other organism has died
 		if (org.alive && org._energy < Utils.tol) {
 			if (_nitrogenStored < _nitrogenMax ) {
-				_nitrogenStored += 0.5 * org._nitrogenStored;
-				org._nitrogenStored -= 0.5 * org._nitrogenStored;
+				_nitrogenStored += 0.5625 * org._nitrogenStored;
+				org._nitrogenStored -= 0.5625 * org._nitrogenStored;
 				if (_nitrogenStored > _nitrogenMax ) {
 					if (org._nitrogenType%2==0) {
-						if (org._nitrogenType==4) {
-		    				useAmmonia(0.875 * (_nitrogenStored - _nitrogenMax));
-		    			}
+						if (org._nitrogenType==6) {
+							useAmmonia(0.25 * (_nitrogenStored - _nitrogenMax));
+						}
 						useNitrogen(_nitrogenStored - _nitrogenMax);
 		    		} else {
 		    			if (org._nitrogenType==1) {
-		    				useNitrogen(0.875 * (_nitrogenStored - _nitrogenMax));
+		    				useNitrogen(0.9 * (_nitrogenStored - _nitrogenMax));
 		    			}
 		    			useAmmonia(_nitrogenStored - _nitrogenMax);
 		    		}
@@ -15265,17 +15515,17 @@ public class Organism extends Rectangle {
 		// Check if the other organism has died
 		if (org.alive && org._energy < Utils.tol) {
 			if (_nitrogenStored < _nitrogenMax ) {
-				_nitrogenStored += 0.5 * org._nitrogenStored;
-				org._nitrogenStored -= 0.5 * org._nitrogenStored;
+				_nitrogenStored += 0.5625 * org._nitrogenStored;
+				org._nitrogenStored -= 0.5625 * org._nitrogenStored;
 				if (_nitrogenStored > _nitrogenMax ) {
 					if (org._nitrogenType%2==0) {
-						if (org._nitrogenType==4) {
-		    				useAmmonia(0.875 * (_nitrogenStored - _nitrogenMax));
-		    			}
+						if (org._nitrogenType==6) {
+							useAmmonia(0.25 * (_nitrogenStored - _nitrogenMax));
+						}
 						useNitrogen(_nitrogenStored - _nitrogenMax);
 		    		} else {
 		    			if (org._nitrogenType==1) {
-		    				useNitrogen(0.875 * (_nitrogenStored - _nitrogenMax));
+		    				useNitrogen(0.9 * (_nitrogenStored - _nitrogenMax));
 		    			}
 		    			useAmmonia(_nitrogenStored - _nitrogenMax);
 		    		}
@@ -15935,7 +16185,7 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case CREAM:
-				if ((org._creamversion == 2) && (org.active)) {
+				if ((org._creamversion == 1) && (org.active)) {
 					if (useEnergy(Utils.FIRE_ENERGY_CONSUMPTION)) {
 						// Get energy depending on segment length
 						takenEnergyFire = Utils.between((0.125 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
@@ -16637,17 +16887,17 @@ public class Organism extends Rectangle {
 				useDetritus(takenEnergyFire);
 				if (!org.alive && org._energy < Utils.tol) {
 					if (_nitrogenStored < _nitrogenMax ) {
-						_nitrogenStored += 0.5 * org._nitrogenStored;
-						org._nitrogenStored -= 0.5 * org._nitrogenStored;
+						_nitrogenStored += 0.5625 * org._nitrogenStored;
+						org._nitrogenStored -= 0.5625 * org._nitrogenStored;
 						if (_nitrogenStored > _nitrogenMax ) {
 							if (org._nitrogenType%2==0) {
-								if (org._nitrogenType==4) {
-				    				useAmmonia(0.875 * (_nitrogenStored - _nitrogenMax));
-				    			}
+								if (org._nitrogenType==6) {
+									useAmmonia(0.25 * (_nitrogenStored - _nitrogenMax));
+								}
 								useNitrogen(_nitrogenStored - _nitrogenMax);
 				    		} else {
 				    			if (org._nitrogenType==1) {
-				    				useNitrogen(0.875 * (_nitrogenStored - _nitrogenMax));
+				    				useNitrogen(0.9 * (_nitrogenStored - _nitrogenMax));
 				    			}
 				    			useAmmonia(_nitrogenStored - _nitrogenMax);
 				    		}
@@ -16739,13 +16989,24 @@ public class Organism extends Rectangle {
 				break;
 			case CREAM:
 				if (_hasgoodvision) {
-					if (useEnergy(Utils.RED_ENERGY_CONSUMPTION)) {
-						// Get energy depending on segment length
-						takenEnergyRed = Utils.between((0.25 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-						// The other organism will be shown in yellow
-						org.setColor(Color.YELLOW);
-						// This organism will be shown in dark fire
-						setColor(Utils.ColorDARKFIRE);
+					if ((org._creamversion == 1) && (org.active)) {
+						if (useEnergy(Utils.RED_ENERGY_CONSUMPTION)) {
+							// Get energy depending on segment length
+							takenEnergyRed = Utils.between((0.125 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in green brown
+							org.setColor(Utils.ColorGREENBROWN);
+							// This organism will be shown in dark fire
+							setColor(Utils.ColorDARKFIRE);
+						}
+					} else {
+						if (useEnergy(Utils.RED_ENERGY_CONSUMPTION)) {
+							// Get energy depending on segment length
+							takenEnergyRed = Utils.between((0.25 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in yellow
+							org.setColor(Color.YELLOW);
+							// This organism will be shown in dark fire
+							setColor(Utils.ColorDARKFIRE);
+						}
 					}
 				}
 				break;
@@ -16871,46 +17132,24 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case CREAM:
-				if ((org._creamversion == 2) && (org.active)) {
+				if ((org._creamversion == 1) && (org.active) && (!_hasgoodvision)) {
 					if (!_modifiespink) {
-						if (org._isenhanced) {
-							if (useEnergy(Utils.PINK_ENERGY_CONSUMPTION)) {
-								// Get energy depending on segment length
-								takenEnergyPink = Utils.between((0.125 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-								// The other organism will be shown in green brown
-								org.setColor(Utils.ColorGREENBROWN);
-								// This organism will be shown in dark fire
-								setColor(Utils.ColorDARKFIRE);
-							}
-						} else {
-							if (useEnergy(Utils.PINK_ENERGY_CONSUMPTION)) {
-								// Get energy depending on segment length
-								takenEnergyPink = Utils.between((0.25 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-								// The other organism will be shown in yellow
-								org.setColor(Color.YELLOW);
-								// This organism will be shown in dark fire
-								setColor(Utils.ColorDARKFIRE);
-							}
+						if (useEnergy(Utils.PINK_ENERGY_CONSUMPTION)) {
+							// Get energy depending on segment length
+							takenEnergyPink = Utils.between((0.125 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in green brown
+							org.setColor(Utils.ColorGREENBROWN);
+							// This organism will be shown in dark fire
+							setColor(Utils.ColorDARKFIRE);
 						}
 					} else {
-						if (org._isenhanced) {
-							if (useEnergy(Utils.PINK_ENERGY_CONSUMPTION)) {
-								// Get energy depending on segment length
-								takenEnergyPink = Utils.between((0.5 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-								// The other organism will be shown in green brown
-								org.setColor(Utils.ColorGREENBROWN);
-								// This organism will be shown in pink
-								setColor(Color.PINK);
-							}
-						} else {
-							if (useEnergy(Utils.PINK_ENERGY_CONSUMPTION)) {
-								// Get energy depending on segment length
-								takenEnergyPink = Utils.between((Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-								// The other organism will be shown in yellow
-								org.setColor(Color.YELLOW);
-								// This organism will be shown in pink
-								setColor(Color.PINK);
-							}
+						if (useEnergy(Utils.PINK_ENERGY_CONSUMPTION)) {
+							// Get energy depending on segment length
+							takenEnergyPink = Utils.between((0.5 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in green brown
+							org.setColor(Utils.ColorGREENBROWN);
+							// This organism will be shown in pink
+							setColor(Color.PINK);
 						}
 					}
 				} else {
@@ -17172,17 +17411,17 @@ public class Organism extends Rectangle {
 				useDecayEnergy(takenEnergyPink);
 				if (!org.alive && org._energy < Utils.tol) {
 					if (_nitrogenStored < _nitrogenMax ) {
-						_nitrogenStored += 0.5 * org._nitrogenStored;
-						org._nitrogenStored -= 0.5 * org._nitrogenStored;
+						_nitrogenStored += 0.5625 * org._nitrogenStored;
+						org._nitrogenStored -= 0.5625 * org._nitrogenStored;
 						if (_nitrogenStored > _nitrogenMax ) {
 							if (org._nitrogenType%2==0) {
-								if (org._nitrogenType==4) {
-				    				useAmmonia(0.875 * (_nitrogenStored - _nitrogenMax));
-				    			}
+								if (org._nitrogenType==6) {
+									useAmmonia(0.25 * (_nitrogenStored - _nitrogenMax));
+								}
 								useNitrogen(_nitrogenStored - _nitrogenMax);
 				    		} else {
 				    			if (org._nitrogenType==1) {
-				    				useNitrogen(0.875 * (_nitrogenStored - _nitrogenMax));
+				    				useNitrogen(0.9 * (_nitrogenStored - _nitrogenMax));
 				    			}
 				    			useAmmonia(_nitrogenStored - _nitrogenMax);
 				    		}
@@ -17287,7 +17526,7 @@ public class Organism extends Rectangle {
 						    // The other organism will be shown in yellow
 						    org.setColor(Color.YELLOW);
 						} else {
-							if ((org._framesColor < 0) || (org._ishox4)) {
+							if ((org._framesColor < 0) || (org._ishox4) || (_maroonversion == org._symmetry)) {
 								// Get energy depending on segment length
 								if (_maroonversion == 10) {
 									if (org._ishox4) {
@@ -17358,7 +17597,7 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case C4:
-				if ((org._dodge) && ((org._canreact) || (_maroonversion < 9)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
+				if ((org._dodge) && ((org._canreact) || (_maroonversion != 9)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 					org.setColor(Utils.ColorTEAL);
 					setColor(Utils.ColorMAROON);
 				} else {
@@ -17761,7 +18000,7 @@ public class Organism extends Rectangle {
 			case GOLD:
 			case SPORE:
 				if ((_isenhanced) && (org._isaplant)) {
-					if ((org._dodge) && ((org._canreact) || (_maroonversion < 9)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
+					if ((org._dodge) && ((org._canreact) || (_maroonversion != 9)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 						org.setColor(Utils.ColorTEAL);
 						setColor(Utils.ColorMAROON);
 					} else {
@@ -17878,7 +18117,7 @@ public class Organism extends Rectangle {
 			    break;
 				} else {
 					if ((_isenhanced) && (org._isaplant)) {
-						if ((org._dodge) && ((org._canreact) || (_maroonversion < 9)) && (org._framesColor <= 0) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
+						if ((org._dodge) && ((org._canreact) || (_maroonversion != 9)) && (org._framesColor <= 0) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 							org.setColor(Utils.ColorTEAL);
 							setColor(Utils.ColorMAROON);
 						} else {
@@ -17938,7 +18177,7 @@ public class Organism extends Rectangle {
 				break;
 				} else {
 					if ((_isenhanced) && (org._isaplant)) {
-						if ((org._dodge) && ((org._canreact) || (_maroonversion < 9)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
+						if ((org._dodge) && ((org._canreact) || (_maroonversion != 9)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 							org.setColor(Utils.ColorTEAL);
 							setColor(Utils.ColorMAROON);
 						} else {
@@ -18102,26 +18341,49 @@ public class Organism extends Rectangle {
 			}
 			switch (getTypeColor(org._segColor[oseg])) {
 		    case WHITE:
-				if ((org._isaplant) || (_creamversion == 2) || (org._isaconsumer) || (org._isafungus) || (org._plagueversion > 0) || (org._isauburn)) {
+				if ((org._isaplant) || ((_creamversion == 1) && (!_isaplant)) || (org._isaconsumer) || (org._isafungus) || (org._plagueversion > 0) || (org._isauburn)) {
 					if (org._lavender > 0) {
 						if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Utils.ColorCREAM);
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Utils.ColorCREAM);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-							// The other organism will be shown in green brown
-							org.setColor(Utils.ColorGREENBROWN);
+							if ((_creamversion == 3) || (!active)) {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							} else if (_creamversion == 2) {								
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in broken
+								org.setColor(Utils.ColorBROKEN);
+							} else {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							}
 							// This organism will be shown in cream
 							setColor(Utils.ColorCREAM);
 						}
@@ -18129,22 +18391,39 @@ public class Organism extends Rectangle {
 				}
 			    break;
 		    case LEAF:
-		    	if ((org._dodge) && ((_creamversion <= 2) || (!_hasgoodvision)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
+		    	if ((org._dodge) && (active) && (((org._framesColor <= 0) && (!_hasgoodvision)) || (_creamversion == 1)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 					org.setColor(Utils.ColorTEAL);
 					setColor(Utils.ColorCREAM);
 				} else {
 					if (org._lavender > 0) {
 						if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							if ((org._modifiesleaf) && ((_isenhanced) || (!active)) && (_creamversion == 3)) {
+								// This organism will be shown in dark gray
+							    setColor(Color.DARK_GRAY);
+							} else {
+								// This organism will be shown in cream
+								setColor(Utils.ColorCREAM);
+							}
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Utils.ColorCREAM);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
@@ -18158,24 +18437,57 @@ public class Organism extends Rectangle {
 								    setColor(Color.DARK_GRAY);
 								} else {
 									if (org._framesColor > 0) {
-										// Get energy depending on segment length
-										takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-										// The other organism will be shown in green brown
-										org.setColor(Utils.ColorGREENBROWN);
+										if ((_creamversion == 3) || (!active)) {
+											// Get energy depending on segment length
+											takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+											// The other organism will be shown in green brown
+											org.setColor(Utils.ColorGREENBROWN);
+										} else if (_creamversion == 2) {								
+											// Get energy depending on segment length
+											takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+											// The other organism will be shown in broken
+											org.setColor(Utils.ColorBROKEN);
+										} else {
+											// Get energy depending on segment length
+											takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+											// The other organism will be shown in green brown
+											org.setColor(Utils.ColorGREENBROWN);
+										}
+										// This organism will be shown in cream
+										setColor(Utils.ColorCREAM);
 									} else {
-										// Get energy depending on segment length
-										takenEnergyCream = Utils.between((0.01 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-										// The other organism will be shown in dark olive
-										org.setColorforLeaf(Utils.ColorDARKOLIVE);
+										if ((_creamversion >= 2) || (!active)) {
+											// Get energy depending on segment length
+											takenEnergyCream = Utils.between((0.02 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+											// The other organism will be shown in dark olive
+											org.setColorforLeaf(Utils.ColorDARKOLIVE);
+										} else {
+											// Get energy depending on segment length
+											takenEnergyCream = Utils.between((0.0048 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+											// The other organism will be shown in dark olive
+											org.setColorforLeaf(Utils.ColorDARKOLIVE);
+										}
 									}
 									// This organism will be shown in cream
 									setColor(Utils.ColorCREAM);
 								}
 							} else {
-								// Get energy depending on segment length
-								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-								// The other organism will be shown in green brown
-								org.setColor(Utils.ColorGREENBROWN);
+								if ((_creamversion == 3) || (!active)) {
+									// Get energy depending on segment length
+									takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									// The other organism will be shown in green brown
+									org.setColor(Utils.ColorGREENBROWN);
+								} else if (_creamversion == 2) {								
+									// Get energy depending on segment length
+									takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									// The other organism will be shown in broken
+									org.setColor(Utils.ColorBROKEN);
+								} else {
+									// Get energy depending on segment length
+									takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									// The other organism will be shown in green brown
+									org.setColor(Utils.ColorGREENBROWN);
+								}
 								// This organism will be shown in cream
 								setColor(Utils.ColorCREAM);
 							}
@@ -18209,29 +18521,52 @@ public class Organism extends Rectangle {
 			case DARKGRAY:
 			case GOLD:
 			case SPORE:
-				if ((org._dodge) && ((_creamversion <= 2) || (!_hasgoodvision)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
+				if ((org._dodge) && (active) && (((org._framesColor <= 0) && (!_hasgoodvision)) || (_creamversion == 1)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 					org.setColor(Utils.ColorTEAL);
 					setColor(Utils.ColorCREAM);
 				} else {
 					if (org._lavender > 0) {
 						if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Utils.ColorCREAM);
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Utils.ColorCREAM);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-							// The other organism will be shown in green brown
-							org.setColor(Utils.ColorGREENBROWN);
+							if ((_creamversion == 3) || (!active)) {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							} else if (_creamversion == 2) {								
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in broken
+								org.setColor(Utils.ColorBROKEN);
+							} else {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							}
 							// This organism will be shown in cream
 							setColor(Utils.ColorCREAM);
 						}
@@ -18242,23 +18577,46 @@ public class Organism extends Rectangle {
 		    	if (((org._isaplant) && (org._createlavender == 0)) || (org._isenhanced)) {
 		    		if (org._lavender > 0) {
 		    			if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Utils.ColorCREAM);
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Utils.ColorCREAM);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-							// The other organism will be shown in green brown
-							org.setColor(Utils.ColorGREENBROWN);
+							if ((_creamversion == 3) || (!active)) {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							} else if (_creamversion == 2) {								
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in broken
+								org.setColor(Utils.ColorBROKEN);
+							} else {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							}
 							// This organism will be shown in cream
 							setColor(Utils.ColorCREAM);
 						}
@@ -18273,29 +18631,52 @@ public class Organism extends Rectangle {
 				} else {
 					if (org._lavender > 0) {
 						if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
-						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						if ((_isenhanced) && (_creamversion == 3)) {
-						    // This organism will be shown in dark gray
-						    setColor(Color.DARK_GRAY);
-						} else {
-							// This organism will be shown in cream
-							setColor(Utils.ColorCREAM);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							if ((_isenhanced) && (_creamversion == 3)) {
+							    // This organism will be shown in dark gray
+							    setColor(Color.DARK_GRAY);
+							} else {
+								// This organism will be shown in cream
+								setColor(Utils.ColorCREAM);
+							}
 						}
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-							// The other organism will be shown in green brown
-							org.setColor(Utils.ColorGREENBROWN);
+							if ((_creamversion == 3) || (!active)) {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							} else if (_creamversion == 2) {								
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in broken
+								org.setColor(Utils.ColorBROKEN);
+							} else {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							}
 							if ((_isenhanced) && (_creamversion == 3)) {
 							    // This organism will be shown in dark gray
 							    setColor(Color.DARK_GRAY);
@@ -18319,23 +18700,46 @@ public class Organism extends Rectangle {
 						// Doesn't have energy to use the shield
 						if (org._lavender > 0) {
 							if (_blackversion == -1) {
-								org._lavender -= (180 + Math.round(_m[seg])) * 20;
+								org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+								if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+				    		    	org._lavender = 1;
+				    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+								} else {
+									if (org._lavender <= 0) {
+										org._lavender = 0;
+									} else {
+										org.setColor(Utils.ColorLIGHT_BLUE);
+									}
+								}
+								setColor(Utils.ColorDARK);
 							} else {
-								org._lavender -= 180 + Math.round(_m[seg]);
+								org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+								setColor(Utils.ColorCREAM);
 							}
-							if (org._lavender <= 0) {
-								org._lavender = 0;
-							} else {
-								org.setColor(Utils.ColorLIGHT_BLUE);
-							}
-							setColor(Utils.ColorCREAM);
 						}
 						if (org._lavender <= 0) {
 							if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-								// Get energy depending on segment length
-								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-								// The other organism will be shown in green brown
-								org.setColor(Utils.ColorGREENBROWN);
+								if ((_creamversion == 3) || (!active)) {
+									// Get energy depending on segment length
+									takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									// The other organism will be shown in green brown
+									org.setColor(Utils.ColorGREENBROWN);
+								} else if (_creamversion == 2) {								
+									// Get energy depending on segment length
+									takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									// The other organism will be shown in broken
+									org.setColor(Utils.ColorBROKEN);
+								} else {
+									// Get energy depending on segment length
+									takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									// The other organism will be shown in green brown
+									org.setColor(Utils.ColorGREENBROWN);
+								}
 								// This organism will be shown in cream
 								setColor(Utils.ColorCREAM);
 							}
@@ -18347,16 +18751,27 @@ public class Organism extends Rectangle {
 		    	if ((_isenhanced) && (_creamversion == 3)) {
 		    		if (org._lavender > 0) {
 		    			if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Color.DARK_GRAY);
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Color.DARK_GRAY);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
@@ -18369,20 +18784,31 @@ public class Organism extends Rectangle {
 						}
 					}
 				} else {
-					if ((active) || (org._skyversion == 1)) {
-						if (((!_isfrozen) || (_healing > 0)) && (org._createlavender == 0)) {
+					if (((active) && (_creamversion == 3)) || ((org._skyversion == 1) && (!active))) {
+						if (org._createlavender == 0) {
 							if (org._lavender > 0) {
 								if (_blackversion == -1) {
-									org._lavender -= (180 + Math.round(_m[seg])) * 20;
+									org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+									if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+					    		    	org._lavender = 1;
+					    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+									} else {
+										if (org._lavender <= 0) {
+											org._lavender = 0;
+										} else {
+											org.setColor(Utils.ColorLIGHT_BLUE);
+										}
+									}
+									setColor(Utils.ColorDARK);
 								} else {
-									org._lavender -= 180 + Math.round(_m[seg]);
+									org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+									if (org._lavender <= 0) {
+										org._lavender = 0;
+									} else {
+										org.setColor(Utils.ColorLIGHT_BLUE);
+									}
+									setColor(Utils.ColorCREAM);
 								}
-								if (org._lavender <= 0) {
-									org._lavender = 0;
-								} else {
-									org.setColor(Utils.ColorLIGHT_BLUE);
-								}
-								setColor(Utils.ColorCREAM);
 							}
 							if (org._lavender <= 0) {
 								if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
@@ -18402,90 +18828,96 @@ public class Organism extends Rectangle {
 				}
 			    break;
 		    case OLIVE:
-		    	if (org._lavender > 0) {
-					if (_blackversion == -1) {
-						org._lavender -= (180 + Math.round(_m[seg])) * 20;
-					} else {
-						org._lavender -= 180 + Math.round(_m[seg]);
-					}
-					if (org._lavender <= 0) {
-						org._lavender = 0;
-					} else {
-						org.setColor(Utils.ColorLIGHT_BLUE);
-					}
-					setColor(Utils.ColorCREAM);
-				}
-				if (org._lavender <= 0) {
-					if ((_creamversion == 2) && (active)) {
-						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.01 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-							// The other organism will be shown in broken
-							org.setColor(Utils.ColorBROKEN);
-							// This organism will be shown in cream
-							setColor(Utils.ColorCREAM);
-						}
-					} else {
-						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-							// The other organism will be shown in green brown
-							org.setColor(Utils.ColorGREENBROWN);
-							// This organism will be shown in cream
-							setColor(Utils.ColorCREAM);
-						}
-					}
-				}
-				break;
-		    case OCHRE:
-		    	if (org._isaplant) {
-		    		if (org._lavender > 0) {
-		    			if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
-						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
-						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Utils.ColorCREAM);
-					}
-					if (org._lavender <= 0) {
-						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-							// The other organism will be shown in green brown
-							org.setColor(Utils.ColorGREENBROWN);
-							// This organism will be shown in cream
-							setColor(Utils.ColorCREAM);
-						}
-					}
-		    	} else {
-		    		if ((_isenhanced) && (_creamversion == 3)) {
-			    		if (org._lavender > 0) {
-			    			if (_blackversion == -1) {
-								org._lavender -= (180 + Math.round(_m[seg])) * 20;
+		    	if ((_creamversion >= 2) || (!active)) {
+	    			if (org._lavender > 0) {
+	    				if (_blackversion == -1) {
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
 							} else {
-								org._lavender -= 180 + Math.round(_m[seg]);
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
 							}
+							setColor(Utils.ColorDARK);
+						} else {
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
 							if (org._lavender <= 0) {
 								org._lavender = 0;
 							} else {
 								org.setColor(Utils.ColorLIGHT_BLUE);
 							}
-							setColor(Color.DARK_GRAY);
+							setColor(Utils.ColorCREAM);
 						}
-						if (org._lavender <= 0) {
-							if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
+					}
+					if (org._lavender <= 0) {
+						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
+							if ((_creamversion == 3) || (!active)) {
 								// Get energy depending on segment length
 								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
 								// The other organism will be shown in green brown
 								org.setColor(Utils.ColorGREENBROWN);
-								// This organism will be shown in dark gray
-							    setColor(Color.DARK_GRAY);
+							} else if (_creamversion == 2) {								
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in broken
+								org.setColor(Utils.ColorBROKEN);
 							}
+							// This organism will be shown in cream
+							setColor(Utils.ColorCREAM);
+						}
+					}
+	    		}
+		    	break;
+		    case OCHRE:
+		    	if ((org._isaplant) || (_creamversion == 1)) {
+		    		if (org._lavender > 0) {
+		    			if (_blackversion == -1) {
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
+						} else {
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Utils.ColorCREAM);
+						}
+					}
+					if (org._lavender <= 0) {
+						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
+							if ((_creamversion == 3) || (!active)) {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							} else if (_creamversion == 2) {								
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in broken
+								org.setColor(Utils.ColorBROKEN);
+							} else {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							}
+							// This organism will be shown in cream
+							setColor(Utils.ColorCREAM);
 						}
 					}
 		    	}
@@ -18494,16 +18926,33 @@ public class Organism extends Rectangle {
 		    	if (((_isenhanced) && (_creamversion == 3)) || (!active)) {
 		    		if (org._lavender > 0) {
 		    			if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							if (active) {
+								// This organism will be shown in dark gray
+							    setColor(Color.DARK_GRAY);
+							} else {
+								// This organism will be shown in cream
+								setColor(Utils.ColorCREAM);
+							}
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Color.DARK_GRAY);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
@@ -18526,16 +18975,27 @@ public class Organism extends Rectangle {
 		    	if (((_isenhanced) || (!active)) && (_creamversion == 3)) {
 		    		if (org._lavender > 0) {
 		    			if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Color.DARK_GRAY);
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Color.DARK_GRAY);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
@@ -18562,21 +19022,82 @@ public class Organism extends Rectangle {
 				} else {
 					if (org._lavender > 0) {
 						if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Utils.ColorCREAM);
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
+					}
+					if (org._lavender <= 0) {
+						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
+							if ((_creamversion == 3) || (!active)) {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							} else if (_creamversion == 2) {								
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in broken
+								org.setColor(Utils.ColorBROKEN);
+							} else {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							}
+							// This organism will be shown in cream
+							setColor(Utils.ColorCREAM);
+						}
+					}
+				}
+				break;
+		    case PINK:
+		    	if ((active) && (_creamversion == 1)) {
+					if (org._lavender > 0) {
+						if (_blackversion == -1) {
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Utils.ColorCREAM);
 						}
-						setColor(Utils.ColorCREAM);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
 							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
 							// The other organism will be shown in green brown
 							org.setColor(Utils.ColorGREENBROWN);
 							// This organism will be shown in cream
@@ -18584,31 +19105,78 @@ public class Organism extends Rectangle {
 						}
 					}
 				}
-				break;
+		    	break;
 		    case ORANGE:
 		    case FIRE:
 			case RED:
-			case MAROON:
 			case CRIMSON:
-			case PINK:
 				if ((_isenhanced) && (_creamversion == 1)) {
 					if (org._lavender > 0) {
 						if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Color.DARK_GRAY);
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Color.DARK_GRAY);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
 							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in green brown
+							org.setColor(Utils.ColorGREENBROWN);
+							// This organism will be shown in dark gray
+						    setColor(Color.DARK_GRAY);
+						}
+					}
+				}
+			    break;
+			case MAROON:
+				if ((_isenhanced) && (_creamversion == 1) && (org._createlavender == 0)) {
+					if (org._lavender > 0) {
+						if (_blackversion == -1) {
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
+						} else {
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Color.DARK_GRAY);
+						}
+					}
+					if (org._lavender <= 0) {
+						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
+							// Get energy depending on segment length
+							takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
 							// The other organism will be shown in green brown
 							org.setColor(Utils.ColorGREENBROWN);
 							// This organism will be shown in dark gray
@@ -18620,18 +19188,30 @@ public class Organism extends Rectangle {
 			case FRUIT:
 				if (org._sporeversion == 2) {
 					if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-						// Get energy depending on segment length
-						takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-						// The other organism will be shown in green brown
-						org.setColor(Utils.ColorGREENBROWN);
+						if ((_creamversion == 3) || (!active)) {
+							// Get energy depending on segment length
+							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in green brown
+							org.setColor(Utils.ColorGREENBROWN);
+						} else if (_creamversion == 2) {								
+							// Get energy depending on segment length
+							takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in broken
+							org.setColor(Utils.ColorBROKEN);
+						} else {
+							// Get energy depending on segment length
+							takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in green brown
+							org.setColor(Utils.ColorGREENBROWN);
+						}
 						// This organism will be shown in cream
 						setColor(Utils.ColorCREAM);
 					}
 				} else {
-					if (_creamversion == 2) {
+					if ((_creamversion == 1) && (!_isaplant)) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
 							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
 							// The other organism will be shown in green brown
 							org.setColor(Utils.ColorGREENBROWN);
 							// This organism will be shown in cream
@@ -18645,29 +19225,52 @@ public class Organism extends Rectangle {
 				if (_altruist) {
                 break;
 				} else {
-					if ((org._dodge) && ((_creamversion <= 2) || (!_hasgoodvision)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
+					if ((org._dodge) && (active) && (((org._framesColor <= 0) && (!_hasgoodvision)) || (_creamversion == 1)) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 						org.setColor(Utils.ColorTEAL);
 						setColor(Utils.ColorCREAM);
 					} else {
 						if (org._lavender > 0) {
 							if (_blackversion == -1) {
-								org._lavender -= (180 + Math.round(_m[seg])) * 20;
+								org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+								if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+				    		    	org._lavender = 1;
+				    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+								} else {
+									if (org._lavender <= 0) {
+										org._lavender = 0;
+									} else {
+										org.setColor(Utils.ColorLIGHT_BLUE);
+									}
+								}
+								setColor(Utils.ColorDARK);
 							} else {
-								org._lavender -= 180 + Math.round(_m[seg]);
+								org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+								setColor(Utils.ColorCREAM);
 							}
-							if (org._lavender <= 0) {
-								org._lavender = 0;
-							} else {
-								org.setColor(Utils.ColorLIGHT_BLUE);
-							}
-							setColor(Utils.ColorCREAM);
 						}
 						if (org._lavender <= 0) {
 							if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-								// Get energy depending on segment length
-								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-								// The other organism will be shown in green brown
-								org.setColor(Utils.ColorGREENBROWN);
+								if ((_creamversion == 3) || (!active)) {
+									// Get energy depending on segment length
+									takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									// The other organism will be shown in green brown
+									org.setColor(Utils.ColorGREENBROWN);
+								} else if (_creamversion == 2) {								
+									// Get energy depending on segment length
+									takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									// The other organism will be shown in broken
+									org.setColor(Utils.ColorBROKEN);
+								} else {
+									// Get energy depending on segment length
+									takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									// The other organism will be shown in green brown
+									org.setColor(Utils.ColorGREENBROWN);
+								}
 								// This organism will be shown in cream
 								setColor(Utils.ColorCREAM);
 							}
@@ -18676,11 +19279,11 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case CREAM:
-				if ((_creamversion <= 2) && (_hasgoodvision) && (active)) {
-					if ((org._creamversion <= 2) && (org._hasgoodvision) && (org.active)) {
+				if ((_creamversion == 1) && (_hasgoodvision) && (active)) {
+					if ((org._creamversion == 1) && (org._hasgoodvision) && (org.active)) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
 							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
 							// The other organism will be shown in cream
 							org.setColor(Utils.ColorCREAM);
 							// This organism will be shown in cream
@@ -18690,7 +19293,7 @@ public class Organism extends Rectangle {
 						if (!org.active) {
 							if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
 								// Get energy depending on segment length
-								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
 								// The other organism will be shown in green brown
 								org.setColor(Utils.ColorGREENBROWN);
 								// This organism will be shown in cream
@@ -18699,21 +19302,32 @@ public class Organism extends Rectangle {
 						} else {
 							if (org._lavender > 0) {
 								if (_blackversion == -1) {
-									org._lavender -= (180 + Math.round(_m[seg])) * 20;
+									org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+									if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+					    		    	org._lavender = 1;
+					    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+									} else {
+										if (org._lavender <= 0) {
+											org._lavender = 0;
+										} else {
+											org.setColor(Utils.ColorLIGHT_BLUE);
+										}
+									}
+									setColor(Utils.ColorDARK);
 								} else {
-									org._lavender -= 180 + Math.round(_m[seg]);
+									org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+									if (org._lavender <= 0) {
+										org._lavender = 0;
+									} else {
+										org.setColor(Utils.ColorLIGHT_BLUE);
+									}
+									setColor(Utils.ColorCREAM);
 								}
-								if (org._lavender <= 0) {
-									org._lavender = 0;
-								} else {
-									org.setColor(Utils.ColorLIGHT_BLUE);
-								}
-								setColor(Utils.ColorCREAM);
 							}
 							if (org._lavender <= 0) {
 								if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
 									// Get energy depending on segment length
-									takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+									takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
 									// The other organism will be shown in green brown
 									org.setColor(Utils.ColorGREENBROWN);
 									// This organism will be shown in cream
@@ -18725,21 +19339,11 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case LAVENDER:
-				if (org._isenhanced) {
-					useEnergy(Utils.between((1/Utils.LAVENDER_ENERGY_CONSUMPTION), 0, _energy));
-					if (org._lavender < Utils.LAVENDER_SHIELD) {
-						org._lavender += 1000;
-						if (org._lavender >= Utils.LAVENDER_SHIELD) {
-							org._lavender = Utils.LAVENDER_SHIELD;
-						}
-					}
-				} else {
-					useEnergy(Utils.between((0.2/Utils.LAVENDER_ENERGY_CONSUMPTION), 0, _energy));
-					if (org._lavender < Utils.LAVENDER_SHIELD) {
-						org._lavender += 200;
-						if (org._lavender >= Utils.LAVENDER_SHIELD) {
-							org._lavender = Utils.LAVENDER_SHIELD;
-						}
+				useEnergy(Utils.between(((0.18 / (1 + (int)(_symmetry / 2))) /Utils.LAVENDER_ENERGY_CONSUMPTION), 0, _energy));
+				if (org._lavender < Utils.LAVENDER_SHIELD) {
+					org._lavender += (int)(180 / (1 + (int)(_symmetry / 2)));
+					if (org._lavender >= Utils.LAVENDER_SHIELD) {
+						org._lavender = Utils.LAVENDER_SHIELD;
 					}
 				}
 				// The other organism will be shown in lavender
@@ -18751,34 +19355,36 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case MINT:
-				if (_healing > 0) {
-					if (org.useEnergy(Utils.MINT_ENERGY_CONSUMPTION/10)) {
-					    _segColor[seg] = Utils.ColorDARKFIRE;
-					    if (_indigo > 0) {
-					    	_mphoto[seg] = -20.4;
-					    } else {
-					    	_mphoto[seg] = -20.5;
-					    }
-					    org.setColor(Utils.ColorMINT);
-					    _useextraeffects = true;
-					    _isinjured =true;
-					}
-			    } else {
-			    	if (_isaplant) {
+				if (!org._dodge) {
+					if (_healing > 0) {
 						if (org.useEnergy(Utils.MINT_ENERGY_CONSUMPTION/10)) {
-						    _segColor[seg] = Utils.ColorBROKEN;
-						    _mphoto[seg] = -20;
+						    _segColor[seg] = Utils.ColorDARKFIRE;
+						    if (_indigo > 0) {
+						    	_mphoto[seg] = -20.4;
+						    } else {
+						    	_mphoto[seg] = -20.5;
+						    }
 						    org.setColor(Utils.ColorMINT);
+						    _useextraeffects = true;
 						    _isinjured =true;
 						}
-					} else {
-				    	if (org.useEnergy(Utils.MINT_ENERGY_CONSUMPTION/10)) {
-						    _segColor[seg] = Utils.ColorLIGHTBROWN;
-						    _mphoto[seg] = -20;
-						    org.setColor(Utils.ColorMINT);
-						    _isinjured =true;
-				    	}
-				    }
+				    } else {
+				    	if (_isaplant) {
+							if (org.useEnergy(Utils.MINT_ENERGY_CONSUMPTION/10)) {
+							    _segColor[seg] = Utils.ColorBROKEN;
+							    _mphoto[seg] = -20;
+							    org.setColor(Utils.ColorMINT);
+							    _isinjured =true;
+							}
+						} else {
+					    	if (org.useEnergy(Utils.MINT_ENERGY_CONSUMPTION/10)) {
+							    _segColor[seg] = Utils.ColorLIGHTBROWN;
+							    _mphoto[seg] = -20;
+							    org.setColor(Utils.ColorMINT);
+							    _isinjured =true;
+					    	}
+					    }
+					}
 				}
 				break;
 			case DARK:
@@ -18787,24 +19393,47 @@ public class Organism extends Rectangle {
 					org.mimicColor();
 				} else {
 					if (org._lavender > 0) {
-						if (_blackversion == -1) {
-							org._lavender -= (180 + Math.round(_m[seg])) * 20;
+						if ((_blackversion == -1) && (org._blackversion != -1)) {
+							org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+							if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+			    		    	org._lavender = 1;
+			    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+							} else {
+								if (org._lavender <= 0) {
+									org._lavender = 0;
+								} else {
+									org.setColor(Utils.ColorLIGHT_BLUE);
+								}
+							}
+							setColor(Utils.ColorDARK);
 						} else {
-							org._lavender -= 180 + Math.round(_m[seg]);
+							org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+							setColor(Utils.ColorCREAM);
 						}
-						if (org._lavender <= 0) {
-							org._lavender = 0;
-						} else {
-							org.setColor(Utils.ColorLIGHT_BLUE);
-						}
-						setColor(Utils.ColorCREAM);
 					}
 					if (org._lavender <= 0) {
 						if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-							// Get energy depending on segment length
-							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-							// The other organism will be shown in green brown
-							org.setColor(Utils.ColorGREENBROWN);
+							if ((_creamversion == 3) || (!active)) {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							} else if (_creamversion == 2) {								
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in broken
+								org.setColor(Utils.ColorBROKEN);
+							} else {
+								// Get energy depending on segment length
+								takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								// The other organism will be shown in green brown
+								org.setColor(Utils.ColorGREENBROWN);
+							}
 							// This organism will be shown in cream
 							setColor(Utils.ColorCREAM);
 						}
@@ -18814,8 +19443,60 @@ public class Organism extends Rectangle {
 			case SPIKEPOINT:
 			case CORAL:
 				break;
+			case BROKEN:
+			case DARKFIRE:
+			case LIGHTBROWN:
+			case GREENBROWN:
+			case LIGHT_BLUE:
+			case DEADBARK:
+			case ICE:
+				if (org._lavender > 0) {
+					if (_blackversion == -1) {
+						org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+						if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+		    		    	org._lavender = 1;
+		    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+						} else {
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+						}
+						setColor(Utils.ColorDARK);
+					} else {
+						org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+						if (org._lavender <= 0) {
+							org._lavender = 0;
+						} else {
+							org.setColor(Utils.ColorLIGHT_BLUE);
+						}
+						setColor(Utils.ColorCREAM);
+					}
+				}
+				if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
+					if ((_creamversion == 3) || (!active)) {
+						// Get energy depending on segment length
+						takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+						// The other organism will be shown in green brown
+						org.setColor(Utils.ColorGREENBROWN);
+					} else if (_creamversion == 2) {								
+						// Get energy depending on segment length
+						takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+						// The other organism will be shown in broken
+						org.setColor(Utils.ColorBROKEN);
+					} else {
+						// Get energy depending on segment length
+						takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+						// The other organism will be shown in green brown
+						org.setColor(Utils.ColorGREENBROWN);
+					}
+					// This organism will be shown in cream
+					setColor(Utils.ColorCREAM);
+				}
+				break;
 			case BROWN:
-				if ((!active) && (_creamversion == 1)) {
+				if ((!active) && (_creamversion == 2)) {
 					if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
 						// Get energy depending on segment length
 						takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
@@ -18832,23 +19513,46 @@ public class Organism extends Rectangle {
 			default:
 				if (org._lavender > 0) {
 					if (_blackversion == -1) {
-						org._lavender -= (180 + Math.round(_m[seg])) * 20;
+						org._lavender -= ((180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2))) * 2;
+						if ((!org._hasgoodvision) && (org._lavender >= 1)) {
+		    		    	org._lavender = 1;
+		    		    	org.setColor(Utils.ColorLIGHT_BLUE);
+						} else {
+							if (org._lavender <= 0) {
+								org._lavender = 0;
+							} else {
+								org.setColor(Utils.ColorLIGHT_BLUE);
+							}
+						}
+						setColor(Utils.ColorDARK);
 					} else {
-						org._lavender -= 180 + Math.round(_m[seg]);
+						org._lavender -= (180 + Math.round(_m[seg])) * (1 + (int)(_symmetry / 2));
+						if (org._lavender <= 0) {
+							org._lavender = 0;
+						} else {
+							org.setColor(Utils.ColorLIGHT_BLUE);
+						}
+						setColor(Utils.ColorCREAM);
 					}
-					if (org._lavender <= 0) {
-						org._lavender = 0;
-					} else {
-						org.setColor(Utils.ColorLIGHT_BLUE);
-					}
-					setColor(Utils.ColorCREAM);
 				}
 				if (org._lavender <= 0) {
 					if (useEnergy(Utils.CREAM_ENERGY_CONSUMPTION)) {
-						// Get energy depending on segment length
-						takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
-						// The other organism will be shown in green brown
-						org.setColor(Utils.ColorGREENBROWN);
+						if ((_creamversion == 3) || (!active)) {
+							// Get energy depending on segment length
+							takenEnergyCream = Utils.between((0.1 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in green brown
+							org.setColor(Utils.ColorGREENBROWN);
+						} else if (_creamversion == 2) {								
+							// Get energy depending on segment length
+							takenEnergyCream = Utils.between((0.067 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in broken
+							org.setColor(Utils.ColorBROKEN);
+						} else {
+							// Get energy depending on segment length
+							takenEnergyCream = Utils.between((0.024 * _m[seg]) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in green brown
+							org.setColor(Utils.ColorGREENBROWN);
+						}
 						// This organism will be shown in cream
 						setColor(Utils.ColorCREAM);
 					}
@@ -18860,12 +19564,14 @@ public class Organism extends Rectangle {
 				_energy += takenEnergyCream;
 				if (active) {
 					if (_creamversion == 2) {
-						takenEnergyCream = takenEnergyCream * Utils.ORGANIC_SUBS_PRODUCED;
+						takenEnergyCream = takenEnergyCream * 0.005 * Utils.CREAM_ORGANIC_SUBS_PRODUCED;
+					} else if (_creamversion == 3) {
+						takenEnergyCream = takenEnergyCream * 0.5 * Utils.CREAM_ORGANIC_SUBS_PRODUCED;
 					} else {
 						takenEnergyCream = takenEnergyCream * Utils.CREAM_ORGANIC_SUBS_PRODUCED;
 					}
 				} else {
-					takenEnergyCream = takenEnergyCream * 0.01 * Utils.CREAM_ORGANIC_SUBS_PRODUCED;
+					takenEnergyCream = takenEnergyCream * 0.005 * Utils.CREAM_ORGANIC_SUBS_PRODUCED;
 				}
 				useBreathing(takenEnergyCream);
 		    }
@@ -18879,7 +19585,22 @@ public class Organism extends Rectangle {
 			switch (getTypeColor(org._segColor[oseg])) {
 			case SPIKEPOINT:
 			case OLDBARK:
+				break;
 			case CREAM:
+				if (_isenhanced) {
+					break;
+				} else {
+					if (_hasgoodvision) {
+						if (useEnergy(Utils.SPIKE_ENERGY_CONSUMPTION)) {
+							// Get energy depending on segment length
+							takenEnergySpike = Utils.between((2 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+							// The other organism will be shown in dark lilac
+						    org.setColor(Utils.ColorDARKLILAC);
+						    // This organism will be shown in spike
+							setColor(Utils.ColorSPIKE);
+						}
+					}
+				}
 				break;
 			case SPIKE:
 		    	if ((org._isaplant) || (org._isenhanced)) {
@@ -19526,8 +20247,13 @@ public class Organism extends Rectangle {
 					if (_isaplant) {
 						if (useEnergy(Utils.SPIKE_ENERGY_CONSUMPTION)) {
 							if (org._isenhanced) {
-								// Get energy depending on segment length
-								takenEnergySpike = Utils.between((3 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								if ((org._maroonversion == _symmetry) || ((_ishox4) && (org._maroonversion == 10))) {
+									// Get energy depending on segment length
+									takenEnergySpike = Utils.between((2 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								} else {
+									// Get energy depending on segment length
+									takenEnergySpike = Utils.between((3.5 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
+								}
 							} else {
 								// Get energy depending on segment length
 								takenEnergySpike = Utils.between((5 * Math.sqrt(_m[seg])) * Utils.ORGANIC_OBTAINED_ENERGY, 0, org._energy);
@@ -20251,7 +20977,7 @@ public class Organism extends Rectangle {
 			double takenEnergy = 0;
 			switch (getTypeColor(org._segColor[oseg])) {
 			case SILVER:
-				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced)) {
+				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced) && (!_isakiller)) {
 					if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (org._nTotalKills > 0))) {
 						if (useEnergy(Utils.SILVER_ENERGY_CONSUMPTION)) {
 					        org.infectedBy(this);
@@ -20292,7 +21018,7 @@ public class Organism extends Rectangle {
 				break;
 			case WHITE:
 			case PLAGUE:
-				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced)) {
+				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced) && (!_isakiller)) {
 					if ((org._isaplant) || (org._isaconsumer)) {
 						if (useEnergy(Utils.SILVER_ENERGY_CONSUMPTION)) {
 					        org.infectedBy(this);
@@ -20405,7 +21131,7 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case LEAF:
-				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && ((!_isenhanced) || (!org._modifiesleaf))) {
+				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (((!_isenhanced) && (!_isakiller)) || (!org._modifiesleaf))) {
 					if ((org._dodge) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 						org._hasdodged =true;
 						org.setColor(Utils.ColorTEAL);
@@ -20830,7 +21556,7 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case BLUE:
-				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced)) {
+				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced) && (!_isakiller)) {
 					if ((org._isaplant) || (org._isaconsumer)) {
 						if (useEnergy(Utils.SILVER_ENERGY_CONSUMPTION)) {
 					        org.infectedBy(this);
@@ -20864,7 +21590,7 @@ public class Organism extends Rectangle {
 				}
 				break;
 			case CREAM:
-				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced)) {
+				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced) && (!_isakiller)) {
 			    	if (org._isaplant) {
 			    		if (useEnergy(Utils.SILVER_ENERGY_CONSUMPTION)) {
 					        org.infectedBy(this);
@@ -20880,7 +21606,7 @@ public class Organism extends Rectangle {
 			case OLIVE:
 			case OLDBARK:
 			case FALLOW:
-				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced)) {
+				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced) && (!_isakiller)) {
 					if ((org._isaplant) || (org._isaconsumer)) {
 						if (useEnergy(Utils.SILVER_ENERGY_CONSUMPTION)) {
 					        org.infectedBy(this);
@@ -20907,7 +21633,7 @@ public class Organism extends Rectangle {
 					org._photosynthesis -= org._mphoto[oseg]*Utils.scale[org._growthRatio-1];
 					org._mphoto[oseg] = -0.5;
 				}
-				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced)) {
+				if ((org._infectedGeneticCode != _geneticCode) && (org._nTotalInfected < _nTotalInfected) && (!_isenhanced) && (!_isakiller)) {
 					if ((!_isaplant) && (!_isaconsumer) && (!_isafungus)) {
 						if (useEnergy(Utils.SILVER_ENERGY_CONSUMPTION)) {
 						    org.infectedBy(this);
@@ -21719,17 +22445,17 @@ public class Organism extends Rectangle {
 			if (_nitrogenStored < _nitrogenMax ) {
 				if (((_segColor[seg].equals(Utils.ColorSPIKEPOINT)) && (!_isenhanced)) || (_segColor[seg].equals(Utils.ColorLILAC))) {					
 				} else {
-					_nitrogenStored += 0.5 * org._nitrogenStored;
-					org._nitrogenStored -= 0.5 * org._nitrogenStored;
+					_nitrogenStored += 0.5625 * org._nitrogenStored;
+					org._nitrogenStored -= 0.5625 * org._nitrogenStored;
 					if (_nitrogenStored > _nitrogenMax ) {
 						if (org._nitrogenType%2==0) {
-							if (org._nitrogenType==4) {
-			    				useAmmonia(0.875 * (_nitrogenStored - _nitrogenMax));
-			    			}
+							if (org._nitrogenType==6) {
+								useAmmonia(0.25 * (_nitrogenStored - _nitrogenMax));
+							}
 							useNitrogen(_nitrogenStored - _nitrogenMax);
 			    		} else {
 			    			if (org._nitrogenType==1) {
-			    				useNitrogen(0.875 * (_nitrogenStored - _nitrogenMax));
+			    				useNitrogen(0.9 * (_nitrogenStored - _nitrogenMax));
 			    			}
 			    			useAmmonia(_nitrogenStored - _nitrogenMax);
 			    		}
@@ -22397,7 +23123,7 @@ public class Organism extends Rectangle {
 						}
 					}
 				} else {
-					if ((_hasgoodvision) && (org._indigo == 0)) {
+					if ((_hasgoodvision) && (org._creamversion != 2) && (org._indigo == 0)) {
 						if ((!_isaplant) && (!_isaconsumer) && (!_isafungus)) {
 							if (org._infectedGeneticCode != _geneticCode) {
 								if (useEnergy(Utils.VIRUS_ENERGY_CONSUMPTION)) {
@@ -24626,7 +25352,7 @@ public class Organism extends Rectangle {
 			case FALLOW:
 				if ((org._isakiller) || (org._isblond)) {
 					if ((org._fallowversion != _fallowversion) || (org._isinfectious) || ((!_isaconsumer) && (!_isafungus)) || (_isenhanced)) {
-				    	if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant)))) {
+				    	if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant) || (org._issilver)))) {
 							if (org._lavender > 0) {
 								if (_blackversion == -1) {
 									org.weaklavendershield();
@@ -24733,7 +25459,7 @@ public class Organism extends Rectangle {
 			case SPORE:
 			case GOLD:
 				if ((org._fallowversion != _fallowversion) || (org._isinfectious) || ((!_isaconsumer) && (!_isafungus)) || (_isenhanced)) {
-					if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant)))) {
+					if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant) || (org._issilver)))) {
 						if ((org._dodge) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 							org.setColor(Utils.ColorTEAL);
 							setColor(Utils.ColorFALLOW);
@@ -24992,7 +25718,7 @@ public class Organism extends Rectangle {
 	                break;
 				} else {
 					if ((org._fallowversion != _fallowversion) || (org._isinfectious) || ((!_isaconsumer) && (!_isafungus)) || (_isenhanced)) {
-						if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant)))) {
+						if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant) || (org._issilver)))) {
 							if ((org._dodge) && (org.useEnergy(Utils.DODGE_ENERGY_CONSUMPTION))) {
 								org.setColor(Utils.ColorTEAL);
 								setColor(Utils.ColorFALLOW);
@@ -25097,7 +25823,7 @@ public class Organism extends Rectangle {
 				break;
 			case BLUE:
 				if ((org._fallowversion != _fallowversion) || (org._isinfectious) || ((!_isaconsumer) && (!_isafungus)) || (_isenhanced)) {
-					if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant)))) {
+					if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant) || (org._issilver)))) {
 						if (org.useEnergy(Utils.BLUE_ENERGY_CONSUMPTION)) {
 	    					setColor(Utils.ColorFALLOW);
 	    					org.setColor(Color.BLUE);
@@ -25290,7 +26016,7 @@ public class Organism extends Rectangle {
 				}
 			    break;
 			case LAVENDER:
-				if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant)))) {
+				if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant) || (org._issilver)))) {
 					if (org._isenhanced) {
 						useEnergy(Utils.between((1/Utils.LAVENDER_ENERGY_CONSUMPTION), 0, _energy));
 						if (org._lavender < Utils.LAVENDER_SHIELD) {
@@ -25462,7 +26188,7 @@ public class Organism extends Rectangle {
 					}
 				} else {
 					if ((org._fallowversion != _fallowversion) || (org._isinfectious) || ((!_isaconsumer) && (!_isafungus)) || (_isenhanced)) {
-						if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant)))) {
+						if ((org._isaplant) || (org._isaconsumer) || ((org._isafungus) && (((_fallowversion == 2) && (org._antiviral == 0)) || (!_isaplant) || (org._issilver)))) {
 							if (org._lavender > 0) {
 								if (_blackversion == -1) {
 									org.weaklavendershield();
@@ -29357,7 +30083,7 @@ public class Organism extends Rectangle {
 							// Organisms with blue segments protect with a shield
 							case BLUE:
 								if ((_isonlyivy >= 2) && (_isonlyc4 <= 0)) {
-									addmaintenance -= 0.48 * _m[i];
+									addmaintenance -= 0.5 * _m[i];
 								}
 								break;
 							// Organisms with gold segments live longer
@@ -29473,7 +30199,7 @@ public class Organism extends Rectangle {
 									// Restore abilities
 									case DARKOLIVE:
 										if ((_isonlyivy >= 2) && (_isonlyc4 <= 0)) {
-											addmaintenance -= 0.48 * _m[i];
+											addmaintenance -= 0.5 * _m[i];
 										}
 										if (Utils.random.nextInt(100)<8) {
 											_segColor[i] = Utils.ColorOLIVE;
@@ -29492,7 +30218,7 @@ public class Organism extends Rectangle {
 										break;
 									case DEEPSKY:
 										if ((_isonlyivy >= 2) && (_isonlyc4 <= 0)) {
-											addmaintenance -= 0.48 * _m[i];
+											addmaintenance -= 0.5 * _m[i];
 										}
 										if (Utils.random.nextInt(100)<8) {
 											_segColor[i] = Utils.ColorSKY;
@@ -29511,25 +30237,25 @@ public class Organism extends Rectangle {
 										// Organisms with violet poison other segments and make them useless
 									case VIOLET:
 										if ((_isonlyivy >= 2) && (_isonlyc4 <= 0)) {
-											addmaintenance -= 0.48 * _m[i];
+											addmaintenance -= 0.5 * _m[i];
 										}
 										break;
 									// Organisms with ochre segments push other organisms away
 									case OCHRE:
 										if ((_isonlyivy >= 2) && (_isonlyc4 <= 0)) {
-											addmaintenance -= 0.48 * _m[i];
+											addmaintenance -= 0.5 * _m[i];
 										}
 										break;
 									// Organisms with olive destroy defense and killer segments
 									case OLIVE:
 										if ((_isonlyivy >= 2) && (_isonlyc4 <= 0)) {
-											addmaintenance -= 0.48 * _m[i];
+											addmaintenance -= 0.5 * _m[i];
 										}
 										break;
 									// Organisms with sky segments freeze movement and photosynthesis, if modified
 									case SKY:
 										if ((_isonlyivy >= 2) && (_isonlyc4 <= 0)) {
-											addmaintenance -= 0.48 * _m[i];
+											addmaintenance -= 0.5 * _m[i];
 										}
 										break;
 									// Organisms with coral segments transform viruses into themselves
