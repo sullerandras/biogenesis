@@ -436,6 +436,8 @@ pub fn set_HOX4_THRESHOLD(v: i32) { __HOX4_THRESHOLD.set(v) }
 pub static __HOX4_ENERGY_CONSUMPTION: JStatic<f64> = JStatic::new(utils::DEF_HOX4_ENERGY_CONSUMPTION);
 #[inline] pub fn HOX4_ENERGY_CONSUMPTION() -> f64 { __HOX4_ENERGY_CONSUMPTION.get() }
 pub fn set_HOX4_ENERGY_CONSUMPTION(v: f64) { __HOX4_ENERGY_CONSUMPTION.set(v) }
+/// Java: Utils.java:1731
+pub const ColorOLDBARK: Color = Color::rgb(80, 40, 0);
 // Java: Utils.java:1069
 pub static __SYMBIONT_ENERGY_CONSUMPTION: JStatic<f64> = JStatic::new(utils::DEF_SYMBIONT_ENERGY_CONSUMPTION);
 #[inline] pub fn SYMBIONT_ENERGY_CONSUMPTION() -> f64 { __SYMBIONT_ENERGY_CONSUMPTION.get() }
@@ -569,8 +571,6 @@ pub fn set_ELASTICITY(v: f64) { __ELASTICITY.set(v) }
 pub static __RUBBING: JStatic<f64> = JStatic::new(utils::DEF_RUBBING);
 #[inline] pub fn RUBBING() -> f64 { __RUBBING.get() }
 pub fn set_RUBBING(v: f64) { __RUBBING.set(v) }
-/// Java: Utils.java:1731
-pub const ColorOLDBARK: Color = Color::rgb(80, 40, 0);
 // Java: Utils.java:1029
 pub static __DARKGRAY_ENERGY_CONSUMPTION: JStatic<f64> = JStatic::new(utils::DEF_DARKGRAY_ENERGY_CONSUMPTION);
 #[inline] pub fn DARKGRAY_ENERGY_CONSUMPTION() -> f64 { __DARKGRAY_ENERGY_CONSUMPTION.get() }
@@ -647,14 +647,14 @@ pub fn set_LAVENDER_ENERGY_CONSUMPTION(v: f64) { __LAVENDER_ENERGY_CONSUMPTION.s
 pub static __CREAM_ORGANIC_SUBS_PRODUCED: JStatic<f64> = JStatic::new(utils::DEF_CREAM_ORGANIC_SUBS_PRODUCED);
 #[inline] pub fn CREAM_ORGANIC_SUBS_PRODUCED() -> f64 { __CREAM_ORGANIC_SUBS_PRODUCED.get() }
 pub fn set_CREAM_ORGANIC_SUBS_PRODUCED(v: f64) { __CREAM_ORGANIC_SUBS_PRODUCED.set(v) }
-// Java: Utils.java:1105
-pub static __MOSQUITO_ENERGY_CONSUMPTION: JStatic<f64> = JStatic::new(utils::DEF_MOSQUITO_ENERGY_CONSUMPTION);
-#[inline] pub fn MOSQUITO_ENERGY_CONSUMPTION() -> f64 { __MOSQUITO_ENERGY_CONSUMPTION.get() }
-pub fn set_MOSQUITO_ENERGY_CONSUMPTION(v: f64) { __MOSQUITO_ENERGY_CONSUMPTION.set(v) }
 // Java: Utils.java:1237
 pub static __SPIKE_ENERGY_CONSUMPTION: JStatic<f64> = JStatic::new(utils::DEF_SPIKE_ENERGY_CONSUMPTION);
 #[inline] pub fn SPIKE_ENERGY_CONSUMPTION() -> f64 { __SPIKE_ENERGY_CONSUMPTION.get() }
 pub fn set_SPIKE_ENERGY_CONSUMPTION(v: f64) { __SPIKE_ENERGY_CONSUMPTION.set(v) }
+// Java: Utils.java:1105
+pub static __MOSQUITO_ENERGY_CONSUMPTION: JStatic<f64> = JStatic::new(utils::DEF_MOSQUITO_ENERGY_CONSUMPTION);
+#[inline] pub fn MOSQUITO_ENERGY_CONSUMPTION() -> f64 { __MOSQUITO_ENERGY_CONSUMPTION.get() }
+pub fn set_MOSQUITO_ENERGY_CONSUMPTION(v: f64) { __MOSQUITO_ENERGY_CONSUMPTION.set(v) }
 // Java: Utils.java:1189
 pub static __LILAC_ENERGY_CONSUMPTION: JStatic<f64> = JStatic::new(utils::DEF_LILAC_ENERGY_CONSUMPTION);
 #[inline] pub fn LILAC_ENERGY_CONSUMPTION() -> f64 { __LILAC_ENERGY_CONSUMPTION.get() }
@@ -979,9 +979,9 @@ pub const DEF_PURPLE_ENERGY_CONSUMPTION: f64 = 4.0f64;
 /// Java: Utils.java:360
 pub const DEF_PLANKTON_ENERGY_CONSUMPTION: f64 = 1.0f64;
 /// Java: Utils.java:232
-pub const DEF_HOX4_THRESHOLD: i32 = 900;
+pub const DEF_HOX4_THRESHOLD: i32 = 1125;
 /// Java: Utils.java:312
-pub const DEF_HOX4_ENERGY_CONSUMPTION: f64 = 0.28175f64;
+pub const DEF_HOX4_ENERGY_CONSUMPTION: f64 = 0.25f64;
 /// Java: Utils.java:304
 pub const DEF_SYMBIONT_ENERGY_CONSUMPTION: f64 = 0.584f64;
 /// Java: Utils.java:210
@@ -1061,11 +1061,11 @@ pub const DEF_CREAM_ENERGY_CONSUMPTION: f64 = 0.0f64;
 /// Java: Utils.java:452
 pub const DEF_LAVENDER_ENERGY_CONSUMPTION: f64 = 1.0f64;
 /// Java: Utils.java:195
-pub const DEF_CREAM_ORGANIC_SUBS_PRODUCED: f64 = 0.0125f64;
-/// Java: Utils.java:340
-pub const DEF_MOSQUITO_ENERGY_CONSUMPTION: f64 = 0.0f64;
+pub const DEF_CREAM_ORGANIC_SUBS_PRODUCED: f64 = 0.01f64;
 /// Java: Utils.java:472
 pub const DEF_SPIKE_ENERGY_CONSUMPTION: f64 = 0.0f64;
+/// Java: Utils.java:340
+pub const DEF_MOSQUITO_ENERGY_CONSUMPTION: f64 = 0.0f64;
 /// Java: Utils.java:424
 pub const DEF_LILAC_ENERGY_CONSUMPTION: f64 = 0.0f64;
 /// Java: Utils.java:268
@@ -1127,9 +1127,9 @@ pub const DEF_INITIAL_CO1: f64 = 0f64;
 /// Java: Utils.java:85
 pub const DEF_INITIAL_DETRITUS: f64 = 0f64;
 /// Java: Utils.java:89
-pub const DEF_INITIAL_N2: f64 = 45000f64;
+pub const DEF_INITIAL_N2: f64 = 50000f64;
 /// Java: Utils.java:93
-pub const DEF_INITIAL_NH3: f64 = 15000f64;
+pub const DEF_INITIAL_NH3: f64 = 10000f64;
 /// Java: Utils.java:57
 pub const DEF_INITIAL_ORGANISMS: i32 = 12500;
 // Java: Utils.java:1528

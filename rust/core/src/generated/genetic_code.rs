@@ -46,6 +46,7 @@ pub struct GeneticCode {
     pub _modifiesfallow: i32,
     pub _modifiessky: bool,
     pub _modifiesleaf: bool,
+    pub _hox4boost: bool,
     pub _selfish: bool,
     pub _generation: i32,
     pub _cladeID: JStr,
@@ -55,7 +56,7 @@ impl GeneticCode {
     fn __init(this: &JRef<Self>) {
     }
 
-    /// Java: GeneticCode.java:1007 GeneticCode()
+    /// Java: GeneticCode.java:1025 GeneticCode()
     pub fn new() -> JRef<Self> {
         let this = &{ thread_local! { static RECYCLER: JRecycler<GeneticCode, 4> = const { JRecycler::new() }; } RECYCLER.with(|r| r.new_object()) };
         Self::__init(this);
@@ -100,18 +101,19 @@ impl GeneticCode {
         GeneticCode::randomModifieslilac(this);
         GeneticCode::randomModifiessky(this);
         GeneticCode::randomModifiesleaf(this);
+        GeneticCode::randomHox4boost(this);
         GeneticCode::randomSelfish(this);
     }
 
-    /// Java: GeneticCode.java:1088 GeneticCode(List<Gene>, int, int, int, int, int, double, double, double, double, double, double, int, int, int, int, int, int, int, int, int, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean)
-    pub fn new37(mut genes: JList<JRef<Gene>>, mut symmetry: i32, mut hox: i32, mut mirror: i32, mut mutationrate: i32, mut clonerate: i32, mut homeX: f64, mut homeY: f64, mut base1X: f64, mut base1Y: f64, mut base2X: f64, mut base2Y: f64, mut activity: i32, mut modifiesmaroon: i32, mut modifiescream: i32, mut modifiescrimson: i32, mut modifiesfallow: i32, mut modifiesspore: i32, mut adaptspore: i32, mut modifiesblack: i32, mut adaptblack: i32, mut plague: bool, mut disperseChildren: bool, mut generationBattle: bool, mut siblingBattle: bool, mut altruist: bool, mut familial: bool, mut social: bool, mut peaceful: bool, mut passive: bool, mut clockwise: bool, mut modifiesdrift: bool, mut modifiespink: bool, mut modifieslilac: bool, mut modifiessky: bool, mut modifiesleaf: bool, mut selfish: bool) -> JRef<Self> {
+    /// Java: GeneticCode.java:1108 GeneticCode(List<Gene>, int, int, int, int, int, double, double, double, double, double, double, int, int, int, int, int, int, int, int, int, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean)
+    pub fn new38(mut genes: JList<JRef<Gene>>, mut symmetry: i32, mut hox: i32, mut mirror: i32, mut mutationrate: i32, mut clonerate: i32, mut homeX: f64, mut homeY: f64, mut base1X: f64, mut base1Y: f64, mut base2X: f64, mut base2Y: f64, mut activity: i32, mut modifiesmaroon: i32, mut modifiescream: i32, mut modifiescrimson: i32, mut modifiesfallow: i32, mut modifiesspore: i32, mut adaptspore: i32, mut modifiesblack: i32, mut adaptblack: i32, mut plague: bool, mut disperseChildren: bool, mut generationBattle: bool, mut siblingBattle: bool, mut altruist: bool, mut familial: bool, mut social: bool, mut peaceful: bool, mut passive: bool, mut clockwise: bool, mut modifiesdrift: bool, mut modifiespink: bool, mut modifieslilac: bool, mut modifiessky: bool, mut modifiesleaf: bool, mut hox4boost: bool, mut selfish: bool) -> JRef<Self> {
         let this = &{ thread_local! { static RECYCLER: JRecycler<GeneticCode, 4> = const { JRecycler::new() }; } RECYCLER.with(|r| r.new_object()) };
         Self::__init(this);
-        Self::__ctor_new37(this, genes, symmetry, hox, mirror, mutationrate, clonerate, homeX, homeY, base1X, base1Y, base2X, base2Y, activity, modifiesmaroon, modifiescream, modifiescrimson, modifiesfallow, modifiesspore, adaptspore, modifiesblack, adaptblack, plague, disperseChildren, generationBattle, siblingBattle, altruist, familial, social, peaceful, passive, clockwise, modifiesdrift, modifiespink, modifieslilac, modifiessky, modifiesleaf, selfish);
+        Self::__ctor_new38(this, genes, symmetry, hox, mirror, mutationrate, clonerate, homeX, homeY, base1X, base1Y, base2X, base2Y, activity, modifiesmaroon, modifiescream, modifiescrimson, modifiesfallow, modifiesspore, adaptspore, modifiesblack, adaptblack, plague, disperseChildren, generationBattle, siblingBattle, altruist, familial, social, peaceful, passive, clockwise, modifiesdrift, modifiespink, modifieslilac, modifiessky, modifiesleaf, hox4boost, selfish);
         this.clone()
     }
 
-    fn __ctor_new37(this: &JRef<Self>, mut genes: JList<JRef<Gene>>, mut symmetry: i32, mut hox: i32, mut mirror: i32, mut mutationrate: i32, mut clonerate: i32, mut homeX: f64, mut homeY: f64, mut base1X: f64, mut base1Y: f64, mut base2X: f64, mut base2Y: f64, mut activity: i32, mut modifiesmaroon: i32, mut modifiescream: i32, mut modifiescrimson: i32, mut modifiesfallow: i32, mut modifiesspore: i32, mut adaptspore: i32, mut modifiesblack: i32, mut adaptblack: i32, mut plague: bool, mut disperseChildren: bool, mut generationBattle: bool, mut siblingBattle: bool, mut altruist: bool, mut familial: bool, mut social: bool, mut peaceful: bool, mut passive: bool, mut clockwise: bool, mut modifiesdrift: bool, mut modifiespink: bool, mut modifieslilac: bool, mut modifiessky: bool, mut modifiesleaf: bool, mut selfish: bool) {
+    fn __ctor_new38(this: &JRef<Self>, mut genes: JList<JRef<Gene>>, mut symmetry: i32, mut hox: i32, mut mirror: i32, mut mutationrate: i32, mut clonerate: i32, mut homeX: f64, mut homeY: f64, mut base1X: f64, mut base1Y: f64, mut base2X: f64, mut base2Y: f64, mut activity: i32, mut modifiesmaroon: i32, mut modifiescream: i32, mut modifiescrimson: i32, mut modifiesfallow: i32, mut modifiesspore: i32, mut adaptspore: i32, mut modifiesblack: i32, mut adaptblack: i32, mut plague: bool, mut disperseChildren: bool, mut generationBattle: bool, mut siblingBattle: bool, mut altruist: bool, mut familial: bool, mut social: bool, mut peaceful: bool, mut passive: bool, mut clockwise: bool, mut modifiesdrift: bool, mut modifiespink: bool, mut modifieslilac: bool, mut modifiessky: bool, mut modifiesleaf: bool, mut hox4boost: bool, mut selfish: bool) {
         let mut nGenes: i32 = genes.len();
         this.setf(|o| &mut o._genes, { let __d1 = nGenes; JArray::new_array(__d1, JRef::null()) });
         genes.to_array(&(*this.get(|o| unsafe { o._genes.share() })), JRef::null());
@@ -150,10 +152,11 @@ impl GeneticCode {
         this.setf(|o| &mut o._modifieslilac, modifieslilac);
         this.setf(|o| &mut o._modifiessky, modifiessky);
         this.setf(|o| &mut o._modifiesleaf, modifiesleaf);
+        this.setf(|o| &mut o._hox4boost, hox4boost);
         this.setf(|o| &mut o._selfish, selfish);
     }
 
-    /// Java: GeneticCode.java:1139 GeneticCode(GeneticCode)
+    /// Java: GeneticCode.java:1160 GeneticCode(GeneticCode)
     pub fn new1(mut parentCode: JRef<GeneticCode>) -> JRef<Self> {
         let this = &{ thread_local! { static RECYCLER: JRecycler<GeneticCode, 4> = const { JRecycler::new() }; } RECYCLER.with(|r| r.new_object()) };
         Self::__init(this);
@@ -1206,6 +1209,11 @@ impl GeneticCode {
             this.setf(|o| &mut o._modifiesleaf, GeneticCode::getModifiesleaf(&parentCode));
         }
         if (Random::nextInt_bound(&(*utils::__random.get_ref()), 10000) < this.get(|o| o._mutationrate)) {
+            GeneticCode::randomHox4boost(this);
+        } else {
+            this.setf(|o| &mut o._hox4boost, GeneticCode::getHox4boost(&parentCode));
+        }
+        if (Random::nextInt_bound(&(*utils::__random.get_ref()), 10000) < this.get(|o| o._mutationrate)) {
             GeneticCode::randomSelfish(this);
         } else {
             this.setf(|o| &mut o._selfish, GeneticCode::getSelfish(&parentCode));
@@ -1214,265 +1222,270 @@ impl GeneticCode {
         this.setf(|o| &mut o._cladeID, GeneticCode::getcladeID(&parentCode));
     }
 
-    /// Java: GeneticCode.java:245 int getSymmetry()
+    /// Java: GeneticCode.java:249 int getSymmetry()
     pub fn getSymmetry(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._symmetry);
     }
 
-    /// Java: GeneticCode.java:253 int getHox()
+    /// Java: GeneticCode.java:257 int getHox()
     pub fn getHox(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._hox);
     }
 
-    /// Java: GeneticCode.java:261 int getMirror()
+    /// Java: GeneticCode.java:265 int getMirror()
     pub fn getMirror(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._mirror);
     }
 
-    /// Java: GeneticCode.java:269 int getMutationrate()
+    /// Java: GeneticCode.java:273 int getMutationrate()
     pub fn getMutationrate(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._mutationrate);
     }
 
-    /// Java: GeneticCode.java:277 int getClonerate()
+    /// Java: GeneticCode.java:281 int getClonerate()
     pub fn getClonerate(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._clonerate);
     }
 
-    /// Java: GeneticCode.java:285 double getHomeX()
+    /// Java: GeneticCode.java:289 double getHomeX()
     pub fn getHomeX(this: &JRef<Self>) -> f64 {
         return this.get(|o| o._homeX);
     }
 
-    /// Java: GeneticCode.java:293 double getHomeY()
+    /// Java: GeneticCode.java:297 double getHomeY()
     pub fn getHomeY(this: &JRef<Self>) -> f64 {
         return this.get(|o| o._homeY);
     }
 
-    /// Java: GeneticCode.java:301 double getBase1X()
+    /// Java: GeneticCode.java:305 double getBase1X()
     pub fn getBase1X(this: &JRef<Self>) -> f64 {
         return this.get(|o| o._base1X);
     }
 
-    /// Java: GeneticCode.java:309 double getBase1Y()
+    /// Java: GeneticCode.java:313 double getBase1Y()
     pub fn getBase1Y(this: &JRef<Self>) -> f64 {
         return this.get(|o| o._base1Y);
     }
 
-    /// Java: GeneticCode.java:317 double getBase2X()
+    /// Java: GeneticCode.java:321 double getBase2X()
     pub fn getBase2X(this: &JRef<Self>) -> f64 {
         return this.get(|o| o._base2X);
     }
 
-    /// Java: GeneticCode.java:325 double getBase2Y()
+    /// Java: GeneticCode.java:329 double getBase2Y()
     pub fn getBase2Y(this: &JRef<Self>) -> f64 {
         return this.get(|o| o._base2Y);
     }
 
-    /// Java: GeneticCode.java:333 int getActivity()
+    /// Java: GeneticCode.java:337 int getActivity()
     pub fn getActivity(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._activity);
     }
 
-    /// Java: GeneticCode.java:341 int getUpdateClade()
+    /// Java: GeneticCode.java:345 int getUpdateClade()
     pub fn getUpdateClade(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._updateClade);
     }
 
-    /// Java: GeneticCode.java:349 boolean getPlague()
+    /// Java: GeneticCode.java:353 boolean getPlague()
     pub fn getPlague(this: &JRef<Self>) -> bool {
         return this.get(|o| o._plague);
     }
 
-    /// Java: GeneticCode.java:357 boolean getDisperseChildren()
+    /// Java: GeneticCode.java:361 boolean getDisperseChildren()
     pub fn getDisperseChildren(this: &JRef<Self>) -> bool {
         return this.get(|o| o._disperseChildren);
     }
 
-    /// Java: GeneticCode.java:365 boolean getGenerationBattle()
+    /// Java: GeneticCode.java:369 boolean getGenerationBattle()
     pub fn getGenerationBattle(this: &JRef<Self>) -> bool {
         return this.get(|o| o._generationBattle);
     }
 
-    /// Java: GeneticCode.java:373 boolean getSiblingBattle()
+    /// Java: GeneticCode.java:377 boolean getSiblingBattle()
     pub fn getSiblingBattle(this: &JRef<Self>) -> bool {
         return this.get(|o| o._siblingBattle);
     }
 
-    /// Java: GeneticCode.java:381 boolean getAltruist()
+    /// Java: GeneticCode.java:385 boolean getAltruist()
     pub fn getAltruist(this: &JRef<Self>) -> bool {
         return this.get(|o| o._altruist);
     }
 
-    /// Java: GeneticCode.java:389 boolean getFamilial()
+    /// Java: GeneticCode.java:393 boolean getFamilial()
     pub fn getFamilial(this: &JRef<Self>) -> bool {
         return this.get(|o| o._familial);
     }
 
-    /// Java: GeneticCode.java:397 boolean getSocial()
+    /// Java: GeneticCode.java:401 boolean getSocial()
     pub fn getSocial(this: &JRef<Self>) -> bool {
         return this.get(|o| o._social);
     }
 
-    /// Java: GeneticCode.java:405 boolean getPeaceful()
+    /// Java: GeneticCode.java:409 boolean getPeaceful()
     pub fn getPeaceful(this: &JRef<Self>) -> bool {
         return this.get(|o| o._peaceful);
     }
 
-    /// Java: GeneticCode.java:413 boolean getPassive()
+    /// Java: GeneticCode.java:417 boolean getPassive()
     pub fn getPassive(this: &JRef<Self>) -> bool {
         return this.get(|o| o._passive);
     }
 
-    /// Java: GeneticCode.java:421 boolean getClockwise()
+    /// Java: GeneticCode.java:425 boolean getClockwise()
     pub fn getClockwise(this: &JRef<Self>) -> bool {
         return this.get(|o| o._clockwise);
     }
 
-    /// Java: GeneticCode.java:429 boolean getModifiesdrift()
+    /// Java: GeneticCode.java:433 boolean getModifiesdrift()
     pub fn getModifiesdrift(this: &JRef<Self>) -> bool {
         return this.get(|o| o._modifiesdrift);
     }
 
-    /// Java: GeneticCode.java:437 boolean getModifiespink()
+    /// Java: GeneticCode.java:441 boolean getModifiespink()
     pub fn getModifiespink(this: &JRef<Self>) -> bool {
         return this.get(|o| o._modifiespink);
     }
 
-    /// Java: GeneticCode.java:445 int getModifiesmaroon()
+    /// Java: GeneticCode.java:449 int getModifiesmaroon()
     pub fn getModifiesmaroon(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._modifiesmaroon);
     }
 
-    /// Java: GeneticCode.java:453 int getModifiescream()
+    /// Java: GeneticCode.java:457 int getModifiescream()
     pub fn getModifiescream(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._modifiescream);
     }
 
-    /// Java: GeneticCode.java:461 int getModifiescrimson()
+    /// Java: GeneticCode.java:465 int getModifiescrimson()
     pub fn getModifiescrimson(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._modifiescrimson);
     }
 
-    /// Java: GeneticCode.java:469 int getModifiesspore()
+    /// Java: GeneticCode.java:473 int getModifiesspore()
     pub fn getModifiesspore(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._modifiesspore);
     }
 
-    /// Java: GeneticCode.java:477 int getAdaptspore()
+    /// Java: GeneticCode.java:481 int getAdaptspore()
     pub fn getAdaptspore(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._adaptspore);
     }
 
-    /// Java: GeneticCode.java:485 int getModifiesblack()
+    /// Java: GeneticCode.java:489 int getModifiesblack()
     pub fn getModifiesblack(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._modifiesblack);
     }
 
-    /// Java: GeneticCode.java:493 int getAdaptblack()
+    /// Java: GeneticCode.java:497 int getAdaptblack()
     pub fn getAdaptblack(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._adaptblack);
     }
 
-    /// Java: GeneticCode.java:501 boolean getModifieslilac()
+    /// Java: GeneticCode.java:505 boolean getModifieslilac()
     pub fn getModifieslilac(this: &JRef<Self>) -> bool {
         return this.get(|o| o._modifieslilac);
     }
 
-    /// Java: GeneticCode.java:509 int getModifiesfallow()
+    /// Java: GeneticCode.java:513 int getModifiesfallow()
     pub fn getModifiesfallow(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._modifiesfallow);
     }
 
-    /// Java: GeneticCode.java:517 boolean getModifiessky()
+    /// Java: GeneticCode.java:521 boolean getModifiessky()
     pub fn getModifiessky(this: &JRef<Self>) -> bool {
         return this.get(|o| o._modifiessky);
     }
 
-    /// Java: GeneticCode.java:525 boolean getModifiesleaf()
+    /// Java: GeneticCode.java:529 boolean getModifiesleaf()
     pub fn getModifiesleaf(this: &JRef<Self>) -> bool {
         return this.get(|o| o._modifiesleaf);
     }
 
-    /// Java: GeneticCode.java:533 boolean getSelfish()
+    /// Java: GeneticCode.java:537 boolean getHox4boost()
+    pub fn getHox4boost(this: &JRef<Self>) -> bool {
+        return this.get(|o| o._hox4boost);
+    }
+
+    /// Java: GeneticCode.java:545 boolean getSelfish()
     pub fn getSelfish(this: &JRef<Self>) -> bool {
         return this.get(|o| o._selfish);
     }
 
-    /// Java: GeneticCode.java:541 int getGeneration()
+    /// Java: GeneticCode.java:553 int getGeneration()
     pub fn getGeneration(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._generation);
     }
 
-    /// Java: GeneticCode.java:549 String getcladeID()
+    /// Java: GeneticCode.java:561 String getcladeID()
     pub fn getcladeID(this: &JRef<Self>) -> JStr {
         return this.get(|o| o._cladeID.clone());
     }
 
-    /// Java: GeneticCode.java:558 Gene getGene(int)
+    /// Java: GeneticCode.java:570 Gene getGene(int)
     pub fn getGene(this: &JRef<Self>, mut i: i32) -> JRef<Gene> {
         return this.get(|__o| __o._genes.at(i));
     }
 
-    /// Java: GeneticCode.java:566 int getNGenes()
+    /// Java: GeneticCode.java:578 int getNGenes()
     pub fn getNGenes(this: &JRef<Self>) -> i32 {
         return this.get(|__o| __o._genes.len());
     }
 
-    /// Java: GeneticCode.java:572 void randomMirror()
+    /// Java: GeneticCode.java:584 void randomMirror()
     pub fn randomMirror(this: &JRef<Self>) {
         this.setf(|o| &mut o._mirror, Random::nextInt_bound(&(*utils::__random.get_ref()), 2));
     }
 
-    /// Java: GeneticCode.java:578 void randomSymmetry()
+    /// Java: GeneticCode.java:590 void randomSymmetry()
     pub fn randomSymmetry(this: &JRef<Self>) {
         this.setf(|o| &mut o._symmetry, (Random::nextInt_bound(&(*utils::__random.get_ref()), 8) + 1));
     }
 
-    /// Java: GeneticCode.java:584 void randomHox()
+    /// Java: GeneticCode.java:596 void randomHox()
     pub fn randomHox(this: &JRef<Self>) {
         this.setf(|o| &mut o._hox, (Random::nextInt_bound(&(*utils::__random.get_ref()), 4) + 1));
     }
 
-    /// Java: GeneticCode.java:591 void randomMutationrate()
+    /// Java: GeneticCode.java:603 void randomMutationrate()
     pub fn randomMutationrate(this: &JRef<Self>) {
         this.setf(|o| &mut o._mutationrate, (Random::nextInt_bound(&(*utils::__random.get_ref()), ((utils::MAX_MUTATION_RATE() - utils::MIN_MUTATION_RATE()) + 1)) + utils::MIN_MUTATION_RATE()));
     }
 
-    /// Java: GeneticCode.java:597 void increaseMutationrate()
+    /// Java: GeneticCode.java:609 void increaseMutationrate()
     pub fn increaseMutationrate(this: &JRef<Self>) {
         if (this.get(|o| o._mutationrate) < utils::MAX_MUTATION_RATE()) {
             this.setf(|o| &mut o._mutationrate, (Random::nextInt_bound(&(*utils::__random.get_ref()), ((utils::MAX_MUTATION_RATE() - this.get(|o| o._mutationrate)) + 1)) + this.get(|o| o._mutationrate)));
         }
     }
 
-    /// Java: GeneticCode.java:605 void decreaseMutationrate()
+    /// Java: GeneticCode.java:617 void decreaseMutationrate()
     pub fn decreaseMutationrate(this: &JRef<Self>) {
         if (this.get(|o| o._mutationrate) > utils::MIN_MUTATION_RATE()) {
             this.setf(|o| &mut o._mutationrate, (Random::nextInt_bound(&(*utils::__random.get_ref()), ((this.get(|o| o._mutationrate) - utils::MIN_MUTATION_RATE()) + 1)) + utils::MIN_MUTATION_RATE()));
         }
     }
 
-    /// Java: GeneticCode.java:613 void randomClonerate()
+    /// Java: GeneticCode.java:625 void randomClonerate()
     pub fn randomClonerate(this: &JRef<Self>) {
         this.setf(|o| &mut o._clonerate, (Random::nextInt_bound(&(*utils::__random.get_ref()), ((utils::MAX_CLONE_RATE() - utils::MIN_CLONE_RATE()) + 1)) + utils::MIN_CLONE_RATE()));
     }
 
-    /// Java: GeneticCode.java:619 void increaseClonerate()
+    /// Java: GeneticCode.java:631 void increaseClonerate()
     pub fn increaseClonerate(this: &JRef<Self>) {
         if (this.get(|o| o._clonerate) < utils::MAX_CLONE_RATE()) {
             this.setf(|o| &mut o._clonerate, (Random::nextInt_bound(&(*utils::__random.get_ref()), ((utils::MAX_CLONE_RATE() - this.get(|o| o._clonerate)) + 1)) + this.get(|o| o._clonerate)));
         }
     }
 
-    /// Java: GeneticCode.java:627 void decreaseClonerate()
+    /// Java: GeneticCode.java:639 void decreaseClonerate()
     pub fn decreaseClonerate(this: &JRef<Self>) {
         if (this.get(|o| o._clonerate) > utils::MIN_CLONE_RATE()) {
             this.setf(|o| &mut o._clonerate, (Random::nextInt_bound(&(*utils::__random.get_ref()), ((this.get(|o| o._clonerate) - utils::MIN_CLONE_RATE()) + 1)) + utils::MIN_CLONE_RATE()));
         }
     }
 
-    /// Java: GeneticCode.java:635 void randomHomeX()
+    /// Java: GeneticCode.java:647 void randomHomeX()
     pub fn randomHomeX(this: &JRef<Self>) {
         if Random::nextBoolean(&(*utils::__random.get_ref())) {
             this.setf(|o| &mut o._homeX, (-1f64));
@@ -1481,7 +1494,7 @@ impl GeneticCode {
         }
     }
 
-    /// Java: GeneticCode.java:645 void randomHomeY()
+    /// Java: GeneticCode.java:657 void randomHomeY()
     pub fn randomHomeY(this: &JRef<Self>) {
         if Random::nextBoolean(&(*utils::__random.get_ref())) {
             this.setf(|o| &mut o._homeY, (-1f64));
@@ -1490,7 +1503,7 @@ impl GeneticCode {
         }
     }
 
-    /// Java: GeneticCode.java:655 void randomBase1X()
+    /// Java: GeneticCode.java:667 void randomBase1X()
     pub fn randomBase1X(this: &JRef<Self>) {
         if (Random::nextInt_bound(&(*utils::__random.get_ref()), 4) < 1) {
             this.setf(|o| &mut o._base1X, (-1f64));
@@ -1499,7 +1512,7 @@ impl GeneticCode {
         }
     }
 
-    /// Java: GeneticCode.java:665 void randomBase1Y()
+    /// Java: GeneticCode.java:677 void randomBase1Y()
     pub fn randomBase1Y(this: &JRef<Self>) {
         if (Random::nextInt_bound(&(*utils::__random.get_ref()), 4) < 1) {
             this.setf(|o| &mut o._base1Y, (-1f64));
@@ -1508,7 +1521,7 @@ impl GeneticCode {
         }
     }
 
-    /// Java: GeneticCode.java:675 void randomBase2X()
+    /// Java: GeneticCode.java:687 void randomBase2X()
     pub fn randomBase2X(this: &JRef<Self>) {
         if (Random::nextInt_bound(&(*utils::__random.get_ref()), 7) < 1) {
             this.setf(|o| &mut o._base2X, (-1f64));
@@ -1517,7 +1530,7 @@ impl GeneticCode {
         }
     }
 
-    /// Java: GeneticCode.java:685 void randomBase2Y()
+    /// Java: GeneticCode.java:697 void randomBase2Y()
     pub fn randomBase2Y(this: &JRef<Self>) {
         if (Random::nextInt_bound(&(*utils::__random.get_ref()), 7) < 1) {
             this.setf(|o| &mut o._base2Y, (-1f64));
@@ -1526,72 +1539,72 @@ impl GeneticCode {
         }
     }
 
-    /// Java: GeneticCode.java:695 void increaseHomeX()
+    /// Java: GeneticCode.java:707 void increaseHomeX()
     pub fn increaseHomeX(this: &JRef<Self>) {
         this.setf(|o| &mut o._homeX, (this.get(|o| o._homeX) + Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:701 void increaseHomeY()
+    /// Java: GeneticCode.java:713 void increaseHomeY()
     pub fn increaseHomeY(this: &JRef<Self>) {
         this.setf(|o| &mut o._homeY, (this.get(|o| o._homeY) + Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:707 void increaseBase1X()
+    /// Java: GeneticCode.java:719 void increaseBase1X()
     pub fn increaseBase1X(this: &JRef<Self>) {
         this.setf(|o| &mut o._base1X, (this.get(|o| o._base1X) + Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:713 void increaseBase1Y()
+    /// Java: GeneticCode.java:725 void increaseBase1Y()
     pub fn increaseBase1Y(this: &JRef<Self>) {
         this.setf(|o| &mut o._base1Y, (this.get(|o| o._base1Y) + Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:719 void increaseBase2X()
+    /// Java: GeneticCode.java:731 void increaseBase2X()
     pub fn increaseBase2X(this: &JRef<Self>) {
         this.setf(|o| &mut o._base2X, (this.get(|o| o._base2X) + Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:725 void increaseBase2Y()
+    /// Java: GeneticCode.java:737 void increaseBase2Y()
     pub fn increaseBase2Y(this: &JRef<Self>) {
         this.setf(|o| &mut o._base2Y, (this.get(|o| o._base2Y) + Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:731 void decreaseHomeX()
+    /// Java: GeneticCode.java:743 void decreaseHomeX()
     pub fn decreaseHomeX(this: &JRef<Self>) {
         this.setf(|o| &mut o._homeX, (this.get(|o| o._homeX) - Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:737 void decreaseHomeY()
+    /// Java: GeneticCode.java:749 void decreaseHomeY()
     pub fn decreaseHomeY(this: &JRef<Self>) {
         this.setf(|o| &mut o._homeY, (this.get(|o| o._homeY) - Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:743 void decreaseBase1X()
+    /// Java: GeneticCode.java:755 void decreaseBase1X()
     pub fn decreaseBase1X(this: &JRef<Self>) {
         this.setf(|o| &mut o._base1X, (this.get(|o| o._base1X) - Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:749 void decreaseBase1Y()
+    /// Java: GeneticCode.java:761 void decreaseBase1Y()
     pub fn decreaseBase1Y(this: &JRef<Self>) {
         this.setf(|o| &mut o._base1Y, (this.get(|o| o._base1Y) - Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:755 void decreaseBase2X()
+    /// Java: GeneticCode.java:767 void decreaseBase2X()
     pub fn decreaseBase2X(this: &JRef<Self>) {
         this.setf(|o| &mut o._base2X, (this.get(|o| o._base2X) - Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:761 void decreaseBase2Y()
+    /// Java: GeneticCode.java:773 void decreaseBase2Y()
     pub fn decreaseBase2Y(this: &JRef<Self>) {
         this.setf(|o| &mut o._base2Y, (this.get(|o| o._base2Y) - Random::nextDouble(&(*utils::__random.get_ref()))));
     }
 
-    /// Java: GeneticCode.java:767 void randomActivity()
+    /// Java: GeneticCode.java:779 void randomActivity()
     pub fn randomActivity(this: &JRef<Self>) {
         this.setf(|o| &mut o._activity, (Random::nextInt_bound(&(*utils::__random.get_ref()), 3) * 2));
     }
 
-    /// Java: GeneticCode.java:775 void randomGenes()
+    /// Java: GeneticCode.java:787 void randomGenes()
     pub fn randomGenes(this: &JRef<Self>) {
         let mut nSegments: i32 = (((1 + Random::nextInt_bound(&(*utils::__random.get_ref()), utils::INITIAL_COMPLEXITY()))) * this.get(|o| o._symmetry));
         if (i32::wrapping_rem(nSegments, this.get(|o| o._symmetry)) != 0) {
@@ -1670,67 +1683,67 @@ impl GeneticCode {
         }
     }
 
-    /// Java: GeneticCode.java:850 void randomPlague()
+    /// Java: GeneticCode.java:862 void randomPlague()
     pub fn randomPlague(this: &JRef<Self>) {
         this.setf(|o| &mut o._plague, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:857 void randomDisperseChildren()
+    /// Java: GeneticCode.java:869 void randomDisperseChildren()
     pub fn randomDisperseChildren(this: &JRef<Self>) {
         this.setf(|o| &mut o._disperseChildren, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:864 void randomGenerationBattle()
+    /// Java: GeneticCode.java:876 void randomGenerationBattle()
     pub fn randomGenerationBattle(this: &JRef<Self>) {
         this.setf(|o| &mut o._generationBattle, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:871 void randomSiblingBattle()
+    /// Java: GeneticCode.java:883 void randomSiblingBattle()
     pub fn randomSiblingBattle(this: &JRef<Self>) {
         this.setf(|o| &mut o._siblingBattle, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:878 void randomAltruist()
+    /// Java: GeneticCode.java:890 void randomAltruist()
     pub fn randomAltruist(this: &JRef<Self>) {
         this.setf(|o| &mut o._altruist, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:885 void randomFamilial()
+    /// Java: GeneticCode.java:897 void randomFamilial()
     pub fn randomFamilial(this: &JRef<Self>) {
         this.setf(|o| &mut o._familial, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:892 void randomSocial()
+    /// Java: GeneticCode.java:904 void randomSocial()
     pub fn randomSocial(this: &JRef<Self>) {
         this.setf(|o| &mut o._social, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:899 void randomPeaceful()
+    /// Java: GeneticCode.java:911 void randomPeaceful()
     pub fn randomPeaceful(this: &JRef<Self>) {
         this.setf(|o| &mut o._peaceful, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:906 void randomPassive()
+    /// Java: GeneticCode.java:918 void randomPassive()
     pub fn randomPassive(this: &JRef<Self>) {
         this.setf(|o| &mut o._passive, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:913 void randomClockwise()
+    /// Java: GeneticCode.java:925 void randomClockwise()
     pub fn randomClockwise(this: &JRef<Self>) {
         this.setf(|o| &mut o._clockwise, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:919 void randomModifiesdrift()
+    /// Java: GeneticCode.java:931 void randomModifiesdrift()
     pub fn randomModifiesdrift(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifiesdrift, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:925 void randomModifiespink()
+    /// Java: GeneticCode.java:937 void randomModifiespink()
     pub fn randomModifiespink(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifiespink, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:931 void randomModifiesmaroon()
+    /// Java: GeneticCode.java:943 void randomModifiesmaroon()
     pub fn randomModifiesmaroon(this: &JRef<Self>) {
         if (Random::nextInt_bound(&(*utils::__random.get_ref()), 3) == 0) {
             this.setf(|o| &mut o._modifiesmaroon, 10);
@@ -1739,62 +1752,67 @@ impl GeneticCode {
         }
     }
 
-    /// Java: GeneticCode.java:941 void randomModifiescream()
+    /// Java: GeneticCode.java:953 void randomModifiescream()
     pub fn randomModifiescream(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifiescream, (Random::nextInt_bound(&(*utils::__random.get_ref()), 3) + 1));
     }
 
-    /// Java: GeneticCode.java:947 void randomModifiescrimson()
+    /// Java: GeneticCode.java:959 void randomModifiescrimson()
     pub fn randomModifiescrimson(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifiescrimson, Random::nextInt_bound(&(*utils::__random.get_ref()), 4));
     }
 
-    /// Java: GeneticCode.java:953 void randomModifiesspore()
+    /// Java: GeneticCode.java:965 void randomModifiesspore()
     pub fn randomModifiesspore(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifiesspore, (Random::nextInt_bound(&(*utils::__random.get_ref()), 12) + 1));
     }
 
-    /// Java: GeneticCode.java:959 void randomAdaptspore()
+    /// Java: GeneticCode.java:971 void randomAdaptspore()
     pub fn randomAdaptspore(this: &JRef<Self>) {
         this.setf(|o| &mut o._adaptspore, (Random::nextInt_bound(&(*utils::__random.get_ref()), 70) + 1));
     }
 
-    /// Java: GeneticCode.java:965 void randomModifiesblack()
+    /// Java: GeneticCode.java:977 void randomModifiesblack()
     pub fn randomModifiesblack(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifiesblack, (Random::nextInt_bound(&(*utils::__random.get_ref()), 6) + 1));
     }
 
-    /// Java: GeneticCode.java:971 void randomAdaptblack()
+    /// Java: GeneticCode.java:983 void randomAdaptblack()
     pub fn randomAdaptblack(this: &JRef<Self>) {
         this.setf(|o| &mut o._adaptblack, (Random::nextInt_bound(&(*utils::__random.get_ref()), 25) + 1));
     }
 
-    /// Java: GeneticCode.java:977 void randomModifieslilac()
+    /// Java: GeneticCode.java:989 void randomModifieslilac()
     pub fn randomModifieslilac(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifieslilac, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:983 void randomModifiesfallow()
+    /// Java: GeneticCode.java:995 void randomModifiesfallow()
     pub fn randomModifiesfallow(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifiesfallow, (Random::nextInt_bound(&(*utils::__random.get_ref()), 4) + 1));
     }
 
-    /// Java: GeneticCode.java:989 void randomModifiessky()
+    /// Java: GeneticCode.java:1001 void randomModifiessky()
     pub fn randomModifiessky(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifiessky, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:995 void randomModifiesleaf()
+    /// Java: GeneticCode.java:1007 void randomModifiesleaf()
     pub fn randomModifiesleaf(this: &JRef<Self>) {
         this.setf(|o| &mut o._modifiesleaf, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:1001 void randomSelfish()
+    /// Java: GeneticCode.java:1013 void randomHox4boost()
+    pub fn randomHox4boost(this: &JRef<Self>) {
+        this.setf(|o| &mut o._hox4boost, Random::nextBoolean(&(*utils::__random.get_ref())));
+    }
+
+    /// Java: GeneticCode.java:1019 void randomSelfish()
     pub fn randomSelfish(this: &JRef<Self>) {
         this.setf(|o| &mut o._selfish, Random::nextBoolean(&(*utils::__random.get_ref())));
     }
 
-    /// Java: GeneticCode.java:2153 Object clone()
+    /// Java: GeneticCode.java:2178 Object clone()
     pub fn jclone(this: &JRef<Self>) -> JRef<GeneticCode> {
         let mut newCode: JRef<GeneticCode> = JRef::null();
         {
@@ -1811,7 +1829,7 @@ impl GeneticCode {
         return newCode.clone();
     }
 
-    /// Java: GeneticCode.java:2175 void draw(Graphics, int, int)
+    /// Java: GeneticCode.java:2200 void draw(Graphics, int, int)
     pub fn draw(this: &JRef<Self>, mut g: &mut dyn crate::rt::Graphics, mut width: i32, mut height: i32) {
         crate::rt::throw("J2R: skipped biogenesis.GeneticCode.draw(java.awt.Graphics,int,int)")
     }
@@ -1854,6 +1872,7 @@ impl JDumpTarget for GeneticCode {
             d.field("_homeX", &self._homeX);
             d.field("_homeY", &self._homeY);
             d.field("_hox", &self._hox);
+            d.field("_hox4boost", &self._hox4boost);
             d.field("_mirror", &self._mirror);
             d.field("_modifiesblack", &self._modifiesblack);
             d.field("_modifiescream", &self._modifiescream);
@@ -1957,6 +1976,10 @@ impl JLoad for JRef<GeneticCode> {
             "_hox" => {
                 let v = JLoad::load(l);
                 this.set(|o| o._hox = v)
+            }
+            "_hox4boost" => {
+                let v = JLoad::load(l);
+                this.set(|o| o._hox4boost = v)
             }
             "_mirror" => {
                 let v = JLoad::load(l);

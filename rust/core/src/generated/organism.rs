@@ -504,7 +504,7 @@ impl Organism {
             }
         }
         if (this.get(|o| o._jadefactor) > 1) {
-            if (this.get(|o| o._symmetry) <= 2) {
+            if (this.get(|o| o._symmetry) <= 1) {
                 this.setf(|o| &mut o._jadefactor, (utils::DARKJADE_DELAY() * 2));
             } else {
                 if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) != 4) {
@@ -878,7 +878,7 @@ impl Organism {
             }
         }
         if (this.get(|o| o._jadefactor) > 1) {
-            if (this.get(|o| o._symmetry) <= 2) {
+            if (this.get(|o| o._symmetry) <= 1) {
                 this.setf(|o| &mut o._jadefactor, (utils::DARKJADE_DELAY() * 2));
             } else {
                 if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) != 4) {
@@ -1076,7 +1076,6 @@ impl Organism {
         let mut ispink: bool = false;
         let mut alsododgesorspins: i32 = 0;
         this.setf(|o| &mut o._updateEffects, 2);
-        this.setf(|o| &mut o._nitrogenMax, (GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) as f64));
         if GeneticCode::getSiblingBattle(&(*this.get(|o| unsafe { o._geneticCode.share() }))) {
             this.setf(|o| &mut o._siblingbattle, true);
         }
@@ -1126,11 +1125,15 @@ impl Organism {
                 's2: {
                     let __s2 = organism::getTypeColor(this.get(|__o| __o._segColor.at(i)));
                     if __s2 == organism::GREEN {
-                        (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::GREEN_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        if createall {
+                            (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::GREEN_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        }
                         this.setf(|o| &mut o._isaplant, true);
                         break 's2;
                     } else if __s2 == organism::GRASS {
-                        (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::GRASS_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        if createall {
+                            (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::GRASS_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        }
                         this.setf(|o| &mut o._isaplant, true);
                         break 's2;
                     } else if __s2 == organism::BARK {
@@ -1141,7 +1144,9 @@ impl Organism {
                         this.get(|__o| __o._mphoto.put(i, -0.5f64));
                         break 's2;
                     } else if __s2 == organism::SUMMER || __s2 == organism::WINTER {
-                        (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::SUMMER_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        if createall {
+                            (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::SUMMER_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        }
                         this.setf(|o| &mut o._isaplant, true);
                         if (this.get(|o| o._summerinactivity) == (-1i32)) {
                             if (GeneticCode::getActivity(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 0) {
@@ -1161,16 +1166,20 @@ impl Organism {
                         }
                         break 's2;
                     } else if __s2 == organism::LEAF {
-                        if GeneticCode::getModifiesleaf(&(*this.get(|o| unsafe { o._geneticCode.share() }))) {
-                            (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::MODLEAF_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
-                            this.setf(|o| &mut o._modifiesleaf, true);
-                        } else {
-                            (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::LEAF_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        if createall {
+                            if GeneticCode::getModifiesleaf(&(*this.get(|o| unsafe { o._geneticCode.share() }))) {
+                                (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::MODLEAF_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                                this.setf(|o| &mut o._modifiesleaf, true);
+                            } else {
+                                (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::LEAF_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                            }
                         }
                         this.setf(|o| &mut o._isaplant, true);
                         break 's2;
                     } else if __s2 == organism::FOREST {
-                        (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::FOREST_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        if createall {
+                            (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::FOREST_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        }
                         this.setf(|o| &mut o._isaplant, true);
                         this.setf(|o| &mut o._forestphoto, 1f64);
                         if (this.get(|o| o._segmentpretoucheffects) == 0) {
@@ -1188,12 +1197,16 @@ impl Organism {
                         this.setf(|o| &mut o._ivyparasitism, (this.get(|o| o._ivyparasitism) + Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
                         break 's2;
                     } else if __s2 == organism::LIME {
-                        (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::LIME_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        if createall {
+                            (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::LIME_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        }
                         this.setf(|o| &mut o._isaplant, true);
                         this.setf(|o| &mut o._islime, true);
                         break 's2;
                     } else if __s2 == organism::JADE || __s2 == organism::DARKJADE {
-                        (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::JADE_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        if createall {
+                            (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::JADE_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        }
                         this.setf(|o| &mut o._isaplant, true);
                         this.setf(|o| &mut o._jadefactor, 2);
                         break 's2;
@@ -1204,7 +1217,9 @@ impl Organism {
                         }
                         break 's2;
                     } else if __s2 == organism::SPRING {
-                        (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::SPRING_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        if createall {
+                            (*this.get(|o| unsafe { o._mphoto.share() })).put(i, ((utils::SPRING_ENERGY_CONSUMPTION() * photomultiplier) * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))));
+                        }
                         this.setf(|o| &mut o._spin, (this.get(|o| o._spin) + (((10f64 * Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(i, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))))))))) as i32)));
                         if GeneticCode::getClockwise(&(*this.get(|o| unsafe { o._geneticCode.share() }))) {
                             this.setf(|o| &mut o._clockwise, true);
@@ -1282,17 +1297,19 @@ impl Organism {
                         if (this.get(|o| o._creamversion) == 0) {
                             if (GeneticCode::getModifiescream(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1) {
                                 this.setf(|o| &mut o._creamversion, 1);
+                                this.setf(|o| &mut o._isaconsumer, true);
                             } else {
                                 if (GeneticCode::getModifiescream(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 2) {
                                     this.setf(|o| &mut o._creamversion, 2);
+                                    this.setf(|o| &mut o._isafungus, true);
                                 } else {
                                     if (GeneticCode::getModifiescream(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3) {
                                         this.setf(|o| &mut o._creamversion, 3);
+                                        this.setf(|o| &mut o._isaconsumer, true);
                                     }
                                 }
                             }
                         }
-                        this.setf(|o| &mut o._isaconsumer, true);
                         this.get(|__o| __o._mphoto.put(i, (-1f64)));
                         break 's2;
                     } else if __s2 == organism::MAROON {
@@ -1667,7 +1684,7 @@ impl Organism {
                 this.setf(|o| &mut o._isaconsumer, true);
             }
             if this.get(|o| o._issilver) {
-                if ispink {
+                if ((ispink) || ((this.get(|o| o._creamversion) == 2))) {
                     this.setf(|o| &mut o._isaconsumer, true);
                 }
                 if this.get(|o| o._iscoral) {
@@ -1678,7 +1695,44 @@ impl Organism {
                 }
             }
         }
+        if ((this.get(|o| o._isspike)) && (!(this.get(|o| o._isenhanced)))) {
+            if (this.get(|o| o._age) == 0) {
+                this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 0.5f64));
+            }
+        }
+        if (this.get(|o| o._creamversion) > 0) {
+            if (this.get(|o| o._age) == 0) {
+                this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 0.5f64));
+            }
+            if (this.get(|o| o._creamversion) == 2) {
+                let mut c: i32 = 0;
+                {
+                    c = (this.get(|o| o._segments) - 1);
+                    while (c >= 0) {
+                        if Color::equals((this.get(|__o| __o._segColor.at(c))), utils::ColorCREAM) {
+                            this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - 3));
+                        }
+                        c = c - 1;
+                    }
+                }
+            }
+        }
+        if (this.get(|o| o._maroonversion) > 0) {
+            if (this.get(|o| o._age) == 0) {
+                this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 0.5f64));
+            }
+        }
+        if (((this.get(|o| o._useframemovement)) && (!(this.get(|o| o._canreact)))) && (!(this.get(|o| o._haseyes)))) {
+            if (this.get(|o| o._age) == 0) {
+                this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 0.5f64));
+            }
+        }
         if (this.get(|o| o._blackversion) != 0) {
+            if (this.get(|o| o._blackversion) >= (-1i32)) {
+                if (this.get(|o| o._age) == 0) {
+                    this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 0.5f64));
+                }
+            }
             if ((((((GeneticCode::getModifiesblack(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4)) || ((GeneticCode::getModifiesblack(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 6)))) && ((this.get(|o| o._reproducelate) == 0))) && ((this.get(|o| o._age) == 0))) {
                 let mut b: i32 = 0;
                 {
@@ -1722,16 +1776,16 @@ impl Organism {
                             {
                                 j = (this.get(|o| o._segments) - 1);
                                 while (j >= 0) {
-                                    's5: {
-                                        let __s5 = organism::getTypeColor(this.get(|__o| __o._segColor.at(j)));
-                                        if __s5 == organism::C4 {
+                                    's6: {
+                                        let __s6 = organism::getTypeColor(this.get(|__o| __o._segColor.at(j)));
+                                        if __s6 == organism::C4 {
                                             if ((!(this.get(|o| o._canreact))) && ((((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1)) || ((((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 0))))))) {
                                                 (*this.get(|o| unsafe { o._mphoto.share() })).put(j, (((utils::C4_ENERGY_CONSUMPTION() * photomultiplier) * 1.057f64) * ((10.725f64 + Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(j, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))))));
                                             } else {
                                                 (*this.get(|o| unsafe { o._mphoto.share() })).put(j, (((utils::C4_ENERGY_CONSUMPTION() * photomultiplier) * 1.019f64) * ((10.725f64 + Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(j, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))))));
                                             }
-                                            break 's5;
-                                        } else if __s5 == organism::MINT {
+                                            break 's6;
+                                        } else if __s6 == organism::MINT {
                                             if (((this.get(|o| o._reproducelate) == 0)) && ((this.get(|o| o._age) == 0))) {
                                                 if (this.get(|o| o._isonlyc4) < 0) {
                                                     this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - 3));
@@ -1739,8 +1793,8 @@ impl Organism {
                                                     this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - 1));
                                                 }
                                             }
-                                            break 's5;
-                                        } else if __s5 == organism::SPORE {
+                                            break 's6;
+                                        } else if __s6 == organism::SPORE {
                                             if (GeneticCode::getModifiesspore(&(*this.get(|o| unsafe { o._geneticCode.share() }))) != 6) {
                                                 if (this.get(|o| o._isonlyc4) < 0) {
                                                     if (((this.get(|o| o._reproducelate) == 0)) && ((this.get(|o| o._age) == 0))) {
@@ -1760,22 +1814,22 @@ impl Organism {
                                                     }
                                                 }
                                             }
-                                            break 's5;
-                                        } else if __s5 == organism::DARKGRAY {
+                                            break 's6;
+                                        } else if __s6 == organism::DARKGRAY {
                                             if (((((this.get(|o| o._sporetime) == 0)) || ((GeneticCode::getModifiesspore(&(*this.get(|o| unsafe { o._geneticCode.share() }))) >= 3)))) && (!(this.get(|o| o._isblond)))) {
                                                 if (((this.get(|o| o._reproducelate) == 0)) && ((this.get(|o| o._age) == 0))) {
                                                     this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - 3));
                                                 }
                                             }
-                                            break 's5;
-                                        } else if __s5 == organism::SILVER {
+                                            break 's6;
+                                        } else if __s6 == organism::SILVER {
                                             if (((this.get(|o| o._sporetime) == 0)) || ((GeneticCode::getModifiesspore(&(*this.get(|o| unsafe { o._geneticCode.share() }))) >= 3))) {
                                                 if (((this.get(|o| o._reproducelate) == 0)) && ((this.get(|o| o._age) == 0))) {
                                                     this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - 3));
                                                 }
                                             }
-                                            break 's5;
-                                        } else if __s5 == organism::TEAL || __s5 == organism::CYAN || __s5 == organism::DRIFT {
+                                            break 's6;
+                                        } else if __s6 == organism::TEAL || __s6 == organism::CYAN || __s6 == organism::DRIFT {
                                             if (((this.get(|o| o._reproducelate) == 0)) && ((this.get(|o| o._age) == 0))) {
                                                 if (this.get(|o| o._isonlyc4) < 0) {
                                                     this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - 2));
@@ -1785,21 +1839,21 @@ impl Organism {
                                                     }
                                                 }
                                             }
-                                            break 's5;
-                                        } else if __s5 == organism::LAVENDER {
+                                            break 's6;
+                                        } else if __s6 == organism::LAVENDER {
                                             if (((this.get(|o| o._reproducelate) == 0)) && ((this.get(|o| o._age) == 0))) {
                                                 if (this.get(|o| o._isonlyc4) < 0) {
                                                     this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - 3));
                                                 }
                                             }
-                                            break 's5;
-                                        } else if __s5 == organism::YELLOW || __s5 == organism::IVY || __s5 == organism::BLOND || __s5 == organism::GOLD || __s5 == organism::DARK || __s5 == organism::EYE {
-                                            break 's5;
+                                            break 's6;
+                                        } else if __s6 == organism::YELLOW || __s6 == organism::IVY || __s6 == organism::BLOND || __s6 == organism::GOLD || __s6 == organism::DARK || __s6 == organism::EYE {
+                                            break 's6;
                                         } else {
                                             if (((this.get(|o| o._reproducelate) == 0)) && ((this.get(|o| o._age) == 0))) {
                                                 this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - 3));
                                             }
-                                            break 's5;
+                                            break 's6;
                                         }
                                     }
                                     j = j - 1;
@@ -1813,15 +1867,15 @@ impl Organism {
                             {
                                 j = (this.get(|o| o._segments) - 1);
                                 while (j >= 0) {
-                                    's7: {
-                                        let __s7 = organism::getTypeColor(this.get(|__o| __o._segColor.at(j)));
-                                        if __s7 == organism::C4 {
+                                    's8: {
+                                        let __s8 = organism::getTypeColor(this.get(|__o| __o._segColor.at(j)));
+                                        if __s8 == organism::C4 {
                                             if (((this.get(|o| o._canmove) < 2)) && ((((this.get(|o| o._sporetime) == 0)) || ((GeneticCode::getModifiesspore(&(*this.get(|o| unsafe { o._geneticCode.share() }))) >= 3))))) {
                                                 (*this.get(|o| unsafe { o._mphoto.share() })).put(j, (((utils::C4_ENERGY_CONSUMPTION() * photomultiplier) * 1.057f64) * ((10.725f64 + Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(j, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))))));
                                             } else {
                                                 (*this.get(|o| unsafe { o._mphoto.share() })).put(j, (((utils::C4_ENERGY_CONSUMPTION() * photomultiplier) * 1.019f64) * ((10.725f64 + Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(j, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))))));
                                             }
-                                            break 's7;
+                                            break 's8;
                                         }
                                     }
                                     j = j - 1;
@@ -1849,11 +1903,8 @@ impl Organism {
             if ((((!(this.get(|o| o._isaplant))) && ((this.get(|o| o._methanotrophy) == 0f64))) && ((this.get(|o| o._isplankton) == 0))) && ((this.get(|o| o._age) == 0))) {
                 if (((!(this.get(|o| o._isaconsumer))) && (!(this.get(|o| o._isafungus)))) && ((this.get(|o| o._blackversion) >= (-1i32)))) {
                     this.setf(|o| &mut o._jadefactor, (-1i32));
-                    if (((!(this.get(|o| o._isinfectious))) && ((this.get(|o| o._earlyReproduceEnergy) == 0))) && ((this.get(|o| o._reproducelate) == 0))) {
-                        this.setf(|o| &mut o._isonlyivy, 2);
-                    } else {
-                        this.setf(|o| &mut o._isonlyivy, 1);
-                    }
+                    this.setf(|o| &mut o._isonlyivy, 2);
+                    this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 0.5f64));
                 } else {
                     this.setf(|o| &mut o._isonlyivy, 1);
                 }
@@ -1886,7 +1937,7 @@ impl Organism {
             }
         }
         if (this.get(|o| o._jadefactor) > 1) {
-            if (this.get(|o| o._symmetry) <= 2) {
+            if (this.get(|o| o._symmetry) <= 1) {
                 this.setf(|o| &mut o._jadefactor, (utils::DARKJADE_DELAY() * 2));
             } else {
                 if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) != 4) {
@@ -1905,14 +1956,14 @@ impl Organism {
                 }
             } else {
                 if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4) {
-                    if !(this.get(|o| o._isaplant)) {
+                    if ((!(this.get(|o| o._isaplant))) && ((this.get(|o| o._methanotrophy) > 0f64))) {
                         this.setf(|o| &mut o._nitrogenType, 3);
                     } else {
                         this.setf(|o| &mut o._nitrogenType, 4);
                     }
                 } else {
                     if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) {
-                        if !(this.get(|o| o._isaplant)) {
+                        if ((!(this.get(|o| o._isaplant))) && ((this.get(|o| o._methanotrophy) > 0f64))) {
                             this.setf(|o| &mut o._nitrogenType, 3);
                         } else {
                             this.setf(|o| &mut o._nitrogenType, 4);
@@ -2022,6 +2073,9 @@ impl Organism {
                     }
                 } else {
                     if ((((this.get(|o| o._isinfectious)) || ((this.get(|o| o._plagueversion) > 0))) || (this.get(|o| o._isprotective))) || (this.get(|o| o._isafungus))) {
+                        if !(this.get(|o| o._isprotective)) {
+                            this.setf(|o| &mut o._isplankton, 2);
+                        }
                         if this.get(|o| o._haseyes) {
                             let mut q: i32 = 0;
                             {
@@ -2216,7 +2270,7 @@ impl Organism {
                         p = (this.get(|o| o._segments) - 1);
                         while (p >= 0) {
                             if Color::equals((this.get(|__o| __o._segColor.at(p))), utils::ColorPURPLE) {
-                                (*this.get(|o| unsafe { o._mphoto.share() })).put(p, ((utils::PURPLE_ENERGY_CONSUMPTION() * photomultiplier) * ((1.8f64 + Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(p, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))))));
+                                (*this.get(|o| unsafe { o._mphoto.share() })).put(p, ((utils::PURPLE_ENERGY_CONSUMPTION() * photomultiplier) * ((2f64 + Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), i32::wrapping_rem(p, GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))))))));
                             }
                             p = p - 1;
                         }
@@ -2227,13 +2281,32 @@ impl Organism {
         }
         if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4)) && (createall)) {
             if ((((((((this.get(|o| o._symmetry) > 6)) && (!(this.get(|o| o._isaplant)))) && (!(this.get(|o| o._isaconsumer)))) && (!(this.get(|o| o._isafungus)))) && ((this.get(|o| o._reproducelate) == 0))) && ((this.get(|o| o._age) == 0))) && ((((this.get(|o| o._canmove) >= 2)) || ((this.get(|o| o._drift) > 0))))) {
-                this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - this.get(|o| o._symmetry)));
+                {
+                    let mut j: i32 = 0;
+                    while (j < GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))) {
+                        if (((((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != 0)))) || ((j == 0))) {
+                            if (((((j == 0)) && ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-1i32)))) {
+                                this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - ((this.get(|o| o._symmetry) + 1))));
+                            } else {
+                                if (this.get(|o| o._symmetry) == 8) {
+                                    if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) < 270) {
+                                        this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - (((this.get(|o| o._symmetry) + 1) - (i32::wrapping_div(Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))), 30))))));
+                                    }
+                                } else {
+                                    if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) < 240) {
+                                        this.setf(|o| &mut o._reproduceEnergy, (this.get(|o| o._reproduceEnergy) - (((this.get(|o| o._symmetry) + 1) - (i32::wrapping_div(Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))), 30))))));
+                                    }
+                                }
+                            }
+                        }
+                        j = j + 1;
+                    }
+                }
             }
-            if ((this.get(|o| o._isaplant)) && ((this.get(|o| o._symmetry) > 1))) {
+            if (((this.get(|o| o._isaplant)) && ((this.get(|o| o._symmetry) > 1))) && ((GeneticCode::getHox4boost(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == true))) {
                 let mut hoxfactor: f64 = 0f64;
-                let mut hoxdivisor: f64 = 0.787f64;
-                let mut hoxaddition: bool = false;
-                let mut lowerboost: bool = false;
+                let mut hoxdivisor: f64 = (8.0f64 / 7.0f64);
+                let mut hoxaddition: f64 = 0f64;
                 let mut addlowersymmetric: i32 = 0;
                 let mut subtract: i32 = 0;
                 let mut sequence: i32 = 0;
@@ -2241,136 +2314,154 @@ impl Organism {
                     let mut j: i32 = 0;
                     while (j < GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))) {
                         if (((((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != 0)))) || ((j == 0))) {
-                            's28: {
-                                let __s28 = organism::getTypeColor(this.get(|__o| __o._segColor.at(j)));
-                                if __s28 == organism::GREEN || __s28 == organism::GRASS || __s28 == organism::BARK || __s28 == organism::SUMMER || __s28 == organism::LEAF || __s28 == organism::FOREST || __s28 == organism::LIME || __s28 == organism::JADE || __s28 == organism::C4 || __s28 == organism::SPRING || __s28 == organism::PURPLE || __s28 == organism::SPIN || __s28 == organism::SPORE || __s28 == organism::YELLOW || __s28 == organism::AUBURN || __s28 == organism::INDIGO || __s28 == organism::BLOND || __s28 == organism::FLOWER || __s28 == organism::GOLD {
+                            's30: {
+                                let __s30 = organism::getTypeColor(this.get(|__o| __o._segColor.at(j)));
+                                let __k30 = if __s30 == organism::GREEN || __s30 == organism::GRASS || __s30 == organism::BARK || __s30 == organism::SUMMER || __s30 == organism::LEAF || __s30 == organism::FOREST || __s30 == organism::LIME || __s30 == organism::JADE || __s30 == organism::C4 || __s30 == organism::SPRING { 0 } else if __s30 == organism::PURPLE || __s30 == organism::SPIN || __s30 == organism::SPORE || __s30 == organism::YELLOW || __s30 == organism::AUBURN || __s30 == organism::INDIGO || __s30 == organism::BLOND || __s30 == organism::FLOWER || __s30 == organism::GOLD { 1 } else if __s30 == organism::WHITE || __s30 == organism::PLAGUE || __s30 == organism::VIOLET || __s30 == organism::GRAY || __s30 == organism::LILAC || __s30 == organism::SPIKE || __s30 == organism::FALLOW || __s30 == organism::OCHRE || __s30 == organism::OLIVE || __s30 == organism::SKY { 2 } else if __s30 == organism::CYAN || __s30 == organism::TEAL || __s30 == organism::DRIFT || __s30 == organism::BLUE || __s30 == organism::RED || __s30 == organism::FIRE || __s30 == organism::ORANGE || __s30 == organism::MAROON || __s30 == organism::CRIMSON || __s30 == organism::PINK || __s30 == organism::CREAM { 3 } else { 4 };
+                                if __k30 <= 0 {
                                     this.setf(|o| &mut o._ishox4, true);
-                                    if Color::equals((this.get(|__o| __o._segColor.at(j))), utils::ColorBARK) {
-                                        hoxdivisor = (hoxdivisor + 0.375f64);
-                                    } else {
-                                        hoxdivisor = (hoxdivisor + 0.213f64);
-                                    }
-                                    if ((((j > 0)) && ((Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 0))) && ((this.get(|o| o._symmetry) > 2))) {
-                                        hoxdivisor = (hoxdivisor + 0.0125f64);
-                                    }
+                                }
+                                if __k30 <= 1 {
+                                    hoxdivisor = (hoxdivisor * ((7.0f64 / 8.0f64)));
                                     if (((((j == 0)) && ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-1i32)))) {
-                                        if (((j == 0)) || ((Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) >= ((this.get(|o| o._symmetry) - 2))))) {
-                                            hoxfactor = (hoxfactor + ((((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64)) * 0.67f64)));
+                                        if (j == 0) {
+                                            hoxfactor = (hoxfactor + ((((((this.get(|o| o._symmetry) - 1)) as f64) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))) * ((40.0f64 / 60.0f64)))));
+                                        } else if (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) >= ((this.get(|o| o._symmetry) - 2))) {
+                                            hoxfactor = (hoxfactor + ((((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64)) * ((40.0f64 / 60.0f64)))));
                                         } else {
-                                            hoxfactor = (hoxfactor + ((((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64))) * 0.67f64)));
+                                            hoxfactor = (hoxfactor + ((((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))) * ((40.0f64 / 60.0f64)))));
+                                        }
+                                    } else if (j == 0) {
+                                        if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) < 20) {
+                                            hoxfactor = (hoxfactor + ((((((this.get(|o| o._symmetry) - 1)) as f64) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))) * ((((40.0f64 + (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) / 60.0f64)))));
+                                        } else if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-2i32)) {
+                                            if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 120) {
+                                                hoxfactor = (hoxfactor + ((((((this.get(|o| o._symmetry) - 1)) as f64) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))) * ((120.0f64 / ((((120f64 + ((3f64 * (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))) / 4.0f64)))))));
+                                            } else {
+                                                hoxfactor = (hoxfactor + (((((this.get(|o| o._symmetry) - 1)) as f64) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64)))));
+                                            }
+                                        } else {
+                                            if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 60) {
+                                                hoxfactor = (hoxfactor + ((((((this.get(|o| o._symmetry) - 1)) as f64) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))) * ((60.0f64 / (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))));
+                                            } else {
+                                                hoxfactor = (hoxfactor + (((((this.get(|o| o._symmetry) - 1)) as f64) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64)))));
+                                            }
+                                        }
+                                    } else if (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) >= ((this.get(|o| o._symmetry) - 2))) {
+                                        if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) < 20) {
+                                            hoxfactor = (hoxfactor + ((((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64)) * ((((40.0f64 + (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) / 60.0f64)))));
+                                        } else if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-2i32)) {
+                                            if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 120) {
+                                                hoxfactor = (hoxfactor + ((((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64)) * ((120.0f64 / ((((120f64 + ((3f64 * (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))) / 4.0f64)))))));
+                                            } else {
+                                                hoxfactor = (hoxfactor + (((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))));
+                                            }
+                                        } else {
+                                            if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 60) {
+                                                hoxfactor = (hoxfactor + ((((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64)) * ((60.0f64 / (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))));
+                                            } else {
+                                                hoxfactor = (hoxfactor + (((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))));
+                                            }
                                         }
                                     } else {
-                                        if (((j == 0)) || ((Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) >= ((this.get(|o| o._symmetry) - 2))))) {
-                                            if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) < 20) {
-                                                hoxfactor = (hoxfactor + ((((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64)) * ((((40.0f64 + (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) / 60.0f64)))));
+                                        if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) < 20) {
+                                            hoxfactor = (hoxfactor + ((((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))) * ((((40.0f64 + (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) / 60.0f64)))));
+                                        } else if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-2i32)) {
+                                            if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 120) {
+                                                hoxfactor = (hoxfactor + ((((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))) * ((120.0f64 / ((((120f64 + ((3f64 * (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))) / 4.0f64)))))));
                                             } else {
-                                                if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-2i32)) {
-                                                    if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 120) {
-                                                        hoxfactor = (hoxfactor + ((((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64)) * ((120.0f64 / (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))));
-                                                    } else {
-                                                        hoxfactor = (hoxfactor + (((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64))));
-                                                    }
-                                                } else {
-                                                    if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 60) {
-                                                        hoxfactor = (hoxfactor + ((((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64)) * ((60.0f64 / (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))));
-                                                    } else {
-                                                        hoxfactor = (hoxfactor + (((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64))));
-                                                    }
-                                                }
+                                                hoxfactor = (hoxfactor + (((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64)))));
                                             }
                                         } else {
-                                            if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) < 20) {
-                                                hoxfactor = (hoxfactor + ((((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64))) * ((((40.0f64 + (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) / 60.0f64)))));
+                                            if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 60) {
+                                                hoxfactor = (hoxfactor + ((((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64))) * ((60.0f64 / (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))));
                                             } else {
-                                                if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-2i32)) {
-                                                    if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 120) {
-                                                        hoxfactor = (hoxfactor + ((((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64))) * ((120.0f64 / (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))));
-                                                    } else {
-                                                        hoxfactor = (hoxfactor + (((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64)))));
-                                                    }
-                                                } else {
-                                                    if (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 60) {
-                                                        hoxfactor = (hoxfactor + ((((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64))) * ((60.0f64 / (Gene::getRadial(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))))));
-                                                    } else {
-                                                        hoxfactor = (hoxfactor + (((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1.9f64)) / 1.125f64)))));
-                                                    }
-                                                }
+                                                hoxfactor = (hoxfactor + (((((((this.get(|o| o._symmetry) - 1)) as f64) - (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) as f64))) * ((((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 1f64)) / 1.125f64)))));
                                             }
                                         }
                                     }
-                                    break 's28;
-                                } else if __s28 == organism::WHITE || __s28 == organism::PLAGUE || __s28 == organism::CORAL || __s28 == organism::VIOLET {
-                                    lowerboost = true;
-                                    addlowersymmetric = (addlowersymmetric + (((10f64 * ((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 2f64)))) as i32));
-                                    if (this.get(|o| o._symmetry) > 2) {
-                                        hoxdivisor = (hoxdivisor + 0.0125f64);
-                                    }
-                                    break 's28;
-                                } else if __s28 == organism::FALLOW || __s28 == organism::OCHRE || __s28 == organism::OLIVE || __s28 == organism::SKY {
-                                    addlowersymmetric = (addlowersymmetric + (((10f64 * ((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 2f64)))) as i32));
-                                    if (this.get(|o| o._symmetry) > 2) {
-                                        hoxdivisor = (hoxdivisor + 0.0125f64);
-                                    }
-                                    break 's28;
-                                } else if __s28 == organism::GRAY || __s28 == organism::LILAC || __s28 == organism::SPIKE {
-                                    addlowersymmetric = (addlowersymmetric + (((10f64 * ((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 2f64)))) as i32));
-                                    if (this.get(|o| o._symmetry) > 2) {
-                                        hoxdivisor = (hoxdivisor + 0.0125f64);
-                                    }
-                                    break 's28;
-                                } else if __s28 == organism::RED || __s28 == organism::FIRE || __s28 == organism::ORANGE || __s28 == organism::MAROON || __s28 == organism::CRIMSON || __s28 == organism::PINK || __s28 == organism::CREAM || __s28 == organism::BLUE {
+                                    break 's30;
+                                }
+                                if __k30 <= 2 {
+                                    addlowersymmetric = (addlowersymmetric + 25);
+                                    hoxdivisor = (hoxdivisor * ((7.0f64 / 8.0f64)));
+                                    hoxfactor = (hoxfactor + ((4.0f64 / 27.0f64)));
+                                    break 's30;
+                                }
+                                if __k30 <= 3 {
                                     subtract = (subtract + this.get(|o| o._symmetry));
-                                    break 's28;
-                                } else {
-                                    break 's28;
+                                    hoxdivisor = (hoxdivisor * ((7.0f64 / 8.0f64)));
+                                    hoxfactor = (hoxfactor + ((4.0f64 / 27.0f64)));
+                                    break 's30;
+                                }
+                                if __k30 <= 4 {
+                                    hoxdivisor = (hoxdivisor * ((7.0f64 / 8.0f64)));
+                                    hoxfactor = (hoxfactor + ((4.0f64 / 27.0f64)));
+                                    break 's30;
                                 }
                             }
                         } else {
-                            if (((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != 0)) || ((Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0))) {
-                                's29: {
-                                    let __s29 = organism::getTypeColor(this.get(|__o| __o._segColor.at(j)));
-                                    if __s29 == organism::GREEN || __s29 == organism::GRASS || __s29 == organism::SUMMER || __s29 == organism::LEAF || __s29 == organism::FOREST || __s29 == organism::LIME || __s29 == organism::JADE || __s29 == organism::C4 || __s29 == organism::SPRING || __s29 == organism::PURPLE {
-                                        sequence = 1;
-                                        if ((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) {
-                                            hoxaddition = true;
+                            's31: {
+                                let __s31 = organism::getTypeColor(this.get(|__o| __o._segColor.at(j)));
+                                if __s31 == organism::GREEN || __s31 == organism::GRASS || __s31 == organism::SUMMER || __s31 == organism::LEAF || __s31 == organism::FOREST || __s31 == organism::LIME || __s31 == organism::JADE || __s31 == organism::C4 || __s31 == organism::SPRING {
+                                    this.setf(|o| &mut o._ishox4, true);
+                                    sequence = 1;
+                                    if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0) {
+                                        if (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 0) {
+                                            hoxaddition = 0.00875f64;
+                                        } else {
+                                            if (hoxaddition == 0f64) {
+                                                hoxaddition = 0.0075f64;
+                                            }
                                         }
-                                        break 's29;
-                                    } else if __s29 == organism::WHITE || __s29 == organism::PLAGUE || __s29 == organism::CORAL || __s29 == organism::VIOLET {
-                                        lowerboost = true;
-                                        addlowersymmetric = (addlowersymmetric + (((10f64 * ((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 2f64)))) as i32));
-                                        break 's29;
-                                    } else if __s29 == organism::FALLOW || __s29 == organism::OCHRE || __s29 == organism::OLIVE || __s29 == organism::SKY {
-                                        addlowersymmetric = (addlowersymmetric + (((10f64 * ((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 2f64)))) as i32));
-                                        break 's29;
-                                    } else if __s29 == organism::GRAY || __s29 == organism::LILAC || __s29 == organism::SPIKE {
-                                        addlowersymmetric = (addlowersymmetric + (((10f64 * ((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 2f64)))) as i32));
-                                        break 's29;
-                                    } else if __s29 == organism::RED || __s29 == organism::FIRE || __s29 == organism::ORANGE || __s29 == organism::MAROON || __s29 == organism::CRIMSON || __s29 == organism::PINK || __s29 == organism::CREAM || __s29 == organism::BLUE {
-                                        subtract = (subtract + this.get(|o| o._symmetry));
-                                        break 's29;
-                                    } else {
-                                        break 's29;
                                     }
-                                }
-                            } else {
-                                's30: {
-                                    let __s30 = organism::getTypeColor(this.get(|__o| __o._segColor.at(j)));
-                                    if __s30 == organism::WHITE || __s30 == organism::PLAGUE || __s30 == organism::CORAL || __s30 == organism::VIOLET {
-                                        lowerboost = true;
-                                        addlowersymmetric = (addlowersymmetric + (((10f64 * ((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 2f64)))) as i32));
-                                        break 's30;
-                                    } else if __s30 == organism::FALLOW || __s30 == organism::OCHRE || __s30 == organism::OLIVE || __s30 == organism::SKY {
-                                        addlowersymmetric = (addlowersymmetric + (((10f64 * ((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 2f64)))) as i32));
-                                        break 's30;
-                                    } else if __s30 == organism::GRAY || __s30 == organism::LILAC || __s30 == organism::SPIKE {
-                                        addlowersymmetric = (addlowersymmetric + (((10f64 * ((Gene::getLength(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) - 2f64)))) as i32));
-                                        break 's30;
-                                    } else if __s30 == organism::RED || __s30 == organism::FIRE || __s30 == organism::ORANGE || __s30 == organism::MAROON || __s30 == organism::CRIMSON || __s30 == organism::PINK || __s30 == organism::CREAM || __s30 == organism::BLUE {
-                                        subtract = (subtract + this.get(|o| o._symmetry));
-                                        break 's30;
-                                    } else {
-                                        break 's30;
+                                    break 's31;
+                                } else if __s31 == organism::PURPLE {
+                                    sequence = 1;
+                                    if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0) {
+                                        if (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 0) {
+                                            hoxaddition = 0.00875f64;
+                                        } else {
+                                            if (hoxaddition == 0f64) {
+                                                hoxaddition = 0.0075f64;
+                                            }
+                                        }
                                     }
+                                    break 's31;
+                                } else if __s31 == organism::WHITE || __s31 == organism::PLAGUE || __s31 == organism::VIOLET || __s31 == organism::GRAY || __s31 == organism::LILAC || __s31 == organism::SPIKE || __s31 == organism::FALLOW || __s31 == organism::OCHRE || __s31 == organism::OLIVE || __s31 == organism::SKY {
+                                    addlowersymmetric = (addlowersymmetric + 25);
+                                    if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0) {
+                                        if (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 0) {
+                                            hoxaddition = 0.00875f64;
+                                        } else {
+                                            if (hoxaddition == 0f64) {
+                                                hoxaddition = 0.0075f64;
+                                            }
+                                        }
+                                    }
+                                    break 's31;
+                                } else if __s31 == organism::CYAN || __s31 == organism::TEAL || __s31 == organism::DRIFT || __s31 == organism::BLUE || __s31 == organism::RED || __s31 == organism::FIRE || __s31 == organism::ORANGE || __s31 == organism::MAROON || __s31 == organism::CRIMSON || __s31 == organism::PINK || __s31 == organism::CREAM {
+                                    subtract = (subtract + this.get(|o| o._symmetry));
+                                    if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0) {
+                                        if (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 0) {
+                                            hoxaddition = 0.00875f64;
+                                        } else {
+                                            if (hoxaddition == 0f64) {
+                                                hoxaddition = 0.0075f64;
+                                            }
+                                        }
+                                    }
+                                    break 's31;
+                                } else {
+                                    if (Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0) {
+                                        if (Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) > 0) {
+                                            hoxaddition = 0.00875f64;
+                                        } else {
+                                            if (hoxaddition == 0f64) {
+                                                hoxaddition = 0.0075f64;
+                                            }
+                                        }
+                                    }
+                                    break 's31;
                                 }
                             }
                         }
@@ -2380,27 +2471,27 @@ impl Organism {
                 if (((sequence > 0)) && ((hoxfactor > 0f64))) {
                     if (this.get(|o| o._symmetry) >= 6) {
                         if (this.get(|o| o._symmetry) == 8) {
-                            this.setf(|o| &mut o._lowersymmetric, (utils::HOX4_THRESHOLD() + 50));
+                            this.setf(|o| &mut o._lowersymmetric, utils::HOX4_THRESHOLD());
                         } else {
                             if (this.get(|o| o._symmetry) == 7) {
-                                this.setf(|o| &mut o._lowersymmetric, (utils::HOX4_THRESHOLD() + 100));
+                                this.setf(|o| &mut o._lowersymmetric, utils::HOX4_THRESHOLD());
                             } else {
-                                this.setf(|o| &mut o._lowersymmetric, (utils::HOX4_THRESHOLD() + 100));
+                                this.setf(|o| &mut o._lowersymmetric, utils::HOX4_THRESHOLD());
                             }
                         }
                     } else {
                         if (this.get(|o| o._symmetry) >= 4) {
                             if (this.get(|o| o._symmetry) == 5) {
-                                this.setf(|o| &mut o._lowersymmetric, (utils::HOX4_THRESHOLD() + 100));
+                                this.setf(|o| &mut o._lowersymmetric, utils::HOX4_THRESHOLD());
                             } else {
-                                this.setf(|o| &mut o._lowersymmetric, (utils::HOX4_THRESHOLD() + 200));
+                                this.setf(|o| &mut o._lowersymmetric, utils::HOX4_THRESHOLD());
                             }
                         } else {
                             if (this.get(|o| o._symmetry) >= 2) {
                                 if (this.get(|o| o._symmetry) == 3) {
-                                    this.setf(|o| &mut o._lowersymmetric, (utils::HOX4_THRESHOLD() + 200));
+                                    this.setf(|o| &mut o._lowersymmetric, utils::HOX4_THRESHOLD());
                                 } else {
-                                    this.setf(|o| &mut o._lowersymmetric, (utils::HOX4_THRESHOLD() + 200));
+                                    this.setf(|o| &mut o._lowersymmetric, utils::HOX4_THRESHOLD());
                                 }
                             } else {
                                 this.setf(|o| &mut o._lowersymmetric, 1125);
@@ -2408,49 +2499,43 @@ impl Organism {
                         }
                     }
                     this.setf(|o| &mut o._lowersymmetric, (this.get(|o| o._lowersymmetric) + addlowersymmetric));
-                    if (this.get(|o| o._age) == 0) {
+                    if ((this.get(|o| o._ishox4)) && ((this.get(|o| o._age) == 0))) {
                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._segments) - subtract))));
                     }
-                    this.setf(|o| &mut o._nitrogenType, 6);
+                    if (this.get(|o| o._nitrogenType) == 3) {
+                        this.setf(|o| &mut o._nitrogenType, 5);
+                    } else {
+                        if (this.get(|o| o._nitrogenType) == 4) {
+                            this.setf(|o| &mut o._nitrogenType, 6);
+                        }
+                    }
                     let mut g: i32 = 0;
                     let mut h: i32 = 0;
                     let mut segment: i32 = 0;
                     sequence = i32::wrapping_div(this.get(|o| o._segments), this.get(|o| o._symmetry));
-                    if hoxaddition {
-                        hoxdivisor = (hoxdivisor + 0.002f64);
+                    if (hoxaddition > 0f64) {
+                        hoxdivisor = (hoxdivisor + hoxaddition);
                     }
                     hoxfactor = (((hoxfactor / (((this.get(|o| o._symmetry) - 1)) as f64))) / hoxdivisor);
                     if (((((!(this.get(|o| o._isaconsumer))) && (!(this.get(|o| o._isafungus)))) && (!(this.get(|o| o._isakiller)))) && ((this.get(|o| o._isplankton) == 0))) && ((this.get(|o| o._blackversion) >= (-1i32)))) {
-                        if (this.get(|o| o._symmetry) >= 4) {
-                            if (((!lowerboost) && (!(this.get(|o| o._isenhanced)))) && (!(this.get(|o| o._isblond)))) {
+                        if (this.get(|o| o._symmetry) >= 3) {
+                            if ((!(this.get(|o| o._isinfectious))) && (!(this.get(|o| o._isenhanced)))) {
                                 hoxfactor = (((utils::HOX4_ENERGY_CONSUMPTION() * hoxfactor)) + 1f64);
                             } else {
-                                hoxfactor = ((((0.95f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
+                                hoxfactor = ((((0.94f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
                             }
                         } else {
-                            if (this.get(|o| o._symmetry) == 3) {
-                                if (((!lowerboost) && (!(this.get(|o| o._isenhanced)))) && (!(this.get(|o| o._isblond)))) {
-                                    hoxfactor = ((((0.7625f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
-                                } else {
-                                    hoxfactor = ((((0.724375f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
-                                }
+                            if ((!(this.get(|o| o._isinfectious))) && (!(this.get(|o| o._isenhanced)))) {
+                                hoxfactor = ((((0.8f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
                             } else {
-                                if (((!lowerboost) && (!(this.get(|o| o._isenhanced)))) && (!(this.get(|o| o._isblond)))) {
-                                    hoxfactor = ((((0.3625f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
-                                } else {
-                                    hoxfactor = ((((0.344375f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
-                                }
+                                hoxfactor = ((((0.752f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
                             }
                         }
                     } else {
-                        if (this.get(|o| o._symmetry) >= 4) {
+                        if (this.get(|o| o._symmetry) >= 3) {
                             hoxfactor = ((((0.0875f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
                         } else {
-                            if (this.get(|o| o._symmetry) == 3) {
-                                hoxfactor = ((((0.06671875f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
-                            } else {
-                                hoxfactor = ((((0.03171875f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
-                            }
+                            hoxfactor = ((((0.07f64 * utils::HOX4_ENERGY_CONSUMPTION()) * hoxfactor)) + 1f64);
                         }
                     }
                     {
@@ -2459,9 +2544,14 @@ impl Organism {
                             {
                                 h = 0;
                                 while (h < sequence) {
-                                    if (((h > 0)) && ((this.get(|__o| __o._mphoto.at(segment)) > 0f64))) {
-                                        if (((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), h))) != 0)) || ((((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), h))) == 0)) && ((Gene::getFold(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), h))) == 0))))) {
-                                            if ((Color::equals((this.get(|__o| __o._segColor.at(segment))), utils::ColorBARK)) || (Color::equals((this.get(|__o| __o._segColor.at(segment))), utils::ColorIVY))) {
+                                    if (((((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), h))) == 0)) && ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), h))) != 0)))) || ((h == 0))) {
+                                        if Color::equals((this.get(|__o| __o._segColor.at(segment))), utils::ColorBARK) {
+                                            this.get(|__o| __o._segColor.put(segment, utils::ColorOLDBARK));
+                                            this.get(|__o| __o._mphoto.put(segment, -0.5f64));
+                                        }
+                                    } else {
+                                        if (this.get(|__o| __o._mphoto.at(segment)) > 0f64) {
+                                            if (((Color::equals((this.get(|__o| __o._segColor.at(segment))), utils::ColorBARK)) || (Color::equals((this.get(|__o| __o._segColor.at(segment))), utils::ColorIVY))) || (Color::equals((this.get(|__o| __o._segColor.at(segment))), utils::ColorPLANKTON))) {
                                             } else {
                                                 this.get(|__o| __o._mphoto.put(segment, (hoxfactor * this.get(|__o| __o._mphoto.at(segment)))));
                                             }
@@ -2474,6 +2564,8 @@ impl Organism {
                             g = g + 1;
                         }
                     }
+                } else {
+                    this.setf(|o| &mut o._ishox4, false);
                 }
             }
         }
@@ -2529,6 +2621,9 @@ impl Organism {
                         if (this.get(|o| o._sporeversion) <= 2) {
                             this.setf(|o| &mut o._timeToReproduce, 20);
                         }
+                    }
+                    if (this.get(|o| o._sporeversion) == 5) {
+                        this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 0.5f64));
                     }
                 } else {
                     if (GeneticCode::getModifiesspore(&(*this.get(|o| unsafe { o._geneticCode.share() }))) <= 9) {
@@ -2591,6 +2686,11 @@ impl Organism {
             }
         }
         if (this.get(|o| o._drift) > 0) {
+            if (GeneticCode::getModifiesdrift(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == false) {
+                if (this.get(|o| o._age) == 0) {
+                    this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 0.5f64));
+                }
+            }
             if (this.get(|o| o._switchdrift) < 0) {
                 this.setf(|o| &mut o._switchdrift, 0);
                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - ((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) - 1))));
@@ -2616,6 +2716,7 @@ impl Organism {
         }
         if (alsododgesorspins == 2) {
             if (this.get(|o| o._age) == 0) {
+                this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 0.5f64));
                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - 6));
                 if (this.get(|o| o._timeToReproduceMax) < 14) {
                     this.setf(|o| &mut o._timeToReproduceMax, 14);
@@ -2787,12 +2888,18 @@ impl Organism {
                 } else {
                     this.setf(|o| &mut o._reproduceEnergy, (((40 + (3 * this.get(|o| o._segments)))) + ((((this.get(|o| o._reproducelate) as f64) * utils::__scale.with(|__o| __o.at((this.get(|o| o._growthRatio) - 1))))) as i32)));
                 }
+                if (this.get(|o| o._age) == 0) {
+                    this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 1f64));
+                }
             } else {
                 if (((this.get(|o| o._reproducelate) - ((3 * this.get(|o| o._symmetry))))) > 0) {
                     this.setf(|o| &mut o._reproduceEnergy, ((((40 + (3 * this.get(|o| o._segments)))) + this.get(|o| o._reproducelate)) - ((3 * this.get(|o| o._symmetry)))));
                 }
-                if (((this.get(|o| o._age) == 0)) && ((this.get(|o| o._sporeversion) != 6))) {
-                    this.setf(|o| &mut o._timeToReproduceMax, 14);
+                if (this.get(|o| o._age) == 0) {
+                    this.setf(|o| &mut o._nitrogenMax, (this.get(|o| o._nitrogenMax) - 1f64));
+                    if (this.get(|o| o._sporeversion) != 6) {
+                        this.setf(|o| &mut o._timeToReproduceMax, 14);
+                    }
                 }
             }
         }
@@ -2802,7 +2909,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:3355 boolean randomCreate()
+    /// Java: Organism.java:3449 boolean randomCreate()
     pub fn randomCreate(this: &JRef<Self>) -> bool {
         this.setf(|o| &mut o._geneticCode, GeneticCode::new());
         this.setf(|o| &mut o._parentID, (-1i32));
@@ -2814,7 +2921,7 @@ impl Organism {
         return Organism::placeRandom(this);
     }
 
-    /// Java: Organism.java:3378 boolean inherit(Organism, boolean)
+    /// Java: Organism.java:3472 boolean inherit(Organism, boolean)
     pub fn inherit(this: &JRef<Self>, mut parent: JRef<Organism>, mut first: bool) -> bool {
         let mut inheritGeneticCode: JRef<GeneticCode> = JRef::null();
         let mut ok: bool = true;
@@ -3040,6 +3147,7 @@ impl Organism {
             }
             this.setf(|o| &mut o._max_age, (utils::MAX_AGE() + ((((this.get(|o| o._segments) as f64) / utils::AGE_DIVISOR())) as i32)));
             this.setf(|o| &mut o._reproduceEnergy, (40 + (3 * this.get(|o| o._segments))));
+            this.setf(|o| &mut o._nitrogenMax, (GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) as f64));
             if (((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 1)) || ((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) <= 3))) {
                 this.setf(|o| &mut o._timeToReproduceMax, 8);
             } else {
@@ -3052,8 +3160,12 @@ impl Organism {
                     if (((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != 0)) || ((j == 0))) {
                         if (j == 0) {
                             if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4) {
-                                if (((this.get(|o| o._symmetry) > 1)) && ((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 2))) {
-                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + (6 - ((((4 * GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))))) - 11)))));
+                                if (this.get(|o| o._symmetry) > 1) {
+                                    if (GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 2) {
+                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + (5 - ((((4 * GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))))) - 11)))));
+                                    } else {
+                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                    }
                                 } else {
                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                 }
@@ -3065,7 +3177,7 @@ impl Organism {
                                         }
                                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                     } else {
-                                        if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((((this.get(|o| o._symmetry) >= 6)) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))))) {
+                                        if (((this.get(|o| o._symmetry) != 1)) && ((((i32::wrapping_rem(this.get(|o| o._symmetry), 2) != 0)) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))))) {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
                                         } else {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
@@ -3077,10 +3189,10 @@ impl Organism {
                             }
                         } else {
                             if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) {
-                                if (this.get(|o| o._symmetry) <= 4) {
+                                if (((this.get(|o| o._symmetry) <= 3)) || ((((this.get(|o| o._symmetry) == 4)) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0))))) {
                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                 } else {
-                                    if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                    if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
                                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                     }
                                 }
@@ -3098,8 +3210,13 @@ impl Organism {
                             }
                         } else {
                             if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4) {
-                                if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((this.get(|o| o._symmetry) <= 3))) {
-                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
+                                if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((additionalcentersegments == 0))) {
+                                    additionalcentersegments = (-2i32);
+                                    if (this.get(|o| o._symmetry) <= 3) {
+                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 8));
+                                    } else {
+                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
+                                    }
                                 } else {
                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                 }
@@ -3115,7 +3232,7 @@ impl Organism {
                                                 }
                                             }
                                         } else {
-                                            if (this.get(|o| o._symmetry) <= 4) {
+                                            if (((((((this.get(|o| o._symmetry) == 2)) || ((this.get(|o| o._symmetry) == 4)))) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0)))) || ((this.get(|o| o._symmetry) == 1))) {
                                                 if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) == (-2i32))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) == 2))) {
                                                     if (((((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-1i32))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 2)))) && ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != additionalcentersegments))) {
                                                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
@@ -3147,15 +3264,28 @@ impl Organism {
                                                     additionalcentersegments = 10;
                                                 }
                                             } else {
-                                                if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                if (this.get(|o| o._symmetry) <= 3) {
                                                     if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
-                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                     } else {
                                                         if (additionalcentersegments != 0) {
+                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
+                                                        } else {
+                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 4));
+                                                            additionalcentersegments = (-10i32);
+                                                        }
+                                                    }
+                                                } else {
+                                                    if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                        if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
                                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                                         } else {
-                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - 1));
-                                                            additionalcentersegments = (-10i32);
+                                                            if (additionalcentersegments != 0) {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                            } else {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((2 - GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))));
+                                                                additionalcentersegments = (-10i32);
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -3172,7 +3302,7 @@ impl Organism {
                                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) - 1))));
                                                             additionalcentersegments = (-1i32);
                                                         } else {
-                                                            if (((((this.get(|o| o._symmetry) <= 6)) || ((((parent.get(|o| o._isplankton) == 0)) && (Organism::useBreathing(this, (0.16125f64 * (((this.get(|o| o._symmetry) as f64) - 2.5f64)))))))) || (Organism::useBreathing(this, (0.3225f64 * (((this.get(|o| o._symmetry) as f64) - 2.5f64)))))) || (Organism::useBreathing(this, this.get(|o| o._energy)))) {
+                                                            if ((((((this.get(|o| o._symmetry) <= 6)) || ((((parent.get(|o| o._isplankton) == 0)) && (Organism::useBreathing(this, 0.726f64))))) || ((((parent.get(|o| o._isplankton) > 1)) && (Organism::useBreathing(this, 1.452f64))))) || ((((parent.get(|o| o._isplankton) == 1)) && (Organism::useBreathing(this, 1.573f64))))) || (Organism::useBreathing(this, this.get(|o| o._energy)))) {
                                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 3))));
                                                                 additionalcentersegments = (-1i32);
                                                             }
@@ -3183,7 +3313,7 @@ impl Organism {
                                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) - 2))));
                                                                 additionalcentersegments = (-1i32);
                                                             } else {
-                                                                if (((((this.get(|o| o._symmetry) <= 6)) || ((((parent.get(|o| o._isplankton) == 0)) && (Organism::useBreathing(this, (0.16125f64 * (((this.get(|o| o._symmetry) as f64) - 3.5f64)))))))) || (Organism::useBreathing(this, (0.3225f64 * (((this.get(|o| o._symmetry) as f64) - 3.5f64)))))) || (Organism::useBreathing(this, this.get(|o| o._energy)))) {
+                                                                if ((((((this.get(|o| o._symmetry) <= 6)) || ((((parent.get(|o| o._isplankton) == 0)) && (Organism::useBreathing(this, 0.726f64))))) || ((((parent.get(|o| o._isplankton) > 1)) && (Organism::useBreathing(this, 1.452f64))))) || ((((parent.get(|o| o._isplankton) == 1)) && (Organism::useBreathing(this, 1.573f64))))) || (Organism::useBreathing(this, this.get(|o| o._energy)))) {
                                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 2))));
                                                                     additionalcentersegments = (-1i32);
                                                                 }
@@ -3196,18 +3326,31 @@ impl Organism {
                                     }
                                 } else {
                                     if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) {
-                                        if (this.get(|o| o._symmetry) <= 4) {
+                                        if (((((((this.get(|o| o._symmetry) == 2)) || ((this.get(|o| o._symmetry) == 4)))) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0)))) || ((this.get(|o| o._symmetry) == 1))) {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                         } else {
-                                            if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                            if (this.get(|o| o._symmetry) <= 3) {
                                                 if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
-                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                 } else {
                                                     if (additionalcentersegments != 0) {
+                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
+                                                    } else {
+                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 4));
+                                                        additionalcentersegments = (-10i32);
+                                                    }
+                                                }
+                                            } else {
+                                                if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                    if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
                                                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                                     } else {
-                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - 1));
-                                                        additionalcentersegments = (-10i32);
+                                                        if (additionalcentersegments != 0) {
+                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                        } else {
+                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((2 - GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))));
+                                                            additionalcentersegments = (-10i32);
+                                                        }
                                                     }
                                                 }
                                             }
@@ -3921,7 +4064,7 @@ impl Organism {
         return ok;
     }
 
-    /// Java: Organism.java:4412 boolean inheritTransformation(Organism, boolean)
+    /// Java: Organism.java:4545 boolean inheritTransformation(Organism, boolean)
     pub fn inheritTransformation(this: &JRef<Self>, mut victim: JRef<Organism>, mut first: bool) -> bool {
         let mut inheritGeneticCode: JRef<GeneticCode> = JRef::null();
         let mut ok: bool = true;
@@ -3937,6 +4080,7 @@ impl Organism {
             if ok {
                 this.setf(|o| &mut o._max_age, (utils::MAX_AGE() + ((((this.get(|o| o._segments) as f64) / utils::AGE_DIVISOR())) as i32)));
                 this.setf(|o| &mut o._reproduceEnergy, (40 + (3 * this.get(|o| o._segments))));
+                this.setf(|o| &mut o._nitrogenMax, (GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) as f64));
                 if (((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 1)) || ((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) <= 3))) {
                     this.setf(|o| &mut o._timeToReproduceMax, 8);
                 } else {
@@ -3949,8 +4093,12 @@ impl Organism {
                         if (((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != 0)) || ((j == 0))) {
                             if (j == 0) {
                                 if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4) {
-                                    if (((this.get(|o| o._symmetry) > 1)) && ((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 2))) {
-                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + (6 - ((((4 * GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))))) - 11)))));
+                                    if (this.get(|o| o._symmetry) > 1) {
+                                        if (GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 2) {
+                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + (5 - ((((4 * GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))))) - 11)))));
+                                        } else {
+                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                        }
                                     } else {
                                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                     }
@@ -3962,7 +4110,7 @@ impl Organism {
                                             }
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                         } else {
-                                            if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((((this.get(|o| o._symmetry) >= 6)) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))))) {
+                                            if (((this.get(|o| o._symmetry) != 1)) && ((((i32::wrapping_rem(this.get(|o| o._symmetry), 2) != 0)) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))))) {
                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
                                             } else {
                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
@@ -3974,10 +4122,10 @@ impl Organism {
                                 }
                             } else {
                                 if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) {
-                                    if (this.get(|o| o._symmetry) <= 4) {
+                                    if (((this.get(|o| o._symmetry) <= 3)) || ((((this.get(|o| o._symmetry) == 4)) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0))))) {
                                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                     } else {
-                                        if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                        if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                         }
                                     }
@@ -3995,8 +4143,13 @@ impl Organism {
                                 }
                             } else {
                                 if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4) {
-                                    if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((this.get(|o| o._symmetry) <= 3))) {
-                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
+                                    if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((additionalcentersegments == 0))) {
+                                        additionalcentersegments = (-2i32);
+                                        if (this.get(|o| o._symmetry) <= 3) {
+                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 8));
+                                        } else {
+                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
+                                        }
                                     } else {
                                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                     }
@@ -4012,7 +4165,7 @@ impl Organism {
                                                     }
                                                 }
                                             } else {
-                                                if (this.get(|o| o._symmetry) <= 4) {
+                                                if (((((((this.get(|o| o._symmetry) == 2)) || ((this.get(|o| o._symmetry) == 4)))) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0)))) || ((this.get(|o| o._symmetry) == 1))) {
                                                     if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) == (-2i32))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) == 2))) {
                                                         if (((((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-1i32))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 2)))) && ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != additionalcentersegments))) {
                                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
@@ -4044,15 +4197,28 @@ impl Organism {
                                                         additionalcentersegments = 10;
                                                     }
                                                 } else {
-                                                    if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                    if (this.get(|o| o._symmetry) <= 3) {
                                                         if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
-                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                         } else {
                                                             if (additionalcentersegments != 0) {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
+                                                            } else {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 4));
+                                                                additionalcentersegments = (-10i32);
+                                                            }
+                                                        }
+                                                    } else {
+                                                        if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                            if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
                                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                                             } else {
-                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - 1));
-                                                                additionalcentersegments = (-10i32);
+                                                                if (additionalcentersegments != 0) {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                                } else {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((2 - GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))));
+                                                                    additionalcentersegments = (-10i32);
+                                                                }
                                                             }
                                                         }
                                                     }
@@ -4069,7 +4235,7 @@ impl Organism {
                                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) - 1))));
                                                                 additionalcentersegments = (-1i32);
                                                             } else {
-                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 2))));
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 3))));
                                                                 additionalcentersegments = (-1i32);
                                                             }
                                                         } else {
@@ -4078,7 +4244,7 @@ impl Organism {
                                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) - 2))));
                                                                     additionalcentersegments = (-1i32);
                                                                 } else {
-                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 1))));
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 2))));
                                                                     additionalcentersegments = (-1i32);
                                                                 }
                                                             }
@@ -4089,18 +4255,31 @@ impl Organism {
                                         }
                                     } else {
                                         if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) {
-                                            if (this.get(|o| o._symmetry) <= 4) {
+                                            if (((((((this.get(|o| o._symmetry) == 2)) || ((this.get(|o| o._symmetry) == 4)))) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0)))) || ((this.get(|o| o._symmetry) == 1))) {
                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                             } else {
-                                                if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                if (this.get(|o| o._symmetry) <= 3) {
                                                     if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
-                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                     } else {
                                                         if (additionalcentersegments != 0) {
+                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
+                                                        } else {
+                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 4));
+                                                            additionalcentersegments = (-10i32);
+                                                        }
+                                                    }
+                                                } else {
+                                                    if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                        if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
                                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                                         } else {
-                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - 1));
-                                                            additionalcentersegments = (-10i32);
+                                                            if (additionalcentersegments != 0) {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                            } else {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((2 - GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))));
+                                                                additionalcentersegments = (-10i32);
+                                                            }
                                                         }
                                                     }
                                                 }
@@ -4738,7 +4917,7 @@ impl Organism {
         return ok;
     }
 
-    /// Java: Organism.java:5148 boolean pasteOrganism(int, int)
+    /// Java: Organism.java:5318 boolean pasteOrganism(int, int)
     pub fn pasteOrganism(this: &JRef<Self>, mut posx: i32, mut posy: i32) -> bool {
         let mut isacheater: bool = false;
         this.setf(|o| &mut o._parentID, (-1i32));
@@ -4774,6 +4953,7 @@ impl Organism {
                     this.setf(|o| &mut o._energy, World::convertCO2ToO2(&(*this.get(|o| unsafe { o._world.alias() })), (utils::INITIAL_ENERGY() as f64)));
                     this.setf(|o| &mut o._max_age, (utils::MAX_AGE() + ((((this.get(|o| o._segments) as f64) / utils::AGE_DIVISOR())) as i32)));
                     this.setf(|o| &mut o._reproduceEnergy, (40 + (3 * this.get(|o| o._segments))));
+                    this.setf(|o| &mut o._nitrogenMax, (GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) as f64));
                     if (((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 1)) || ((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) <= 3))) {
                         this.setf(|o| &mut o._timeToReproduceMax, 8);
                     } else {
@@ -4786,8 +4966,12 @@ impl Organism {
                             if (((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != 0)) || ((j == 0))) {
                                 if (j == 0) {
                                     if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4) {
-                                        if (((this.get(|o| o._symmetry) > 1)) && ((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 2))) {
-                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + (6 - ((((4 * GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))))) - 11)))));
+                                        if (this.get(|o| o._symmetry) > 1) {
+                                            if (GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 2) {
+                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + (5 - ((((4 * GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))))) - 11)))));
+                                            } else {
+                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                            }
                                         } else {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                         }
@@ -4799,7 +4983,7 @@ impl Organism {
                                                 }
                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                             } else {
-                                                if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((((this.get(|o| o._symmetry) >= 6)) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))))) {
+                                                if (((this.get(|o| o._symmetry) != 1)) && ((((i32::wrapping_rem(this.get(|o| o._symmetry), 2) != 0)) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))))) {
                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
                                                 } else {
                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
@@ -4811,10 +4995,10 @@ impl Organism {
                                     }
                                 } else {
                                     if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) {
-                                        if (this.get(|o| o._symmetry) <= 4) {
+                                        if (((this.get(|o| o._symmetry) <= 3)) || ((((this.get(|o| o._symmetry) == 4)) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0))))) {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                         } else {
-                                            if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                            if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                             }
                                         }
@@ -4832,8 +5016,13 @@ impl Organism {
                                     }
                                 } else {
                                     if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4) {
-                                        if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((this.get(|o| o._symmetry) <= 3))) {
-                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
+                                        if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((additionalcentersegments == 0))) {
+                                            additionalcentersegments = (-2i32);
+                                            if (this.get(|o| o._symmetry) <= 3) {
+                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 8));
+                                            } else {
+                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
+                                            }
                                         } else {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                         }
@@ -4843,7 +5032,7 @@ impl Organism {
                                                 if (additionalcentersegments > 8) {
                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                 } else {
-                                                    if (this.get(|o| o._symmetry) <= 4) {
+                                                    if (((((((this.get(|o| o._symmetry) == 2)) || ((this.get(|o| o._symmetry) == 4)))) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0)))) || ((this.get(|o| o._symmetry) == 1))) {
                                                         if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) == (-2i32))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) == 2))) {
                                                             if (((((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-1i32))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 2)))) && ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != additionalcentersegments))) {
                                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
@@ -4863,15 +5052,28 @@ impl Organism {
                                                             additionalcentersegments = 10;
                                                         }
                                                     } else {
-                                                        if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                        if (this.get(|o| o._symmetry) <= 3) {
                                                             if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
-                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                             } else {
                                                                 if (additionalcentersegments != 0) {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
+                                                                } else {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 4));
+                                                                    additionalcentersegments = (-10i32);
+                                                                }
+                                                            }
+                                                        } else {
+                                                            if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                                if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
                                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                                                 } else {
-                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - 1));
-                                                                    additionalcentersegments = (-10i32);
+                                                                    if (additionalcentersegments != 0) {
+                                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                                    } else {
+                                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((2 - GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))));
+                                                                        additionalcentersegments = (-10i32);
+                                                                    }
                                                                 }
                                                             }
                                                         }
@@ -4888,7 +5090,7 @@ impl Organism {
                                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) - 1))));
                                                                     additionalcentersegments = (-1i32);
                                                                 } else {
-                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 2))));
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 3))));
                                                                     additionalcentersegments = (-1i32);
                                                                 }
                                                             } else {
@@ -4897,7 +5099,7 @@ impl Organism {
                                                                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) - 2))));
                                                                         additionalcentersegments = (-1i32);
                                                                     } else {
-                                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 1))));
+                                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 2))));
                                                                         additionalcentersegments = (-1i32);
                                                                     }
                                                                 }
@@ -4908,18 +5110,31 @@ impl Organism {
                                             }
                                         } else {
                                             if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) {
-                                                if (this.get(|o| o._symmetry) <= 4) {
+                                                if (((((((this.get(|o| o._symmetry) == 2)) || ((this.get(|o| o._symmetry) == 4)))) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0)))) || ((this.get(|o| o._symmetry) == 1))) {
                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                 } else {
-                                                    if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                    if (this.get(|o| o._symmetry) <= 3) {
                                                         if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
-                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                         } else {
                                                             if (additionalcentersegments != 0) {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
+                                                            } else {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 4));
+                                                                additionalcentersegments = (-10i32);
+                                                            }
+                                                        }
+                                                    } else {
+                                                        if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                            if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
                                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                                             } else {
-                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - 1));
-                                                                additionalcentersegments = (-10i32);
+                                                                if (additionalcentersegments != 0) {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                                } else {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((2 - GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))));
+                                                                    additionalcentersegments = (-10i32);
+                                                                }
                                                             }
                                                         }
                                                     }
@@ -4942,7 +5157,7 @@ impl Organism {
         return false;
     }
 
-    /// Java: Organism.java:5360 void symmetric()
+    /// Java: Organism.java:5567 void symmetric()
     pub fn symmetric(this: &JRef<Self>) {
         let mut i: i32 = 0;
         let mut j: i32 = 0;
@@ -6615,7 +6830,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:7266 boolean placeRandom()
+    /// Java: Organism.java:7473 boolean placeRandom()
     pub fn placeRandom(this: &JRef<Self>) -> bool {
         {
             let mut i: i32 = 12;
@@ -6633,6 +6848,7 @@ impl Organism {
                     }
                     this.setf(|o| &mut o._max_age, (utils::MAX_AGE() + ((((this.get(|o| o._segments) as f64) / utils::AGE_DIVISOR())) as i32)));
                     this.setf(|o| &mut o._reproduceEnergy, (40 + (3 * this.get(|o| o._segments))));
+                    this.setf(|o| &mut o._nitrogenMax, (GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) as f64));
                     if (((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 1)) || ((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) <= 3))) {
                         this.setf(|o| &mut o._timeToReproduceMax, 8);
                     } else {
@@ -6645,8 +6861,12 @@ impl Organism {
                             if (((Gene::getBranch(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != 0)) || ((j == 0))) {
                                 if (j == 0) {
                                     if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4) {
-                                        if (((this.get(|o| o._symmetry) > 1)) && ((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 2))) {
-                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + (6 - ((((4 * GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))))) - 11)))));
+                                        if (this.get(|o| o._symmetry) > 1) {
+                                            if (GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 2) {
+                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + (5 - ((((4 * GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))))) - 11)))));
+                                            } else {
+                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                            }
                                         } else {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                         }
@@ -6658,7 +6878,7 @@ impl Organism {
                                                 }
                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                             } else {
-                                                if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((((this.get(|o| o._symmetry) >= 6)) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))))) {
+                                                if (((this.get(|o| o._symmetry) != 1)) && ((((i32::wrapping_rem(this.get(|o| o._symmetry), 2) != 0)) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))))) {
                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
                                                 } else {
                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
@@ -6670,10 +6890,10 @@ impl Organism {
                                     }
                                 } else {
                                     if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) {
-                                        if (this.get(|o| o._symmetry) <= 4) {
+                                        if (((this.get(|o| o._symmetry) <= 3)) || ((((this.get(|o| o._symmetry) == 4)) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0))))) {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                         } else {
-                                            if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                            if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                             }
                                         }
@@ -6691,8 +6911,13 @@ impl Organism {
                                     }
                                 } else {
                                     if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 4) {
-                                        if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((this.get(|o| o._symmetry) <= 3))) {
-                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
+                                        if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 0)) && ((additionalcentersegments == 0))) {
+                                            additionalcentersegments = (-2i32);
+                                            if (this.get(|o| o._symmetry) <= 3) {
+                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 8));
+                                            } else {
+                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 7));
+                                            }
                                         } else {
                                             this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                         }
@@ -6702,7 +6927,7 @@ impl Organism {
                                                 if (additionalcentersegments > 8) {
                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                 } else {
-                                                    if (this.get(|o| o._symmetry) <= 4) {
+                                                    if (((((((this.get(|o| o._symmetry) == 2)) || ((this.get(|o| o._symmetry) == 4)))) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0)))) || ((this.get(|o| o._symmetry) == 1))) {
                                                         if (((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) == (-2i32))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) == 2))) {
                                                             if (((((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-1i32))) || ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 2)))) && ((Gene::getStack(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) != additionalcentersegments))) {
                                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
@@ -6722,15 +6947,28 @@ impl Organism {
                                                             additionalcentersegments = 10;
                                                         }
                                                     } else {
-                                                        if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                        if (this.get(|o| o._symmetry) <= 3) {
                                                             if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
-                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                             } else {
                                                                 if (additionalcentersegments != 0) {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
+                                                                } else {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 4));
+                                                                    additionalcentersegments = (-10i32);
+                                                                }
+                                                            }
+                                                        } else {
+                                                            if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                                if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
                                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                                                 } else {
-                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - 1));
-                                                                    additionalcentersegments = (-10i32);
+                                                                    if (additionalcentersegments != 0) {
+                                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                                    } else {
+                                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((2 - GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))));
+                                                                        additionalcentersegments = (-10i32);
+                                                                    }
                                                                 }
                                                             }
                                                         }
@@ -6747,7 +6985,7 @@ impl Organism {
                                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) - 1))));
                                                                     additionalcentersegments = (-1i32);
                                                                 } else {
-                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 2))));
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 3))));
                                                                     additionalcentersegments = (-1i32);
                                                                 }
                                                             } else {
@@ -6756,7 +6994,7 @@ impl Organism {
                                                                         this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) - 2))));
                                                                         additionalcentersegments = (-1i32);
                                                                     } else {
-                                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 1))));
+                                                                        this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((this.get(|o| o._symmetry) + 2))));
                                                                         additionalcentersegments = (-1i32);
                                                                     }
                                                                 }
@@ -6767,18 +7005,31 @@ impl Organism {
                                             }
                                         } else {
                                             if (((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) {
-                                                if (this.get(|o| o._symmetry) <= 4) {
+                                                if (((((((this.get(|o| o._symmetry) == 2)) || ((this.get(|o| o._symmetry) == 4)))) && ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) > 0)))) || ((this.get(|o| o._symmetry) == 1))) {
                                                     this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                 } else {
-                                                    if ((((this.get(|o| o._symmetry) == 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                    if (this.get(|o| o._symmetry) <= 3) {
                                                         if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
-                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                            this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
                                                         } else {
                                                             if (additionalcentersegments != 0) {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 6));
+                                                            } else {
+                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 4));
+                                                                additionalcentersegments = (-10i32);
+                                                            }
+                                                        }
+                                                    } else {
+                                                        if ((((this.get(|o| o._symmetry) <= 5)) || ((this.get(|o| o._symmetry) == 7))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), 0))) < 0))) {
+                                                            if (((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == (-3i32))) || ((Gene::getChiral(&(GeneticCode::getGene(&(*this.get(|o| unsafe { o._geneticCode.share() })), j))) == 3))) {
                                                                 this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
                                                             } else {
-                                                                this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) - 1));
-                                                                additionalcentersegments = (-10i32);
+                                                                if (additionalcentersegments != 0) {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + 5));
+                                                                } else {
+                                                                    this.setf(|o| &mut o._timeToReproduceMax, (this.get(|o| o._timeToReproduceMax) + ((2 - GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() })))))));
+                                                                    additionalcentersegments = (-10i32);
+                                                                }
                                                             }
                                                         }
                                                     }
@@ -6802,7 +7053,7 @@ impl Organism {
         return false;
     }
 
-    /// Java: Organism.java:7469 boolean placeNearYellow(Organism)
+    /// Java: Organism.java:7713 boolean placeNearYellow(Organism)
     pub fn placeNearYellow(this: &JRef<Self>, mut parent: JRef<Organism>) -> bool {
         let mut nPos: i32 = Random::nextInt_bound(&(*utils::__random.get_ref()), 8);
         let mut cPos: u16 = (((nPos + (48u16 as i32))) as u16);
@@ -6847,7 +7098,7 @@ impl Organism {
         return false;
     }
 
-    /// Java: Organism.java:7517 boolean placeNearFirst(Organism)
+    /// Java: Organism.java:7761 boolean placeNearFirst(Organism)
     pub fn placeNearFirst(this: &JRef<Self>, mut parent: JRef<Organism>) -> bool {
         let mut nPos: i32 = Random::nextInt_bound(&(*utils::__random.get_ref()), 8);
         {
@@ -6881,7 +7132,7 @@ impl Organism {
         return false;
     }
 
-    /// Java: Organism.java:7560 boolean placeNear(Organism)
+    /// Java: Organism.java:7804 boolean placeNear(Organism)
     pub fn placeNear(this: &JRef<Self>, mut parent: JRef<Organism>) -> bool {
         let mut nPos: i32 = Random::nextInt_bound(&(*utils::__random.get_ref()), 8);
         {
@@ -6914,7 +7165,7 @@ impl Organism {
         return false;
     }
 
-    /// Java: Organism.java:7601 boolean transform(Organism)
+    /// Java: Organism.java:7845 boolean transform(Organism)
     pub fn transform1(this: &JRef<Self>, mut parent: JRef<Organism>) -> bool {
         this.setf(|o| &mut o._dCenterX, parent.get(|o| o._dCenterX));
         this.setf(|o| &mut o._dCenterY, parent.get(|o| o._dCenterY));
@@ -6954,7 +7205,7 @@ impl Organism {
         return false;
     }
 
-    /// Java: Organism.java:7651 void draw(Graphics)
+    /// Java: Organism.java:7895 void draw(Graphics)
     pub fn draw(this: &JRef<Self>, mut g: &mut dyn crate::rt::Graphics) {
         let mut i: i32 = 0;
         if (this.get(|o| o._framesColor) != 0) {
@@ -7004,16 +7255,16 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:7706 void calculateBounds()
+    /// Java: Organism.java:7950 void calculateBounds()
     pub fn calculateBounds(this: &JRef<Self>) {
         crate::native::organism::calculateBounds(this)
     }
 
-    /// Java: Organism.java:7730 void grow()
+    /// Java: Organism.java:7974 void grow()
     pub fn grow(this: &JRef<Self>) {
         if (((this.get(|o| o._growthRatio) > 1)) && ((this.get(|o| o._energy) >= (this.get(|o| o._mass) / 10f64)))) {
             if ((((this.get(|o| o.active)) || ((this.get(|o| o._growthRatio) == 16)))) && ((((this.get(|o| o._age) & 7)) == 7))) {
-                if (((this.get(|o| o._nitrogenStored) >= this.get(|o| o._nitrogenMax))) || (!(this.get(|o| o.active)))) {
+                if (this.get(|o| o._nitrogenStored) >= this.get(|o| o._nitrogenMax)) {
                     this.setf(|o| &mut o._growthRatio, this.get(|o| o._growthRatio) - 1);
                     let mut m: f64 = this.get(|o| o._mass);
                     let mut I: f64 = this.get(|o| o._I);
@@ -7027,33 +7278,58 @@ impl Organism {
                         this.setf(|o| &mut o._sporeversion, (-1i32));
                     }
                 } else {
-                    if (this.get(|o| o._nitrogenType) <= 2) {
+                    if (((this.get(|o| o._nitrogenType) <= 2)) || ((((this.get(|o| o._nitrogenType) <= 4)) && (((*this.get(|o| unsafe { o._world.alias() })).get(|o| o._N2) > (*this.get(|o| unsafe { o._world.alias() })).get(|o| o._NH3)))))) {
                         if ((this.get(|o| o._isblond)) && (this.get(|o| o._isaplant))) {
-                            this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::nitrogenfixation(&(*this.get(|o| unsafe { o._world.alias() })), 9.0E-5f64)));
+                            this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::nitrogenfixation(&(*this.get(|o| unsafe { o._world.alias() })), 9.375E-5f64)));
                         } else {
                             if this.get(|o| o._isinfectious) {
-                                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::nitrogenfixation(&(*this.get(|o| unsafe { o._world.alias() })), 1.0E-4f64)));
+                                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::nitrogenfixation(&(*this.get(|o| unsafe { o._world.alias() })), 1.2E-4f64)));
                             } else {
                                 this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::nitrogenfixation(&(*this.get(|o| unsafe { o._world.alias() })), 2.0E-4f64)));
                             }
                         }
-                    } else {
-                        if ((this.get(|o| o._isblond)) && (this.get(|o| o._isaplant))) {
-                            this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::ammoniafixation(&(*this.get(|o| unsafe { o._world.alias() })), 9.0E-5f64)));
+                        if ((!(this.get(|o| o.active))) && ((this.get(|o| o._sporeversion) != 5))) {
+                            if (this.get(|o| o._nitrogenStored) > ((2f64 * ((this.get(|o| o._nitrogenMax) / 16f64))))) {
+                                Organism::useNitrogen(this, (this.get(|o| o._nitrogenStored) - ((2f64 * ((this.get(|o| o._nitrogenMax) / 16f64))))));
+                            }
                         } else {
-                            if this.get(|o| o._isinfectious) {
-                                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::ammoniafixation(&(*this.get(|o| unsafe { o._world.alias() })), 1.0E-4f64)));
+                            if (this.get(|o| o._nitrogenStored) > this.get(|o| o._nitrogenMax)) {
+                                Organism::useNitrogen(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
+                            }
+                        }
+                    } else {
+                        if (this.get(|o| o._nitrogenType) == 6) {
+                            if ((this.get(|o| o._isblond)) && (this.get(|o| o._isaplant))) {
+                                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::ammoniafixation(&(*this.get(|o| unsafe { o._world.alias() })), 7.5E-5f64)));
                             } else {
-                                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::ammoniafixation(&(*this.get(|o| unsafe { o._world.alias() })), 2.0E-4f64)));
+                                if this.get(|o| o._isinfectious) {
+                                    this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::ammoniafixation(&(*this.get(|o| unsafe { o._world.alias() })), 9.6E-5f64)));
+                                } else {
+                                    this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::ammoniafixation(&(*this.get(|o| unsafe { o._world.alias() })), 1.6E-4f64)));
+                                }
+                            }
+                        } else {
+                            if ((this.get(|o| o._isblond)) && (this.get(|o| o._isaplant))) {
+                                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::ammoniafixation(&(*this.get(|o| unsafe { o._world.alias() })), 9.375E-5f64)));
+                            } else {
+                                if this.get(|o| o._isinfectious) {
+                                    this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::ammoniafixation(&(*this.get(|o| unsafe { o._world.alias() })), 1.2E-4f64)));
+                                } else {
+                                    this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + World::ammoniafixation(&(*this.get(|o| unsafe { o._world.alias() })), 2.0E-4f64)));
+                                }
+                            }
+                        }
+                        if ((!(this.get(|o| o.active))) && ((this.get(|o| o._sporeversion) != 5))) {
+                            if (this.get(|o| o._nitrogenStored) > ((2f64 * ((this.get(|o| o._nitrogenMax) / 16f64))))) {
+                                Organism::useAmmonia(this, (this.get(|o| o._nitrogenStored) - ((2f64 * ((this.get(|o| o._nitrogenMax) / 16f64))))));
+                            }
+                        } else {
+                            if (this.get(|o| o._nitrogenStored) > this.get(|o| o._nitrogenMax)) {
+                                Organism::useAmmonia(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                             }
                         }
                     }
-                    if (this.get(|o| o._nitrogenStored) > this.get(|o| o._nitrogenMax)) {
-                        if (this.get(|o| o._nitrogenType) <= 2) {
-                            Organism::useNitrogen(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
-                        } else {
-                            Organism::useAmmonia(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
-                        }
+                    if (((this.get(|o| o._nitrogenStored) >= ((2f64 * ((this.get(|o| o._nitrogenMax) / (this.get(|o| o._growthRatio) as f64))))))) || (!(this.get(|o| o.active)))) {
                         this.setf(|o| &mut o._growthRatio, this.get(|o| o._growthRatio) - 1);
                         let mut m: f64 = this.get(|o| o._mass);
                         let mut I: f64 = this.get(|o| o._I);
@@ -7067,22 +7343,7 @@ impl Organism {
                             this.setf(|o| &mut o._sporeversion, (-1i32));
                         }
                     } else {
-                        if (this.get(|o| o._nitrogenStored) >= ((this.get(|o| o._nitrogenMax) / (((this.get(|o| o._growthRatio) as f64) - 1.0f64))))) {
-                            this.setf(|o| &mut o._growthRatio, this.get(|o| o._growthRatio) - 1);
-                            let mut m: f64 = this.get(|o| o._mass);
-                            let mut I: f64 = this.get(|o| o._I);
-                            Organism::symmetric(this);
-                            m = (m / this.get(|o| o._mass)).sqrt();
-                            this.setf(|o| &mut o.dx, (this.get(|o| o.dx) * m));
-                            this.setf(|o| &mut o.dy, (this.get(|o| o.dy) * m));
-                            this.setf(|o| &mut o.dtheta, (this.get(|o| o.dtheta) * (I / this.get(|o| o._I)).sqrt()));
-                            this.setf(|o| &mut o.hasGrown, 1);
-                            if (this.get(|o| o._sporeversion) < (-1i32)) {
-                                this.setf(|o| &mut o._sporeversion, (-1i32));
-                            }
-                        } else {
-                            this.setf(|o| &mut o.hasGrown, 0);
-                        }
+                        this.setf(|o| &mut o.hasGrown, 0);
                     }
                 }
             } else {
@@ -7123,7 +7384,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:7856 void reproduce()
+    /// Java: Organism.java:8107 void reproduce()
     pub fn reproduce(this: &JRef<Self>) {
         this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduceMax));
         if this.get(|o| o._issilver) {
@@ -7206,7 +7467,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:7938 void reproduceEarly()
+    /// Java: Organism.java:8189 void reproduceEarly()
     pub fn reproduceEarly(this: &JRef<Self>) {
         this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduceMax));
         if this.get(|o| o._issilver) {
@@ -7275,7 +7536,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:8009 void reproduceEarlyPlant()
+    /// Java: Organism.java:8260 void reproduceEarlyPlant()
     pub fn reproduceEarlyPlant(this: &JRef<Self>) {
         this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduceMax));
         if this.get(|o| o._issilver) {
@@ -7366,7 +7627,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:8101 void reproduceEarlyVirus()
+    /// Java: Organism.java:8352 void reproduceEarlyVirus()
     pub fn reproduceEarlyVirus(this: &JRef<Self>) {
         this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduceMax));
         this.setf(|o| &mut o._nChildren, 1);
@@ -7405,7 +7666,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:8144 void reproduceSpore()
+    /// Java: Organism.java:8395 void reproduceSpore()
     pub fn reproduceSpore(this: &JRef<Self>) {
         this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduceMax));
         this.setf(|o| &mut o._nChildren, 1);
@@ -7429,13 +7690,13 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:8172 void reproduceatDeath()
+    /// Java: Organism.java:8423 void reproduceatDeath()
     pub fn reproduceatDeath(this: &JRef<Self>) {
         this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduceMax));
         this.setf(|o| &mut o._nChildren, 1);
         let mut newOrg: JRef<Organism> = JRef::null();
         newOrg = Organism::new1(this.get(|o| o._world.clone()));
-        if (((((this.get(|o| o._issilver)) || (!(this.get(|o| o._useframemovement))))) && (((this.get(|o| o._isaconsumer)) || (this.get(|o| o._isafungus))))) && ((!(*this.get(|o| unsafe { o._infectedGeneticCode.share() })).is_null()))) {
+        if (((((this.get(|o| o._issilver)) || (!(this.get(|o| o._useframemovement))))) && ((((this.get(|o| o._isaconsumer)) || (this.get(|o| o._isafungus))) || ((this.get(|o| o._isplankton) > 0))))) && ((!(*this.get(|o| unsafe { o._infectedGeneticCode.share() })).is_null()))) {
             newOrg.setf(|o| &mut o._infectedGeneticCode, this.get(|o| o._infectedGeneticCode.clone()));
         }
         if (!(*this.get(|o| unsafe { o._infectedGeneticCode.share() })).is_null()) {
@@ -7446,17 +7707,30 @@ impl Organism {
             this.setf(|o| &mut o._nTotalChildren, this.get(|o| o._nTotalChildren) + 1);
             World::addOrganism(&(*this.get(|o| unsafe { o._world.alias() })), newOrg.clone(), this.clone());
             this.setf(|o| &mut o._savedGeneticCode, JRef::null());
-            if (this.get(|o| o._nitrogenType) == 4) {
-                newOrg.setf(|o| &mut o._nitrogenStored, (newOrg.get(|o| o._nitrogenStored) + (0.375f64 * this.get(|o| o._nitrogenStored))));
-                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) - (0.375f64 * this.get(|o| o._nitrogenStored))));
+            if ((((((this.get(|o| o._isonlyc4) == 2)) || ((this.get(|o| o._isonlyc4) == (-2i32))))) && ((this.get(|o| o._reproducelate) > 0))) && (!(this.get(|o| o._isinfectious)))) {
+                newOrg.setf(|o| &mut o._nitrogenStored, (newOrg.get(|o| o._nitrogenStored) + this.get(|o| o._nitrogenStored)));
+                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenStored)));
             } else {
-                newOrg.setf(|o| &mut o._nitrogenStored, (newOrg.get(|o| o._nitrogenStored) + (0.5f64 * this.get(|o| o._nitrogenStored))));
-                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) - (0.5f64 * this.get(|o| o._nitrogenStored))));
+                newOrg.setf(|o| &mut o._nitrogenStored, (newOrg.get(|o| o._nitrogenStored) + (0.75f64 * this.get(|o| o._nitrogenStored))));
+                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) - (0.75f64 * this.get(|o| o._nitrogenStored))));
+            }
+            if (newOrg.get(|o| o._nitrogenStored) > newOrg.get(|o| o._nitrogenMax)) {
+                if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
+                    if (this.get(|o| o._nitrogenType) == 6) {
+                        Organism::useAmmonia(&newOrg, (0.25f64 * ((newOrg.get(|o| o._nitrogenStored) - newOrg.get(|o| o._nitrogenMax)))));
+                    }
+                    Organism::useNitrogen(&newOrg, (newOrg.get(|o| o._nitrogenStored) - newOrg.get(|o| o._nitrogenMax)));
+                } else {
+                    if (this.get(|o| o._nitrogenType) == 1) {
+                        Organism::useNitrogen(&newOrg, (0.9f64 * ((newOrg.get(|o| o._nitrogenStored) - newOrg.get(|o| o._nitrogenMax)))));
+                    }
+                    Organism::useAmmonia(&newOrg, (newOrg.get(|o| o._nitrogenStored) - newOrg.get(|o| o._nitrogenMax)));
+                }
             }
         }
     }
 
-    /// Java: Organism.java:8203 void reproduceYellow()
+    /// Java: Organism.java:8467 void reproduceYellow()
     pub fn reproduceYellow(this: &JRef<Self>) {
         if (this.get(|o| o._timeToReproduce) < this.get(|o| o._timeToReproduceMax)) {
             this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduceMax));
@@ -7530,7 +7804,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:8277 void reproduceVirus()
+    /// Java: Organism.java:8541 void reproduceVirus()
     pub fn reproduceVirus(this: &JRef<Self>) {
         this.setf(|o| &mut o._nVirusChildren, 1);
         let mut victimized: bool = false;
@@ -7596,7 +7870,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:8347 void reproduceforeignVirus()
+    /// Java: Organism.java:8611 void reproduceforeignVirus()
     pub fn reproduceforeignVirus(this: &JRef<Self>) {
         let mut victimized: bool = false;
         if this.get(|o| o._issilver) {
@@ -7661,7 +7935,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:8416 void transform()
+    /// Java: Organism.java:8680 void transform()
     pub fn transform0(this: &JRef<Self>) {
         let mut newOrg: JRef<Organism> = JRef::null();
         newOrg = Organism::new1(this.get(|o| o._world.clone()));
@@ -7672,7 +7946,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:8433 boolean move()
+    /// Java: Organism.java:8697 boolean move()
     pub fn r#move(this: &JRef<Self>) -> bool {
         { let __r1 = &*this.get(|o| unsafe { o.lastFrame.alias() }); let __p1_0 = this.get(|o| o.__super); __r1.set(|o| o.rect_mut().setBounds_rect(&__p1_0)) };
         Organism::rubbingFramesEffects(this);
@@ -7733,21 +8007,9 @@ impl Organism {
                                         if (((this.get(|o| o._drift) > 0)) && (((*this.get(|o| unsafe { o._world.alias() })).get(|o| o._detritus) < 500f64))) {
                                             if ((Random::nextInt_bound(&(*utils::__random.get_ref()), 500) as f64) < (*this.get(|o| unsafe { o._world.alias() })).get(|o| o._detritus)) {
                                                 this.setf(|o| &mut o._energy, (this.get(|o| o._energy) + World::filterfeeding(&(*this.get(|o| unsafe { o._world.alias() })), (((((0.9111f64 * (((this.get(|o| o.dx)).abs() + (this.get(|o| o.dy)).abs())))) + ((22.78275f64 * (this.get(|o| o.dtheta)).abs())))) * this.get(|o| o._filterfeeding)))));
-                                            } else {
-                                                if (this.get(|o| o._isplankton) == 1) {
-                                                    if (this.get(|o| o._timeToReproduce) < this.get(|o| o._timeToReproduceMax)) {
-                                                        this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduce) + 1);
-                                                    }
-                                                }
                                             }
                                         } else {
                                             this.setf(|o| &mut o._energy, (this.get(|o| o._energy) + World::filterfeeding(&(*this.get(|o| unsafe { o._world.alias() })), (((((0.9111f64 * (((this.get(|o| o.dx)).abs() + (this.get(|o| o.dy)).abs())))) + ((22.78275f64 * (this.get(|o| o.dtheta)).abs())))) * this.get(|o| o._filterfeeding)))));
-                                        }
-                                    } else {
-                                        if (this.get(|o| o._isplankton) == 1) {
-                                            if (this.get(|o| o._timeToReproduce) < this.get(|o| o._timeToReproduceMax)) {
-                                                this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduce) + 1);
-                                            }
                                         }
                                     }
                                 } else {
@@ -7757,12 +8019,6 @@ impl Organism {
                                 if (((this.get(|o| o._drift) > 0)) && (((*this.get(|o| unsafe { o._world.alias() })).get(|o| o._detritus) < 500f64))) {
                                     if ((Random::nextInt_bound(&(*utils::__random.get_ref()), 500) as f64) < (*this.get(|o| unsafe { o._world.alias() })).get(|o| o._detritus)) {
                                         this.setf(|o| &mut o._energy, (this.get(|o| o._energy) + World::filterfeeding(&(*this.get(|o| unsafe { o._world.alias() })), ((((this.get(|o| o.dx)).abs() + (this.get(|o| o.dy)).abs())) * this.get(|o| o._filterfeeding)))));
-                                    } else {
-                                        if (this.get(|o| o._isplankton) == 1) {
-                                            if (this.get(|o| o._timeToReproduce) < this.get(|o| o._timeToReproduceMax)) {
-                                                this.setf(|o| &mut o._timeToReproduce, this.get(|o| o._timeToReproduce) + 1);
-                                            }
-                                        }
                                     }
                                 } else {
                                     this.setf(|o| &mut o._energy, (this.get(|o| o._energy) + World::filterfeeding(&(*this.get(|o| unsafe { o._world.alias() })), ((((this.get(|o| o.dx)).abs() + (this.get(|o| o.dy)).abs())) * this.get(|o| o._filterfeeding)))));
@@ -8166,7 +8422,7 @@ impl Organism {
         return (this.get(|o| o._energy) > utils::tol);
     }
 
-    /// Java: Organism.java:8960 void drift(boolean)
+    /// Java: Organism.java:9206 void drift(boolean)
     pub fn drift(this: &JRef<Self>, mut collided: bool) {
         if (this.get(|o| o._switchdrift) <= 0) {
             if ((((((this.get(|o| o._centerX) > (this.get(|o| o._homeX) + 90))) || ((this.get(|o| o._centerX) < (this.get(|o| o._homeX) - 90)))) || ((this.get(|o| o._centerY) > (this.get(|o| o._homeY) + 90)))) || ((this.get(|o| o._centerY) < (this.get(|o| o._homeY) - 90)))) || ((((this.get(|o| o._isplankton) > 0)) && ((this.get(|o| o._base1X) < 0))))) {
@@ -8247,7 +8503,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:9059 boolean useDecayEnergy(double)
+    /// Java: Organism.java:9305 boolean useDecayEnergy(double)
     pub fn useDecayEnergy(this: &JRef<Self>, mut q: f64) -> bool {
         if (this.get(|o| o._energy) < q) {
             return false;
@@ -8260,7 +8516,7 @@ impl Organism {
         return true;
     }
 
-    /// Java: Organism.java:9077 boolean useBreathing(double)
+    /// Java: Organism.java:9323 boolean useBreathing(double)
     pub fn useBreathing(this: &JRef<Self>, mut q: f64) -> bool {
         if (this.get(|o| o._energy) < q) {
             return false;
@@ -8273,7 +8529,7 @@ impl Organism {
         return true;
     }
 
-    /// Java: Organism.java:9095 boolean useEnergy(double)
+    /// Java: Organism.java:9341 boolean useEnergy(double)
     pub fn useEnergy(this: &JRef<Self>, mut q: f64) -> bool {
         if (this.get(|o| o._energy) < q) {
             return false;
@@ -8286,7 +8542,7 @@ impl Organism {
         return true;
     }
 
-    /// Java: Organism.java:9113 boolean useDetritus(double)
+    /// Java: Organism.java:9359 boolean useDetritus(double)
     pub fn useDetritus(this: &JRef<Self>, mut q: f64) -> bool {
         if (this.get(|o| o._energy) < q) {
             return false;
@@ -8299,7 +8555,7 @@ impl Organism {
         return true;
     }
 
-    /// Java: Organism.java:9129 boolean useNitrogen(double)
+    /// Java: Organism.java:9375 boolean useNitrogen(double)
     pub fn useNitrogen(this: &JRef<Self>, mut q: f64) -> bool {
         if (this.get(|o| o._nitrogenStored) < q) {
             return false;
@@ -8312,7 +8568,7 @@ impl Organism {
         return true;
     }
 
-    /// Java: Organism.java:9145 boolean useAmmonia(double)
+    /// Java: Organism.java:9391 boolean useAmmonia(double)
     pub fn useAmmonia(this: &JRef<Self>, mut q: f64) -> bool {
         if (this.get(|o| o._nitrogenStored) < q) {
             return false;
@@ -8325,20 +8581,24 @@ impl Organism {
         return true;
     }
 
-    /// Java: Organism.java:9159 void breath()
+    /// Java: Organism.java:9405 void breath()
     pub fn breath(this: &JRef<Self>) {
         this.setf(|o| &mut o._age, this.get(|o| o._age) + 1);
         let mut canBreath: bool = Organism::useBreathing(this, jmath::min_f64(this.get(|o| o._maintenance), this.get(|o| o._energy)));
         if (((i32::wrapping_shr(this.get(|o| o._age), (8) as u32)) > this.get(|o| o._max_age)) || !canBreath) {
             if ((((GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 3)) && ((GeneticCode::getMirror(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 1))) && ((GeneticCode::getNGenes(&(*this.get(|o| unsafe { o._geneticCode.share() }))) > 1))) {
-                if (((this.get(|o| o._symmetry) > 4)) || (((((this.get(|o| o._symmetry) == 4)) && (!(this.get(|o| o._isaconsumer)))) && (!(this.get(|o| o._isafungus)))))) {
+                if (this.get(|o| o._symmetry) > 3) {
                     if (((this.get(|o| o._energy) > ((i32::wrapping_div(this.get(|o| o._reproduceEnergy), 2)) as f64))) && ((this.get(|o| o._growthRatio) == 1))) {
                         if ((((this.get(|o| o._isaconsumer)) || (this.get(|o| o._isafungus))) || (this.get(|o| o._isaplant))) || (this.get(|o| o._transfersenergy))) {
                             if ((i32::wrapping_shr(this.get(|o| o._age), (8) as u32)) > this.get(|o| o._max_age)) {
-                                if (this.get(|o| o._symmetry) == 8) {
-                                    this.setf(|o| &mut o._reproduceEnergy, (((1.67f64 * this.get(|o| o._energy))) as i32));
+                                if (((this.get(|o| o._symmetry) == 8)) || (((!(this.get(|o| o._isaconsumer))) && (!(this.get(|o| o._isafungus)))))) {
+                                    this.setf(|o| &mut o._reproduceEnergy, (((((5.0f64 / 3.0f64)) * this.get(|o| o._energy))) as i32));
                                 } else {
-                                    this.setf(|o| &mut o._reproduceEnergy, (((1.5f64 * this.get(|o| o._energy))) as i32));
+                                    if (this.get(|o| o._symmetry) >= 6) {
+                                        this.setf(|o| &mut o._reproduceEnergy, (((1.5f64 * this.get(|o| o._energy))) as i32));
+                                    } else {
+                                        this.setf(|o| &mut o._reproduceEnergy, ((this.get(|o| o._energy)) as i32));
+                                    }
                                 }
                                 Organism::reproduceatDeath(this);
                                 this.setf(|o| &mut o._reproduceEnergy, (40 + (3 * this.get(|o| o._segments))));
@@ -8398,13 +8658,13 @@ impl Organism {
                     this.setf(|o| &mut o.active, false);
                     this.setf(|o| &mut o.alive, false);
                     if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                        if (this.get(|o| o._nitrogenType) == 4) {
-                            Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                        if (this.get(|o| o._nitrogenType) == 6) {
+                            Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                         }
                         Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                     } else {
                         if (this.get(|o| o._nitrogenType) == 1) {
-                            Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                            Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                         }
                         Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                     }
@@ -8415,7 +8675,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:9257 void decay()
+    /// Java: Organism.java:9507 void decay()
     pub fn decay(this: &JRef<Self>) {
         if this.get(|o| o.alive) {
             if (this.get(|o| o._sporeversion) == 1) {
@@ -8427,13 +8687,13 @@ impl Organism {
                     if (this.get(|o| o._energy) <= utils::tol) {
                         this.setf(|o| &mut o.alive, false);
                         if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                            if (this.get(|o| o._nitrogenType) == 4) {
-                                Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                            if (this.get(|o| o._nitrogenType) == 6) {
+                                Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                         } else {
                             if (this.get(|o| o._nitrogenType) == 1) {
-                                Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                         }
@@ -8464,13 +8724,13 @@ impl Organism {
                     if (this.get(|o| o._energy) <= utils::tol) {
                         this.setf(|o| &mut o.alive, false);
                         if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                            if (this.get(|o| o._nitrogenType) == 4) {
-                                Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                            if (this.get(|o| o._nitrogenType) == 6) {
+                                Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                         } else {
                             if (this.get(|o| o._nitrogenType) == 1) {
-                                Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                         }
@@ -8487,13 +8747,13 @@ impl Organism {
                     if (this.get(|o| o._energy) <= utils::tol) {
                         this.setf(|o| &mut o.alive, false);
                         if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                            if (this.get(|o| o._nitrogenType) == 4) {
-                                Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                            if (this.get(|o| o._nitrogenType) == 6) {
+                                Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                         } else {
                             if (this.get(|o| o._nitrogenType) == 1) {
-                                Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                         }
@@ -8549,13 +8809,13 @@ impl Organism {
                         if (this.get(|o| o._energy) <= utils::tol) {
                             this.setf(|o| &mut o.alive, false);
                             if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                                if (this.get(|o| o._nitrogenType) == 4) {
-                                    Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                if (this.get(|o| o._nitrogenType) == 6) {
+                                    Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                                 }
                                 Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                             } else {
                                 if (this.get(|o| o._nitrogenType) == 1) {
-                                    Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                    Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                                 }
                                 Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                             }
@@ -8569,13 +8829,13 @@ impl Organism {
                                     if (this.get(|o| o._energy) <= utils::tol) {
                                         this.setf(|o| &mut o.alive, false);
                                         if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                                            if (this.get(|o| o._nitrogenType) == 4) {
-                                                Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                            if (this.get(|o| o._nitrogenType) == 6) {
+                                                Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                                             }
                                             Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                                         } else {
                                             if (this.get(|o| o._nitrogenType) == 1) {
-                                                Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                                Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                                             }
                                             Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                                         }
@@ -8676,13 +8936,13 @@ impl Organism {
                     if (this.get(|o| o._energy) <= utils::tol) {
                         this.setf(|o| &mut o.alive, false);
                         if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                            if (this.get(|o| o._nitrogenType) == 4) {
-                                Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                            if (this.get(|o| o._nitrogenType) == 6) {
+                                Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                         } else {
                             if (this.get(|o| o._nitrogenType) == 1) {
-                                Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                         }
@@ -8730,13 +8990,13 @@ impl Organism {
                         if (this.get(|o| o._energy) <= utils::tol) {
                             this.setf(|o| &mut o.alive, false);
                             if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                                if (this.get(|o| o._nitrogenType) == 4) {
-                                    Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                if (this.get(|o| o._nitrogenType) == 6) {
+                                    Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                                 }
                                 Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                             } else {
                                 if (this.get(|o| o._nitrogenType) == 1) {
-                                    Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                    Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                                 }
                                 Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                             }
@@ -8779,13 +9039,13 @@ impl Organism {
                     if (this.get(|o| o._energy) <= utils::tol) {
                         this.setf(|o| &mut o.alive, false);
                         if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                            if (this.get(|o| o._nitrogenType) == 4) {
-                                Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                            if (this.get(|o| o._nitrogenType) == 6) {
+                                Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                         } else {
                             if (this.get(|o| o._nitrogenType) == 1) {
-                                Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                                Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                             }
                             Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                         }
@@ -8810,13 +9070,13 @@ impl Organism {
             Organism::useDecayEnergy(this, jmath::min_f64(this.get(|o| o._energy), utils::DECAY_ENERGY()));
             if (this.get(|o| o._energy) <= utils::tol) {
                 if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                    if (this.get(|o| o._nitrogenType) == 4) {
-                        Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                    if (this.get(|o| o._nitrogenType) == 6) {
+                        Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                     }
                     Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                 } else {
                     if (this.get(|o| o._nitrogenType) == 1) {
-                        Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                        Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                     }
                     Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                 }
@@ -8824,7 +9084,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:9667 void blueSpore()
+    /// Java: Organism.java:9917 void blueSpore()
     pub fn blueSpore(this: &JRef<Self>) {
         if (GeneticCode::getModifiesspore(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 7) {
             {
@@ -8871,7 +9131,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:9708 void cyanSpore()
+    /// Java: Organism.java:9958 void cyanSpore()
     pub fn cyanSpore(this: &JRef<Self>) {
         if (GeneticCode::getModifiesspore(&(*this.get(|o| unsafe { o._geneticCode.share() }))) == 10) {
             {
@@ -8918,7 +9178,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:9749 void hatch()
+    /// Java: Organism.java:9999 void hatch()
     pub fn hatch(this: &JRef<Self>) {
         if Organism::useEnergy(this, utils::SPORE_ENERGY_CONSUMPTION()) {
             {
@@ -8953,13 +9213,13 @@ impl Organism {
             if (this.get(|o| o._energy) <= utils::tol) {
                 this.setf(|o| &mut o.alive, false);
                 if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                    if (this.get(|o| o._nitrogenType) == 4) {
-                        Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                    if (this.get(|o| o._nitrogenType) == 6) {
+                        Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                     }
                     Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
                 } else {
                     if (this.get(|o| o._nitrogenType) == 1) {
-                        Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                        Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                     }
                     Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
                 }
@@ -8969,7 +9229,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:9801 void touchHatch(Organism, int, int)
+    /// Java: Organism.java:10051 void touchHatch(Organism, int, int)
     pub fn touchHatch(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         's1: {
             let __s1 = organism::getTypeColor(org.get(|__o| __o._segColor.at(oseg)));
@@ -9115,7 +9375,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:9954 void mimic(int)
+    /// Java: Organism.java:10204 void mimic(int)
     pub fn mimic(this: &JRef<Self>, mut seg: i32) {
         if (this.get(|o| o._blackversion) <= 2) {
             if (this.get(|o| o._blackversion) == 1) {
@@ -9180,7 +9440,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10022 void mimicColor()
+    /// Java: Organism.java:10272 void mimicColor()
     pub fn mimicColor(this: &JRef<Self>) {
         if (this.get(|o| o._blackversion) == (-1i32)) {
             Organism::setColor(this, utils::ColorLIGHT_BLUE);
@@ -9247,7 +9507,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10094 void die(Organism)
+    /// Java: Organism.java:10344 void die(Organism)
     pub fn die(this: &JRef<Self>, mut killingOrganism: JRef<Organism>) {
         this.setf(|o| &mut o.active, false);
         this.setf(|o| &mut o.alive, false);
@@ -9283,13 +9543,13 @@ impl Organism {
         }
         if (this.get(|o| o._energy) <= utils::tol) {
             if (i32::wrapping_rem(this.get(|o| o._nitrogenType), 2) == 0) {
-                if (this.get(|o| o._nitrogenType) == 4) {
-                    Organism::useAmmonia(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                if (this.get(|o| o._nitrogenType) == 6) {
+                    Organism::useAmmonia(this, (0.25f64 * this.get(|o| o._nitrogenStored)));
                 }
                 Organism::useNitrogen(this, this.get(|o| o._nitrogenStored));
             } else {
                 if (this.get(|o| o._nitrogenType) == 1) {
-                    Organism::useNitrogen(this, (0.875f64 * this.get(|o| o._nitrogenStored)));
+                    Organism::useNitrogen(this, (0.9f64 * this.get(|o| o._nitrogenStored)));
                 }
                 Organism::useAmmonia(this, this.get(|o| o._nitrogenStored));
             }
@@ -9301,7 +9561,7 @@ impl Organism {
         World::organismHasDied(&(*this.get(|o| unsafe { o._world.alias() })), this.clone(), killingOrganism.clone());
     }
 
-    /// Java: Organism.java:10147 void survive(Organism)
+    /// Java: Organism.java:10397 void survive(Organism)
     pub fn survive(this: &JRef<Self>, mut grayOrganism: JRef<Organism>) {
         this.setf(|o| &mut o._healing, 0);
         {
@@ -9319,7 +9579,7 @@ impl Organism {
         Organism::setColor(&grayOrganism, Color::GRAY);
     }
 
-    /// Java: Organism.java:10165 void tricked(Organism)
+    /// Java: Organism.java:10415 void tricked(Organism)
     pub fn tricked(this: &JRef<Self>, mut blackOrganism: JRef<Organism>) {
         this.setf(|o| &mut o._healing, 0);
         {
@@ -9337,7 +9597,7 @@ impl Organism {
         Organism::setColor(&blackOrganism, utils::ColorDARK);
     }
 
-    /// Java: Organism.java:10183 void inhibited(Organism)
+    /// Java: Organism.java:10433 void inhibited(Organism)
     pub fn inhibited(this: &JRef<Self>, mut fallowOrganism: JRef<Organism>) {
         {
             let mut i: i32 = 0;
@@ -9387,7 +9647,7 @@ impl Organism {
         Organism::segmentsRestoreEffects(this);
     }
 
-    /// Java: Organism.java:10233 void frozen(Organism)
+    /// Java: Organism.java:10483 void frozen(Organism)
     pub fn frozen(this: &JRef<Self>, mut freezingOrganism: JRef<Organism>) {
         let mut freeze: bool = false;
         let mut isspin: bool = false;
@@ -9606,7 +9866,7 @@ impl Organism {
             }
         }
         if (this.get(|o| o._jadefactor) > 1) {
-            if (this.get(|o| o._symmetry) <= 2) {
+            if (this.get(|o| o._symmetry) <= 1) {
                 this.setf(|o| &mut o._jadefactor, (utils::DARKJADE_DELAY() * 2));
             } else {
                 if (GeneticCode::getHox(&(*this.get(|o| unsafe { o._geneticCode.share() }))) != 4) {
@@ -9618,7 +9878,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10474 void paralyzed(Organism)
+    /// Java: Organism.java:10724 void paralyzed(Organism)
     pub fn paralyzed(this: &JRef<Self>, mut freezingOrganism: JRef<Organism>) {
         let mut freeze: bool = false;
         let mut isspin: bool = false;
@@ -9718,7 +9978,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10572 void neutralized(Organism)
+    /// Java: Organism.java:10822 void neutralized(Organism)
     pub fn neutralized(this: &JRef<Self>, mut mintOrganism: JRef<Organism>) {
         let mut neutralize: bool = false;
         {
@@ -9820,14 +10080,14 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10674 void infectedBy(GeneticCode)
+    /// Java: Organism.java:10924 void infectedBy(GeneticCode)
     pub fn infectedBy1(this: &JRef<Self>, mut infectingCode: JRef<GeneticCode>) {
         this.setf(|o| &mut o._infectedGeneticCode, infectingCode.clone());
         this.setf(|o| &mut o._savedGeneticCode, JRef::null());
         World::organismHasBeenInfected(&(*this.get(|o| unsafe { o._world.alias() })), this.clone(), JRef::null());
     }
 
-    /// Java: Organism.java:10685 void infectedBy(Organism)
+    /// Java: Organism.java:10935 void infectedBy(Organism)
     pub fn infectedBy1_1(this: &JRef<Self>, mut infectingOrganism: JRef<Organism>) {
         infectingOrganism.setf(|o| &mut o._nTotalInfected, infectingOrganism.get(|o| o._nTotalInfected) + 1);
         this.setf(|o| &mut o._infectedGeneticCode, infectingOrganism.get(|o| o._geneticCode.clone()));
@@ -9836,7 +10096,7 @@ impl Organism {
         this.setf(|o| &mut o._infectedReproduceEnergy, infectingOrganism.get(|o| o._reproduceEnergy));
     }
 
-    /// Java: Organism.java:10698 void infectedByFruit(Organism)
+    /// Java: Organism.java:10948 void infectedByFruit(Organism)
     pub fn infectedByFruit(this: &JRef<Self>, mut infectingOrganism: JRef<Organism>) {
         infectingOrganism.setf(|o| &mut o._nTotalInfected, infectingOrganism.get(|o| o._nTotalInfected) + 1);
         this.setf(|o| &mut o._infectedGeneticCode, infectingOrganism.get(|o| o._geneticCode.clone()));
@@ -9849,7 +10109,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10715 void infectedByFruitWeak(Organism)
+    /// Java: Organism.java:10965 void infectedByFruitWeak(Organism)
     pub fn infectedByFruitWeak(this: &JRef<Self>, mut infectingOrganism: JRef<Organism>) {
         infectingOrganism.setf(|o| &mut o._nTotalInfected, infectingOrganism.get(|o| o._nTotalInfected) + 1);
         this.setf(|o| &mut o._infectedGeneticCode, infectingOrganism.get(|o| o._geneticCode.clone()));
@@ -9862,7 +10122,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10736 void touchMove(Organism, Point2D.Double, Line2D, boolean)
+    /// Java: Organism.java:10986 void touchMove(Organism, Point2D.Double, Line2D, boolean)
     pub fn touchMove(this: &JRef<Self>, mut org: JRef<Organism>, mut p: JRef<Point2D>, mut l: JRef<dyn Line2DT>, mut thisOrganism: bool) {
         let mut rapx: f64 = (p.get(|o| o.x) - this.get(|o| o._dCenterX));
         let mut rapy: f64 = (p.get(|o| o.y) - this.get(|o| o._dCenterY));
@@ -9902,7 +10162,7 @@ impl Organism {
         org.setf(|o| &mut o.dtheta, utils::between3_1((org.get(|o| o.dtheta) - ((j * (((rbpx * ny) - (rbpy * ny)))) / org.get(|o| o._I))), -(utils::MAX_ROT()), utils::MAX_ROT()));
     }
 
-    /// Java: Organism.java:10798 boolean isInsideWorld()
+    /// Java: Organism.java:11048 boolean isInsideWorld()
     pub fn isInsideWorld(this: &JRef<Self>) -> bool {
         if ((((this.get(|o| o.__super.x) <= 0) || (this.get(|o| o.__super.y) <= 0)) || ((this.get(|o| o.__super.x) + this.get(|o| o.__super.width)) >= (*this.get(|o| unsafe { o._world.alias() })).get(|o| o._width))) || ((this.get(|o| o.__super.y) + this.get(|o| o.__super.height)) >= (*this.get(|o| unsafe { o._world.alias() })).get(|o| o._height))) {
             if (((((this.get(|o| o.__super.height) <= 1) && (this.get(|o| o.__super.width) <= 1)) && this.get(|o| o.alive)) && (this.get(|o| o.__super.x) == 0)) && (this.get(|o| o.__super.y) == 0)) {
@@ -9920,7 +10180,7 @@ impl Organism {
         return true;
     }
 
-    /// Java: Organism.java:10820 void offset(double, double, double)
+    /// Java: Organism.java:11070 void offset(double, double, double)
     pub fn offset(this: &JRef<Self>, mut offsetx: f64, mut offsety: f64, mut offsettheta: f64) {
         this.setf(|o| &mut o._dCenterX, (this.get(|o| o._dCenterX) + offsetx));
         this.setf(|o| &mut o._dCenterY, (this.get(|o| o._dCenterY) + offsety));
@@ -9929,7 +10189,7 @@ impl Organism {
         this.setf(|o| &mut o._centerY, (this.get(|o| o._dCenterY) as i32));
     }
 
-    /// Java: Organism.java:10827 void stopmoving()
+    /// Java: Organism.java:11077 void stopmoving()
     pub fn stopmoving(this: &JRef<Self>) {
         this.setf(|o| &mut o.dx, (this.get(|o| o.dx) * (utils::RUBBING() / 5f64)));
         if ((this.get(|o| o.dx)).abs() < utils::tol) {
@@ -9945,7 +10205,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10838 void standstill()
+    /// Java: Organism.java:11088 void standstill()
     pub fn standstill(this: &JRef<Self>) {
         this.setf(|o| &mut o.dx, (this.get(|o| o.dx) * (utils::RUBBING() / 2f64)));
         if ((this.get(|o| o.dx)).abs() < utils::tol) {
@@ -9961,7 +10221,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10849 void standochre()
+    /// Java: Organism.java:11099 void standochre()
     pub fn standochre(this: &JRef<Self>) {
         this.setf(|o| &mut o.dx, (this.get(|o| o.dx) * (utils::RUBBING() / 1.5f64)));
         if ((this.get(|o| o.dx)).abs() < utils::tol) {
@@ -9977,7 +10237,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10860 void virusneutralized()
+    /// Java: Organism.java:11110 void virusneutralized()
     pub fn virusneutralized(this: &JRef<Self>) {
         {
             let mut x: i32 = 0;
@@ -10015,7 +10275,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10892 void lavenderinhibition()
+    /// Java: Organism.java:11142 void lavenderinhibition()
     pub fn lavenderinhibition(this: &JRef<Self>) {
         this.setf(|o| &mut o._lavender, (this.get(|o| o._lavender) - 185));
         if (this.get(|o| o._lavender) <= 0) {
@@ -10027,7 +10287,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10905 void lavendershield()
+    /// Java: Organism.java:11155 void lavendershield()
     pub fn lavendershield(this: &JRef<Self>) {
         this.setf(|o| &mut o._lavender, (this.get(|o| o._lavender) - 185));
         if (this.get(|o| o._lavender) <= 0) {
@@ -10037,7 +10297,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10916 void mediumlavendershield()
+    /// Java: Organism.java:11166 void mediumlavendershield()
     pub fn mediumlavendershield(this: &JRef<Self>) {
         this.setf(|o| &mut o._lavender, (this.get(|o| o._lavender) - 1850));
         if (this.get(|o| o._lavender) <= 0) {
@@ -10047,7 +10307,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10927 void weaklavendershield()
+    /// Java: Organism.java:11177 void weaklavendershield()
     pub fn weaklavendershield(this: &JRef<Self>) {
         this.setf(|o| &mut o._lavender, (this.get(|o| o._lavender) - 2960));
         if (this.get(|o| o._lavender) <= 0) {
@@ -10057,7 +10317,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:10942 boolean contact(Organism)
+    /// Java: Organism.java:11192 boolean contact(Organism)
     pub fn contact(this: &JRef<Self>, mut org: JRef<Organism>) -> bool {
         let mut i: i32 = 0;
         let mut j: i32 = 0;
@@ -10529,7 +10789,7 @@ impl Organism {
         return false;
     }
 
-    /// Java: Organism.java:11423 void pretouchEffects(Organism, int, int)
+    /// Java: Organism.java:11673 void pretouchEffects(Organism, int, int)
     pub fn pretouchEffects(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         if (this.get(|o| o._segmentpretoucheffects) >= 2) {
             's1: {
@@ -11067,7 +11327,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:11999 void ivyEffects(Organism, int, int)
+    /// Java: Organism.java:12249 void ivyEffects(Organism, int, int)
     pub fn ivyEffects(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         's1: {
             let __s1 = organism::getTypeColor(this.get(|__o| __o._segColor.at(seg)));
@@ -11333,7 +11593,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:12284 void touchfriendEffects(Organism, int, int)
+    /// Java: Organism.java:12534 void touchfriendEffects(Organism, int, int)
     pub fn touchfriendEffects(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         if (((this.get(|o| o._transfersenergy)) && ((this.get(|o| o._growthRatio) == 1))) && ((this.get(|o| o._energy) > ((org.get(|o| o._energy) + 2f64))))) {
             if (this.get(|o| o._altruist) && org.get(|o| o._altruist)) {
@@ -11606,7 +11866,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:12556 void touchfriendReaction(Organism, int, int)
+    /// Java: Organism.java:12806 void touchfriendReaction(Organism, int, int)
     pub fn touchfriendReaction(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         let mut i: i32 = 0;
         {
@@ -11660,7 +11920,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:12608 void touchReaction(Organism, int, int)
+    /// Java: Organism.java:12858 void touchReaction(Organism, int, int)
     pub fn touchReaction(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         let mut i: i32 = 0;
         {
@@ -13121,7 +13381,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:14091 void touchfriendBrake(Organism, int, int)
+    /// Java: Organism.java:14341 void touchfriendBrake(Organism, int, int)
     pub fn touchfriendBrake(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         's1: {
             let __s1 = organism::getTypeColor(this.get(|__o| __o._segColor.at(seg)));
@@ -13142,7 +13402,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:14113 void touchBrake(Organism, int, int)
+    /// Java: Organism.java:14363 void touchBrake(Organism, int, int)
     pub fn touchBrake(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         's1: {
             let __s1 = organism::getTypeColor(this.get(|__o| __o._segColor.at(seg)));
@@ -13418,7 +13678,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:14409 void touchCrimsonEffects(Organism, int, int)
+    /// Java: Organism.java:14659 void touchCrimsonEffects(Organism, int, int)
     pub fn touchCrimsonEffects(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         let mut takenEnergyCrimson: f64 = 0f64;
         if (org.get(|o| o._hasdodged) == false) {
@@ -13512,7 +13772,7 @@ impl Organism {
                 }
                 break 's1;
             } else if __s1 == organism::CREAM {
-                if !(this.get(|o| o._hasgoodvision)) {
+                if ((!(this.get(|o| o._hasgoodvision))) || ((((org.get(|o| o._creamversion) == 2)) && (org.get(|o| o._isenhanced))))) {
                     this.setf(|o| &mut o._candodge, true);
                 }
                 break 's1;
@@ -13522,7 +13782,7 @@ impl Organism {
                 }
                 break 's1;
             } else if __s1 == organism::SPIKEPOINT {
-                if ((!(org.get(|o| o._isenhanced))) && ((((!(this.get(|o| o._isenhanced))) || ((this.get(|o| o._growthRatio) > org.get(|o| o._growthRatio)))) || ((((this.get(|o| o._crimsonversion) == 0)) && (!(org.get(|o| o._isaplant)))))))) {
+                if ((!(org.get(|o| o._isenhanced))) && (((((!(org.get(|o| o._isaplant))) || (!(this.get(|o| o._isenhanced)))) || ((this.get(|o| o._growthRatio) > org.get(|o| o._growthRatio)))) || ((((this.get(|o| o._crimsonversion) == 0)) && (!(org.get(|o| o._isaplant)))))))) {
                     this.setf(|o| &mut o._candodge, true);
                 }
                 break 's1;
@@ -13582,7 +13842,7 @@ impl Organism {
                             takenEnergyCrimson = utils::between3_1((((0.01f64 * this.get(|__o| __o._m.at(seg)))) / utils::CRIMSON_ENERGY_CONSUMPTION()), 0f64, org.get(|o| o._energy));
                             Organism::setColorforLeaf(&org, utils::ColorDARKOLIVE);
                         }
-                        if ((!(this.get(|o| o._isenhanced))) || ((this.get(|o| o._growthRatio) > org.get(|o| o._growthRatio)))) {
+                        if !(this.get(|o| o._isenhanced)) {
                             this.setf(|o| &mut o._candodge, true);
                         }
                     } else {
@@ -13714,7 +13974,7 @@ impl Organism {
                     Organism::setColor(&org, Color::YELLOW);
                     Organism::setColor(this, utils::ColorCRIMSON);
                 } else {
-                    takenEnergyCrimson = utils::between3_1((((0.5f64 * this.get(|__o| __o._m.at(seg)))) / utils::CRIMSON_ENERGY_CONSUMPTION()), 0f64, org.get(|o| o._energy));
+                    takenEnergyCrimson = utils::between3_1((((0.3f64 * this.get(|__o| __o._m.at(seg)))) / utils::CRIMSON_ENERGY_CONSUMPTION()), 0f64, org.get(|o| o._energy));
                     Organism::setColor(&org, utils::ColorGREENBROWN);
                     Organism::setColor(this, utils::ColorCRIMSON);
                 }
@@ -13808,17 +14068,17 @@ impl Organism {
         }
         if (org.get(|o| o.alive) && (org.get(|o| o._energy) < utils::tol)) {
             if (this.get(|o| o._nitrogenStored) < this.get(|o| o._nitrogenMax)) {
-                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5f64 * org.get(|o| o._nitrogenStored))));
-                org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5f64 * org.get(|o| o._nitrogenStored))));
+                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5625f64 * org.get(|o| o._nitrogenStored))));
+                org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5625f64 * org.get(|o| o._nitrogenStored))));
                 if (this.get(|o| o._nitrogenStored) > this.get(|o| o._nitrogenMax)) {
                     if (i32::wrapping_rem(org.get(|o| o._nitrogenType), 2) == 0) {
-                        if (org.get(|o| o._nitrogenType) == 4) {
-                            Organism::useAmmonia(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                        if (org.get(|o| o._nitrogenType) == 6) {
+                            Organism::useAmmonia(this, (0.25f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                         }
                         Organism::useNitrogen(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                     } else {
                         if (org.get(|o| o._nitrogenType) == 1) {
-                            Organism::useNitrogen(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                            Organism::useNitrogen(this, (0.9f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                         }
                         Organism::useAmmonia(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                     }
@@ -13829,7 +14089,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:15001 void touchPiercingEffects(Organism, int, int)
+    /// Java: Organism.java:15251 void touchPiercingEffects(Organism, int, int)
     pub fn touchPiercingEffects(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         let mut takenEnergyCrimson: f64 = 0f64;
         if (org.get(|o| o._hasdodged) == false) {
@@ -14004,17 +14264,17 @@ impl Organism {
         }
         if (org.get(|o| o.alive) && (org.get(|o| o._energy) < utils::tol)) {
             if (this.get(|o| o._nitrogenStored) < this.get(|o| o._nitrogenMax)) {
-                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5f64 * org.get(|o| o._nitrogenStored))));
-                org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5f64 * org.get(|o| o._nitrogenStored))));
+                this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5625f64 * org.get(|o| o._nitrogenStored))));
+                org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5625f64 * org.get(|o| o._nitrogenStored))));
                 if (this.get(|o| o._nitrogenStored) > this.get(|o| o._nitrogenMax)) {
                     if (i32::wrapping_rem(org.get(|o| o._nitrogenType), 2) == 0) {
-                        if (org.get(|o| o._nitrogenType) == 4) {
-                            Organism::useAmmonia(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                        if (org.get(|o| o._nitrogenType) == 6) {
+                            Organism::useAmmonia(this, (0.25f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                         }
                         Organism::useNitrogen(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                     } else {
                         if (org.get(|o| o._nitrogenType) == 1) {
-                            Organism::useNitrogen(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                            Organism::useNitrogen(this, (0.9f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                         }
                         Organism::useAmmonia(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                     }
@@ -14024,7 +14284,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:15295 void touchEffects1(Organism, int, int)
+    /// Java: Organism.java:15545 void touchEffects1(Organism, int, int)
     pub fn touchEffects1(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         's1: {
             let __s1 = organism::getTypeColor(this.get(|__o| __o._segColor.at(seg)));
@@ -14490,7 +14750,7 @@ impl Organism {
                         }
                         break 's3;
                     } else if __s3 == organism::CREAM {
-                        if (((org.get(|o| o._creamversion) == 2)) && (org.get(|o| o.active))) {
+                        if (((org.get(|o| o._creamversion) == 1)) && (org.get(|o| o.active))) {
                             if Organism::useEnergy(this, utils::FIRE_ENERGY_CONSUMPTION()) {
                                 takenEnergyFire = utils::between3_1((((0.125f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
                                 Organism::setColor(&org, utils::ColorGREENBROWN);
@@ -15001,17 +15261,17 @@ impl Organism {
                     Organism::useDetritus(this, takenEnergyFire);
                     if (!(org.get(|o| o.alive)) && (org.get(|o| o._energy) < utils::tol)) {
                         if (this.get(|o| o._nitrogenStored) < this.get(|o| o._nitrogenMax)) {
-                            this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5f64 * org.get(|o| o._nitrogenStored))));
-                            org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5f64 * org.get(|o| o._nitrogenStored))));
+                            this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5625f64 * org.get(|o| o._nitrogenStored))));
+                            org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5625f64 * org.get(|o| o._nitrogenStored))));
                             if (this.get(|o| o._nitrogenStored) > this.get(|o| o._nitrogenMax)) {
                                 if (i32::wrapping_rem(org.get(|o| o._nitrogenType), 2) == 0) {
-                                    if (org.get(|o| o._nitrogenType) == 4) {
-                                        Organism::useAmmonia(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                                    if (org.get(|o| o._nitrogenType) == 6) {
+                                        Organism::useAmmonia(this, (0.25f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                                     }
                                     Organism::useNitrogen(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                                 } else {
                                     if (org.get(|o| o._nitrogenType) == 1) {
-                                        Organism::useNitrogen(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                                        Organism::useNitrogen(this, (0.9f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                                     }
                                     Organism::useAmmonia(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                                 }
@@ -15079,10 +15339,18 @@ impl Organism {
                         break 's4;
                     } else if __s4 == organism::CREAM {
                         if this.get(|o| o._hasgoodvision) {
-                            if Organism::useEnergy(this, utils::RED_ENERGY_CONSUMPTION()) {
-                                takenEnergyRed = utils::between3_1((((0.25f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                Organism::setColor(&org, Color::YELLOW);
-                                Organism::setColor(this, utils::ColorDARKFIRE);
+                            if (((org.get(|o| o._creamversion) == 1)) && (org.get(|o| o.active))) {
+                                if Organism::useEnergy(this, utils::RED_ENERGY_CONSUMPTION()) {
+                                    takenEnergyRed = utils::between3_1((((0.125f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    Organism::setColor(this, utils::ColorDARKFIRE);
+                                }
+                            } else {
+                                if Organism::useEnergy(this, utils::RED_ENERGY_CONSUMPTION()) {
+                                    takenEnergyRed = utils::between3_1((((0.25f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, Color::YELLOW);
+                                    Organism::setColor(this, utils::ColorDARKFIRE);
+                                }
                             }
                         }
                         break 's4;
@@ -15181,34 +15449,18 @@ impl Organism {
                         }
                         break 's5;
                     } else if __s5 == organism::CREAM {
-                        if (((org.get(|o| o._creamversion) == 2)) && (org.get(|o| o.active))) {
+                        if ((((org.get(|o| o._creamversion) == 1)) && (org.get(|o| o.active))) && (!(this.get(|o| o._hasgoodvision)))) {
                             if !(this.get(|o| o._modifiespink)) {
-                                if org.get(|o| o._isenhanced) {
-                                    if Organism::useEnergy(this, utils::PINK_ENERGY_CONSUMPTION()) {
-                                        takenEnergyPink = utils::between3_1((((0.125f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                        Organism::setColor(&org, utils::ColorGREENBROWN);
-                                        Organism::setColor(this, utils::ColorDARKFIRE);
-                                    }
-                                } else {
-                                    if Organism::useEnergy(this, utils::PINK_ENERGY_CONSUMPTION()) {
-                                        takenEnergyPink = utils::between3_1((((0.25f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                        Organism::setColor(&org, Color::YELLOW);
-                                        Organism::setColor(this, utils::ColorDARKFIRE);
-                                    }
+                                if Organism::useEnergy(this, utils::PINK_ENERGY_CONSUMPTION()) {
+                                    takenEnergyPink = utils::between3_1((((0.125f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    Organism::setColor(this, utils::ColorDARKFIRE);
                                 }
                             } else {
-                                if org.get(|o| o._isenhanced) {
-                                    if Organism::useEnergy(this, utils::PINK_ENERGY_CONSUMPTION()) {
-                                        takenEnergyPink = utils::between3_1((((0.5f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                        Organism::setColor(&org, utils::ColorGREENBROWN);
-                                        Organism::setColor(this, Color::PINK);
-                                    }
-                                } else {
-                                    if Organism::useEnergy(this, utils::PINK_ENERGY_CONSUMPTION()) {
-                                        takenEnergyPink = utils::between3_1((((this.get(|__o| __o._m.at(seg))).sqrt()) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                        Organism::setColor(&org, Color::YELLOW);
-                                        Organism::setColor(this, Color::PINK);
-                                    }
+                                if Organism::useEnergy(this, utils::PINK_ENERGY_CONSUMPTION()) {
+                                    takenEnergyPink = utils::between3_1((((0.5f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    Organism::setColor(this, Color::PINK);
                                 }
                             }
                         } else {
@@ -15401,17 +15653,17 @@ impl Organism {
                     Organism::useDecayEnergy(this, takenEnergyPink);
                     if (!(org.get(|o| o.alive)) && (org.get(|o| o._energy) < utils::tol)) {
                         if (this.get(|o| o._nitrogenStored) < this.get(|o| o._nitrogenMax)) {
-                            this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5f64 * org.get(|o| o._nitrogenStored))));
-                            org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5f64 * org.get(|o| o._nitrogenStored))));
+                            this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5625f64 * org.get(|o| o._nitrogenStored))));
+                            org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5625f64 * org.get(|o| o._nitrogenStored))));
                             if (this.get(|o| o._nitrogenStored) > this.get(|o| o._nitrogenMax)) {
                                 if (i32::wrapping_rem(org.get(|o| o._nitrogenType), 2) == 0) {
-                                    if (org.get(|o| o._nitrogenType) == 4) {
-                                        Organism::useAmmonia(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                                    if (org.get(|o| o._nitrogenType) == 6) {
+                                        Organism::useAmmonia(this, (0.25f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                                     }
                                     Organism::useNitrogen(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                                 } else {
                                     if (org.get(|o| o._nitrogenType) == 1) {
-                                        Organism::useNitrogen(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                                        Organism::useNitrogen(this, (0.9f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                                     }
                                     Organism::useAmmonia(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                                 }
@@ -15502,7 +15754,7 @@ impl Organism {
                                     }
                                     Organism::setColor(&org, Color::YELLOW);
                                 } else {
-                                    if (((org.get(|o| o._framesColor) < 0)) || (org.get(|o| o._ishox4))) {
+                                    if ((((org.get(|o| o._framesColor) < 0)) || (org.get(|o| o._ishox4))) || ((this.get(|o| o._maroonversion) == org.get(|o| o._symmetry)))) {
                                         if (this.get(|o| o._maroonversion) == 10) {
                                             if org.get(|o| o._ishox4) {
                                                 takenEnergyMaroon = utils::between3_1((((0.04f64 * this.get(|__o| __o._m.at(seg)))) / utils::MAROON_ENERGY_CONSUMPTION()), 0f64, org.get(|o| o._energy));
@@ -15566,7 +15818,7 @@ impl Organism {
                         }
                         break 's6;
                     } else if __s6 == organism::C4 {
-                        if (((org.get(|o| o._dodge)) && (((org.get(|o| o._canreact)) || ((this.get(|o| o._maroonversion) < 9))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
+                        if (((org.get(|o| o._dodge)) && (((org.get(|o| o._canreact)) || ((this.get(|o| o._maroonversion) != 9))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                             Organism::setColor(&org, utils::ColorTEAL);
                             Organism::setColor(this, utils::ColorMAROON);
                         } else {
@@ -15900,7 +16152,7 @@ impl Organism {
                         break 's6;
                     } else if __s6 == organism::CYAN || __s6 == organism::TEAL || __s6 == organism::DRIFT || __s6 == organism::SPIN || __s6 == organism::YELLOW || __s6 == organism::AUBURN || __s6 == organism::INDIGO || __s6 == organism::BLOND || __s6 == organism::FLOWER || __s6 == organism::DARKGRAY || __s6 == organism::GOLD || __s6 == organism::SPORE {
                         if ((this.get(|o| o._isenhanced)) && (org.get(|o| o._isaplant))) {
-                            if (((org.get(|o| o._dodge)) && (((org.get(|o| o._canreact)) || ((this.get(|o| o._maroonversion) < 9))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
+                            if (((org.get(|o| o._dodge)) && (((org.get(|o| o._canreact)) || ((this.get(|o| o._maroonversion) != 9))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                                 Organism::setColor(&org, utils::ColorTEAL);
                                 Organism::setColor(this, utils::ColorMAROON);
                             } else {
@@ -16005,7 +16257,7 @@ impl Organism {
                             break 's6;
                         } else {
                             if ((this.get(|o| o._isenhanced)) && (org.get(|o| o._isaplant))) {
-                                if ((((org.get(|o| o._dodge)) && (((org.get(|o| o._canreact)) || ((this.get(|o| o._maroonversion) < 9))))) && ((org.get(|o| o._framesColor) <= 0))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
+                                if ((((org.get(|o| o._dodge)) && (((org.get(|o| o._canreact)) || ((this.get(|o| o._maroonversion) != 9))))) && ((org.get(|o| o._framesColor) <= 0))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                                     Organism::setColor(&org, utils::ColorTEAL);
                                     Organism::setColor(this, utils::ColorMAROON);
                                 } else {
@@ -16058,7 +16310,7 @@ impl Organism {
                             break 's6;
                         } else {
                             if ((this.get(|o| o._isenhanced)) && (org.get(|o| o._isaplant))) {
-                                if (((org.get(|o| o._dodge)) && (((org.get(|o| o._canreact)) || ((this.get(|o| o._maroonversion) < 9))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
+                                if (((org.get(|o| o._dodge)) && (((org.get(|o| o._canreact)) || ((this.get(|o| o._maroonversion) != 9))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                                     Organism::setColor(&org, utils::ColorTEAL);
                                     Organism::setColor(this, utils::ColorMAROON);
                                 } else {
@@ -16206,46 +16458,80 @@ impl Organism {
                 's7: {
                     let __s7 = organism::getTypeColor(org.get(|__o| __o._segColor.at(oseg)));
                     if __s7 == organism::WHITE {
-                        if ((((((org.get(|o| o._isaplant)) || ((this.get(|o| o._creamversion) == 2))) || (org.get(|o| o._isaconsumer))) || (org.get(|o| o._isafungus))) || ((org.get(|o| o._plagueversion) > 0))) || (org.get(|o| o._isauburn))) {
+                        if ((((((org.get(|o| o._isaplant)) || ((((this.get(|o| o._creamversion) == 1)) && (!(this.get(|o| o._isaplant)))))) || (org.get(|o| o._isaconsumer))) || (org.get(|o| o._isafungus))) || ((org.get(|o| o._plagueversion) > 0))) || (org.get(|o| o._isauburn))) {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, utils::ColorCREAM);
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, utils::ColorCREAM);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    } else if (this.get(|o| o._creamversion) == 2) {
+                                        takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorBROKEN);
+                                    } else {
+                                        takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    }
                                     Organism::setColor(this, utils::ColorCREAM);
                                 }
                             }
                         }
                         break 's7;
                     } else if __s7 == organism::LEAF {
-                        if (((org.get(|o| o._dodge)) && ((((this.get(|o| o._creamversion) <= 2)) || (!(this.get(|o| o._hasgoodvision)))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
+                        if ((((org.get(|o| o._dodge)) && (this.get(|o| o.active))) && ((((((org.get(|o| o._framesColor) <= 0)) && (!(this.get(|o| o._hasgoodvision))))) || ((this.get(|o| o._creamversion) == 1))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                             Organism::setColor(&org, utils::ColorTEAL);
                             Organism::setColor(this, utils::ColorCREAM);
                         } else {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    if (((org.get(|o| o._modifiesleaf)) && (((this.get(|o| o._isenhanced)) || (!(this.get(|o| o.active)))))) && ((this.get(|o| o._creamversion) == 3))) {
+                                        Organism::setColor(this, Color::DARK_GRAY);
+                                    } else {
+                                        Organism::setColor(this, utils::ColorCREAM);
+                                    }
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, utils::ColorCREAM);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
@@ -16256,17 +16542,39 @@ impl Organism {
                                             Organism::setColor(this, Color::DARK_GRAY);
                                         } else {
                                             if (org.get(|o| o._framesColor) > 0) {
-                                                takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                                Organism::setColor(&org, utils::ColorGREENBROWN);
+                                                if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                                } else if (this.get(|o| o._creamversion) == 2) {
+                                                    takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                                    Organism::setColor(&org, utils::ColorBROKEN);
+                                                } else {
+                                                    takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                                }
+                                                Organism::setColor(this, utils::ColorCREAM);
                                             } else {
-                                                takenEnergyCream = utils::between3_1((((0.01f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                                Organism::setColorforLeaf(&org, utils::ColorDARKOLIVE);
+                                                if (((this.get(|o| o._creamversion) >= 2)) || (!(this.get(|o| o.active)))) {
+                                                    takenEnergyCream = utils::between3_1((((0.02f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                                    Organism::setColorforLeaf(&org, utils::ColorDARKOLIVE);
+                                                } else {
+                                                    takenEnergyCream = utils::between3_1((((0.0048f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                                    Organism::setColorforLeaf(&org, utils::ColorDARKOLIVE);
+                                                }
                                             }
                                             Organism::setColor(this, utils::ColorCREAM);
                                         }
                                     } else {
-                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                        if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                            takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            Organism::setColor(&org, utils::ColorGREENBROWN);
+                                        } else if (this.get(|o| o._creamversion) == 2) {
+                                            takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            Organism::setColor(&org, utils::ColorBROKEN);
+                                        } else {
+                                            takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            Organism::setColor(&org, utils::ColorGREENBROWN);
+                                        }
                                         Organism::setColor(this, utils::ColorCREAM);
                                     }
                                 }
@@ -16274,27 +16582,46 @@ impl Organism {
                         }
                         break 's7;
                     } else if __s7 == organism::PLANKTON || __s7 == organism::GREEN || __s7 == organism::GRASS || __s7 == organism::FOREST || __s7 == organism::IVY || __s7 == organism::SPRING || __s7 == organism::SUMMER || __s7 == organism::WINTER || __s7 == organism::LIME || __s7 == organism::C4 || __s7 == organism::JADE || __s7 == organism::DARKJADE || __s7 == organism::DARKGREEN || __s7 == organism::PURPLE || __s7 == organism::TEAL || __s7 == organism::CYAN || __s7 == organism::DRIFT || __s7 == organism::SPIN || __s7 == organism::YELLOW || __s7 == organism::AUBURN || __s7 == organism::INDIGO || __s7 == organism::BLOND || __s7 == organism::FLOWER || __s7 == organism::DARKGRAY || __s7 == organism::GOLD || __s7 == organism::SPORE {
-                        if (((org.get(|o| o._dodge)) && ((((this.get(|o| o._creamversion) <= 2)) || (!(this.get(|o| o._hasgoodvision)))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
+                        if ((((org.get(|o| o._dodge)) && (this.get(|o| o.active))) && ((((((org.get(|o| o._framesColor) <= 0)) && (!(this.get(|o| o._hasgoodvision))))) || ((this.get(|o| o._creamversion) == 1))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                             Organism::setColor(&org, utils::ColorTEAL);
                             Organism::setColor(this, utils::ColorCREAM);
                         } else {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, utils::ColorCREAM);
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, utils::ColorCREAM);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    } else if (this.get(|o| o._creamversion) == 2) {
+                                        takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorBROKEN);
+                                    } else {
+                                        takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    }
                                     Organism::setColor(this, utils::ColorCREAM);
                                 }
                             }
@@ -16304,21 +16631,40 @@ impl Organism {
                         if ((((org.get(|o| o._isaplant)) && ((org.get(|o| o._createlavender) == 0)))) || (org.get(|o| o._isenhanced))) {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, utils::ColorCREAM);
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, utils::ColorCREAM);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    } else if (this.get(|o| o._creamversion) == 2) {
+                                        takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorBROKEN);
+                                    } else {
+                                        takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    }
                                     Organism::setColor(this, utils::ColorCREAM);
                                 }
                             }
@@ -16331,25 +16677,44 @@ impl Organism {
                         } else {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
-                                }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                if ((this.get(|o| o._isenhanced)) && ((this.get(|o| o._creamversion) == 3))) {
-                                    Organism::setColor(this, Color::DARK_GRAY);
-                                } else {
-                                    Organism::setColor(this, utils::ColorCREAM);
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    if ((this.get(|o| o._isenhanced)) && ((this.get(|o| o._creamversion) == 3))) {
+                                        Organism::setColor(this, Color::DARK_GRAY);
+                                    } else {
+                                        Organism::setColor(this, utils::ColorCREAM);
+                                    }
                                 }
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    } else if (this.get(|o| o._creamversion) == 2) {
+                                        takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorBROKEN);
+                                    } else {
+                                        takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    }
                                     if ((this.get(|o| o._isenhanced)) && ((this.get(|o| o._creamversion) == 3))) {
                                         Organism::setColor(this, Color::DARK_GRAY);
                                     } else {
@@ -16370,21 +16735,40 @@ impl Organism {
                             } else {
                                 if (org.get(|o| o._lavender) > 0) {
                                     if (this.get(|o| o._blackversion) == (-1i32)) {
-                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                        if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                            org.setf(|o| &mut o._lavender, 1);
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        } else {
+                                            if (org.get(|o| o._lavender) <= 0) {
+                                                org.setf(|o| &mut o._lavender, 0);
+                                            } else {
+                                                Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                            }
+                                        }
+                                        Organism::setColor(this, utils::ColorDARK);
                                     } else {
-                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                        Organism::setColor(this, utils::ColorCREAM);
                                     }
-                                    if (org.get(|o| o._lavender) <= 0) {
-                                        org.setf(|o| &mut o._lavender, 0);
-                                    } else {
-                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                    }
-                                    Organism::setColor(this, utils::ColorCREAM);
                                 }
                                 if (org.get(|o| o._lavender) <= 0) {
                                     if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                        if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                            takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            Organism::setColor(&org, utils::ColorGREENBROWN);
+                                        } else if (this.get(|o| o._creamversion) == 2) {
+                                            takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            Organism::setColor(&org, utils::ColorBROKEN);
+                                        } else {
+                                            takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            Organism::setColor(&org, utils::ColorGREENBROWN);
+                                        }
                                         Organism::setColor(this, utils::ColorCREAM);
                                     }
                                 }
@@ -16395,16 +16779,27 @@ impl Organism {
                         if ((this.get(|o| o._isenhanced)) && ((this.get(|o| o._creamversion) == 3))) {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, Color::DARK_GRAY);
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, Color::DARK_GRAY);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
@@ -16414,20 +16809,31 @@ impl Organism {
                                 }
                             }
                         } else {
-                            if ((this.get(|o| o.active)) || ((org.get(|o| o._skyversion) == 1))) {
-                                if ((((!(this.get(|o| o._isfrozen))) || ((this.get(|o| o._healing) > 0)))) && ((org.get(|o| o._createlavender) == 0))) {
+                            if ((((this.get(|o| o.active)) && ((this.get(|o| o._creamversion) == 3)))) || ((((org.get(|o| o._skyversion) == 1)) && (!(this.get(|o| o.active)))))) {
+                                if (org.get(|o| o._createlavender) == 0) {
                                     if (org.get(|o| o._lavender) > 0) {
                                         if (this.get(|o| o._blackversion) == (-1i32)) {
-                                            org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                            org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                            if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                                org.setf(|o| &mut o._lavender, 1);
+                                                Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                            } else {
+                                                if (org.get(|o| o._lavender) <= 0) {
+                                                    org.setf(|o| &mut o._lavender, 0);
+                                                } else {
+                                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                                }
+                                            }
+                                            Organism::setColor(this, utils::ColorDARK);
                                         } else {
-                                            org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                            org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                            if (org.get(|o| o._lavender) <= 0) {
+                                                org.setf(|o| &mut o._lavender, 0);
+                                            } else {
+                                                Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                            }
+                                            Organism::setColor(this, utils::ColorCREAM);
                                         }
-                                        if (org.get(|o| o._lavender) <= 0) {
-                                            org.setf(|o| &mut o._lavender, 0);
-                                        } else {
-                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                        }
-                                        Organism::setColor(this, utils::ColorCREAM);
                                     }
                                     if (org.get(|o| o._lavender) <= 0) {
                                         if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
@@ -16444,78 +16850,84 @@ impl Organism {
                         }
                         break 's7;
                     } else if __s7 == organism::OLIVE {
-                        if (org.get(|o| o._lavender) > 0) {
-                            if (this.get(|o| o._blackversion) == (-1i32)) {
-                                org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
-                            } else {
-                                org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
-                            }
-                            if (org.get(|o| o._lavender) <= 0) {
-                                org.setf(|o| &mut o._lavender, 0);
-                            } else {
-                                Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                            }
-                            Organism::setColor(this, utils::ColorCREAM);
-                        }
-                        if (org.get(|o| o._lavender) <= 0) {
-                            if (((this.get(|o| o._creamversion) == 2)) && (this.get(|o| o.active))) {
-                                if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.01f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                    Organism::setColor(&org, utils::ColorBROKEN);
+                        if (((this.get(|o| o._creamversion) >= 2)) || (!(this.get(|o| o.active)))) {
+                            if (org.get(|o| o._lavender) > 0) {
+                                if (this.get(|o| o._blackversion) == (-1i32)) {
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
+                                } else {
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
                                     Organism::setColor(this, utils::ColorCREAM);
                                 }
-                            } else {
+                            }
+                            if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    } else if (this.get(|o| o._creamversion) == 2) {
+                                        takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorBROKEN);
+                                    }
                                     Organism::setColor(this, utils::ColorCREAM);
                                 }
                             }
                         }
                         break 's7;
                     } else if __s7 == organism::OCHRE {
-                        if org.get(|o| o._isaplant) {
+                        if ((org.get(|o| o._isaplant)) || ((this.get(|o| o._creamversion) == 1))) {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
-                                } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
-                                }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, utils::ColorCREAM);
-                            }
-                            if (org.get(|o| o._lavender) <= 0) {
-                                if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                    Organism::setColor(&org, utils::ColorGREENBROWN);
-                                    Organism::setColor(this, utils::ColorCREAM);
-                                }
-                            }
-                        } else {
-                            if ((this.get(|o| o._isenhanced)) && ((this.get(|o| o._creamversion) == 3))) {
-                                if (org.get(|o| o._lavender) > 0) {
-                                    if (this.get(|o| o._blackversion) == (-1i32)) {
-                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
                                     } else {
-                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
                                     }
+                                    Organism::setColor(this, utils::ColorDARK);
+                                } else {
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
                                     if (org.get(|o| o._lavender) <= 0) {
                                         org.setf(|o| &mut o._lavender, 0);
                                     } else {
                                         Organism::setColor(&org, utils::ColorLIGHT_BLUE);
                                     }
-                                    Organism::setColor(this, Color::DARK_GRAY);
+                                    Organism::setColor(this, utils::ColorCREAM);
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
+                            }
+                            if (org.get(|o| o._lavender) <= 0) {
+                                if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
+                                    if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
                                         takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
                                         Organism::setColor(&org, utils::ColorGREENBROWN);
-                                        Organism::setColor(this, Color::DARK_GRAY);
+                                    } else if (this.get(|o| o._creamversion) == 2) {
+                                        takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorBROKEN);
+                                    } else {
+                                        takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
                                     }
+                                    Organism::setColor(this, utils::ColorCREAM);
                                 }
                             }
                         }
@@ -16524,16 +16936,31 @@ impl Organism {
                         if ((((this.get(|o| o._isenhanced)) && ((this.get(|o| o._creamversion) == 3)))) || (!(this.get(|o| o.active)))) {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    if this.get(|o| o.active) {
+                                        Organism::setColor(this, Color::DARK_GRAY);
+                                    } else {
+                                        Organism::setColor(this, utils::ColorCREAM);
+                                    }
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, Color::DARK_GRAY);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
@@ -16552,16 +16979,27 @@ impl Organism {
                         if ((((this.get(|o| o._isenhanced)) || (!(this.get(|o| o.active))))) && ((this.get(|o| o._creamversion) == 3))) {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, Color::DARK_GRAY);
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, Color::DARK_GRAY);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
@@ -16585,44 +17023,144 @@ impl Organism {
                         } else {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, utils::ColorCREAM);
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, utils::ColorCREAM);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    } else if (this.get(|o| o._creamversion) == 2) {
+                                        takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorBROKEN);
+                                    } else {
+                                        takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    }
+                                    Organism::setColor(this, utils::ColorCREAM);
+                                }
+                            }
+                        }
+                        break 's7;
+                    } else if __s7 == organism::PINK {
+                        if ((this.get(|o| o.active)) && ((this.get(|o| o._creamversion) == 1))) {
+                            if (org.get(|o| o._lavender) > 0) {
+                                if (this.get(|o| o._blackversion) == (-1i32)) {
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
+                                } else {
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, utils::ColorCREAM);
+                                }
+                            }
+                            if (org.get(|o| o._lavender) <= 0) {
+                                if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
+                                    takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
                                     Organism::setColor(&org, utils::ColorGREENBROWN);
                                     Organism::setColor(this, utils::ColorCREAM);
                                 }
                             }
                         }
                         break 's7;
-                    } else if __s7 == organism::ORANGE || __s7 == organism::FIRE || __s7 == organism::RED || __s7 == organism::MAROON || __s7 == organism::CRIMSON || __s7 == organism::PINK {
+                    } else if __s7 == organism::ORANGE || __s7 == organism::FIRE || __s7 == organism::RED || __s7 == organism::CRIMSON {
                         if ((this.get(|o| o._isenhanced)) && ((this.get(|o| o._creamversion) == 1))) {
                             if (org.get(|o| o._lavender) > 0) {
                                 if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, Color::DARK_GRAY);
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, Color::DARK_GRAY);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    Organism::setColor(this, Color::DARK_GRAY);
+                                }
+                            }
+                        }
+                        break 's7;
+                    } else if __s7 == organism::MAROON {
+                        if (((this.get(|o| o._isenhanced)) && ((this.get(|o| o._creamversion) == 1))) && ((org.get(|o| o._createlavender) == 0))) {
+                            if (org.get(|o| o._lavender) > 0) {
+                                if (this.get(|o| o._blackversion) == (-1i32)) {
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
+                                } else {
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, Color::DARK_GRAY);
+                                }
+                            }
+                            if (org.get(|o| o._lavender) <= 0) {
+                                if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
+                                    takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
                                     Organism::setColor(&org, utils::ColorGREENBROWN);
                                     Organism::setColor(this, Color::DARK_GRAY);
                                 }
@@ -16632,14 +17170,22 @@ impl Organism {
                     } else if __s7 == organism::FRUIT {
                         if (org.get(|o| o._sporeversion) == 2) {
                             if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                Organism::setColor(&org, utils::ColorGREENBROWN);
+                                if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                } else if (this.get(|o| o._creamversion) == 2) {
+                                    takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorBROKEN);
+                                } else {
+                                    takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                }
                                 Organism::setColor(this, utils::ColorCREAM);
                             }
                         } else {
-                            if (this.get(|o| o._creamversion) == 2) {
+                            if (((this.get(|o| o._creamversion) == 1)) && (!(this.get(|o| o._isaplant)))) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
                                     Organism::setColor(&org, utils::ColorGREENBROWN);
                                     Organism::setColor(this, utils::ColorCREAM);
                                 }
@@ -16650,55 +17196,26 @@ impl Organism {
                         if this.get(|o| o._altruist) {
                             break 's7;
                         } else {
-                            if (((org.get(|o| o._dodge)) && ((((this.get(|o| o._creamversion) <= 2)) || (!(this.get(|o| o._hasgoodvision)))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
+                            if ((((org.get(|o| o._dodge)) && (this.get(|o| o.active))) && ((((((org.get(|o| o._framesColor) <= 0)) && (!(this.get(|o| o._hasgoodvision))))) || ((this.get(|o| o._creamversion) == 1))))) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                                 Organism::setColor(&org, utils::ColorTEAL);
                                 Organism::setColor(this, utils::ColorCREAM);
                             } else {
                                 if (org.get(|o| o._lavender) > 0) {
                                     if (this.get(|o| o._blackversion) == (-1i32)) {
-                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
-                                    } else {
-                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
-                                    }
-                                    if (org.get(|o| o._lavender) <= 0) {
-                                        org.setf(|o| &mut o._lavender, 0);
-                                    } else {
-                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                    }
-                                    Organism::setColor(this, utils::ColorCREAM);
-                                }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                        Organism::setColor(&org, utils::ColorGREENBROWN);
-                                        Organism::setColor(this, utils::ColorCREAM);
-                                    }
-                                }
-                            }
-                        }
-                        break 's7;
-                    } else if __s7 == organism::CREAM {
-                        if ((((this.get(|o| o._creamversion) <= 2)) && (this.get(|o| o._hasgoodvision))) && (this.get(|o| o.active))) {
-                            if ((((org.get(|o| o._creamversion) <= 2)) && (org.get(|o| o._hasgoodvision))) && (org.get(|o| o.active))) {
-                                if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                    Organism::setColor(&org, utils::ColorCREAM);
-                                    Organism::setColor(this, utils::ColorCREAM);
-                                }
-                            } else {
-                                if !(org.get(|o| o.active)) {
-                                    if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                        Organism::setColor(&org, utils::ColorGREENBROWN);
-                                        Organism::setColor(this, utils::ColorCREAM);
-                                    }
-                                } else {
-                                    if (org.get(|o| o._lavender) > 0) {
-                                        if (this.get(|o| o._blackversion) == (-1i32)) {
-                                            org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                        if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                            org.setf(|o| &mut o._lavender, 1);
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
                                         } else {
-                                            org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                            if (org.get(|o| o._lavender) <= 0) {
+                                                org.setf(|o| &mut o._lavender, 0);
+                                            } else {
+                                                Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                            }
                                         }
+                                        Organism::setColor(this, utils::ColorDARK);
+                                    } else {
+                                        org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
                                         if (org.get(|o| o._lavender) <= 0) {
                                             org.setf(|o| &mut o._lavender, 0);
                                         } else {
@@ -16706,9 +17223,68 @@ impl Organism {
                                         }
                                         Organism::setColor(this, utils::ColorCREAM);
                                     }
+                                }
+                                if (org.get(|o| o._lavender) <= 0) {
+                                    if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
+                                        if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                            takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            Organism::setColor(&org, utils::ColorGREENBROWN);
+                                        } else if (this.get(|o| o._creamversion) == 2) {
+                                            takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            Organism::setColor(&org, utils::ColorBROKEN);
+                                        } else {
+                                            takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            Organism::setColor(&org, utils::ColorGREENBROWN);
+                                        }
+                                        Organism::setColor(this, utils::ColorCREAM);
+                                    }
+                                }
+                            }
+                        }
+                        break 's7;
+                    } else if __s7 == organism::CREAM {
+                        if ((((this.get(|o| o._creamversion) == 1)) && (this.get(|o| o._hasgoodvision))) && (this.get(|o| o.active))) {
+                            if ((((org.get(|o| o._creamversion) == 1)) && (org.get(|o| o._hasgoodvision))) && (org.get(|o| o.active))) {
+                                if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
+                                    takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorCREAM);
+                                    Organism::setColor(this, utils::ColorCREAM);
+                                }
+                            } else {
+                                if !(org.get(|o| o.active)) {
+                                    if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
+                                        takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                        Organism::setColor(this, utils::ColorCREAM);
+                                    }
+                                } else {
+                                    if (org.get(|o| o._lavender) > 0) {
+                                        if (this.get(|o| o._blackversion) == (-1i32)) {
+                                            org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                            if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                                org.setf(|o| &mut o._lavender, 1);
+                                                Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                            } else {
+                                                if (org.get(|o| o._lavender) <= 0) {
+                                                    org.setf(|o| &mut o._lavender, 0);
+                                                } else {
+                                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                                }
+                                            }
+                                            Organism::setColor(this, utils::ColorDARK);
+                                        } else {
+                                            org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                            if (org.get(|o| o._lavender) <= 0) {
+                                                org.setf(|o| &mut o._lavender, 0);
+                                            } else {
+                                                Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                            }
+                                            Organism::setColor(this, utils::ColorCREAM);
+                                        }
+                                    }
                                     if (org.get(|o| o._lavender) <= 0) {
                                         if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                            takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                            takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
                                             Organism::setColor(&org, utils::ColorGREENBROWN);
                                             Organism::setColor(this, utils::ColorCREAM);
                                         }
@@ -16718,21 +17294,11 @@ impl Organism {
                         }
                         break 's7;
                     } else if __s7 == organism::LAVENDER {
-                        if org.get(|o| o._isenhanced) {
-                            Organism::useEnergy(this, utils::between3_1((1f64 / utils::LAVENDER_ENERGY_CONSUMPTION()), 0f64, this.get(|o| o._energy)));
-                            if (org.get(|o| o._lavender) < utils::LAVENDER_SHIELD()) {
-                                org.setf(|o| &mut o._lavender, (org.get(|o| o._lavender) + 1000));
-                                if (org.get(|o| o._lavender) >= utils::LAVENDER_SHIELD()) {
-                                    org.setf(|o| &mut o._lavender, utils::LAVENDER_SHIELD());
-                                }
-                            }
-                        } else {
-                            Organism::useEnergy(this, utils::between3_1((0.2f64 / utils::LAVENDER_ENERGY_CONSUMPTION()), 0f64, this.get(|o| o._energy)));
-                            if (org.get(|o| o._lavender) < utils::LAVENDER_SHIELD()) {
-                                org.setf(|o| &mut o._lavender, (org.get(|o| o._lavender) + 200));
-                                if (org.get(|o| o._lavender) >= utils::LAVENDER_SHIELD()) {
-                                    org.setf(|o| &mut o._lavender, utils::LAVENDER_SHIELD());
-                                }
+                        Organism::useEnergy(this, utils::between3_1((((0.18f64 / (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as f64))) / utils::LAVENDER_ENERGY_CONSUMPTION()), 0f64, this.get(|o| o._energy)));
+                        if (org.get(|o| o._lavender) < utils::LAVENDER_SHIELD()) {
+                            org.setf(|o| &mut o._lavender, (org.get(|o| o._lavender) + (i32::wrapping_div(180, ((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2))))))));
+                            if (org.get(|o| o._lavender) >= utils::LAVENDER_SHIELD()) {
+                                org.setf(|o| &mut o._lavender, utils::LAVENDER_SHIELD());
                             }
                         }
                         Organism::setColor(&org, utils::ColorLAVENDER);
@@ -16742,32 +17308,34 @@ impl Organism {
                         }
                         break 's7;
                     } else if __s7 == organism::MINT {
-                        if (this.get(|o| o._healing) > 0) {
-                            if Organism::useEnergy(&org, (utils::MINT_ENERGY_CONSUMPTION() / 10f64)) {
-                                this.get(|__o| __o._segColor.put(seg, utils::ColorDARKFIRE));
-                                if (this.get(|o| o._indigo) > 0) {
-                                    this.get(|__o| __o._mphoto.put(seg, -20.4f64));
-                                } else {
-                                    this.get(|__o| __o._mphoto.put(seg, -20.5f64));
-                                }
-                                Organism::setColor(&org, utils::ColorMINT);
-                                this.setf(|o| &mut o._useextraeffects, true);
-                                this.setf(|o| &mut o._isinjured, true);
-                            }
-                        } else {
-                            if this.get(|o| o._isaplant) {
+                        if !(org.get(|o| o._dodge)) {
+                            if (this.get(|o| o._healing) > 0) {
                                 if Organism::useEnergy(&org, (utils::MINT_ENERGY_CONSUMPTION() / 10f64)) {
-                                    this.get(|__o| __o._segColor.put(seg, utils::ColorBROKEN));
-                                    this.get(|__o| __o._mphoto.put(seg, (-20f64)));
+                                    this.get(|__o| __o._segColor.put(seg, utils::ColorDARKFIRE));
+                                    if (this.get(|o| o._indigo) > 0) {
+                                        this.get(|__o| __o._mphoto.put(seg, -20.4f64));
+                                    } else {
+                                        this.get(|__o| __o._mphoto.put(seg, -20.5f64));
+                                    }
                                     Organism::setColor(&org, utils::ColorMINT);
+                                    this.setf(|o| &mut o._useextraeffects, true);
                                     this.setf(|o| &mut o._isinjured, true);
                                 }
                             } else {
-                                if Organism::useEnergy(&org, (utils::MINT_ENERGY_CONSUMPTION() / 10f64)) {
-                                    this.get(|__o| __o._segColor.put(seg, utils::ColorLIGHTBROWN));
-                                    this.get(|__o| __o._mphoto.put(seg, (-20f64)));
-                                    Organism::setColor(&org, utils::ColorMINT);
-                                    this.setf(|o| &mut o._isinjured, true);
+                                if this.get(|o| o._isaplant) {
+                                    if Organism::useEnergy(&org, (utils::MINT_ENERGY_CONSUMPTION() / 10f64)) {
+                                        this.get(|__o| __o._segColor.put(seg, utils::ColorBROKEN));
+                                        this.get(|__o| __o._mphoto.put(seg, (-20f64)));
+                                        Organism::setColor(&org, utils::ColorMINT);
+                                        this.setf(|o| &mut o._isinjured, true);
+                                    }
+                                } else {
+                                    if Organism::useEnergy(&org, (utils::MINT_ENERGY_CONSUMPTION() / 10f64)) {
+                                        this.get(|__o| __o._segColor.put(seg, utils::ColorLIGHTBROWN));
+                                        this.get(|__o| __o._mphoto.put(seg, (-20f64)));
+                                        Organism::setColor(&org, utils::ColorMINT);
+                                        this.setf(|o| &mut o._isinjured, true);
+                                    }
                                 }
                             }
                         }
@@ -16777,22 +17345,41 @@ impl Organism {
                             Organism::mimicColor(&org);
                         } else {
                             if (org.get(|o| o._lavender) > 0) {
-                                if (this.get(|o| o._blackversion) == (-1i32)) {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                if (((this.get(|o| o._blackversion) == (-1i32))) && ((org.get(|o| o._blackversion) != (-1i32)))) {
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                    if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                        org.setf(|o| &mut o._lavender, 1);
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    } else {
+                                        if (org.get(|o| o._lavender) <= 0) {
+                                            org.setf(|o| &mut o._lavender, 0);
+                                        } else {
+                                            Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                        }
+                                    }
+                                    Organism::setColor(this, utils::ColorDARK);
                                 } else {
-                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                    org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                    Organism::setColor(this, utils::ColorCREAM);
                                 }
-                                if (org.get(|o| o._lavender) <= 0) {
-                                    org.setf(|o| &mut o._lavender, 0);
-                                } else {
-                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                                }
-                                Organism::setColor(this, utils::ColorCREAM);
                             }
                             if (org.get(|o| o._lavender) <= 0) {
                                 if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                        takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    } else if (this.get(|o| o._creamversion) == 2) {
+                                        takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorBROKEN);
+                                    } else {
+                                        takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        Organism::setColor(&org, utils::ColorGREENBROWN);
+                                    }
                                     Organism::setColor(this, utils::ColorCREAM);
                                 }
                             }
@@ -16800,8 +17387,47 @@ impl Organism {
                         break 's7;
                     } else if __s7 == organism::SPIKEPOINT || __s7 == organism::CORAL {
                         break 's7;
+                    } else if __s7 == organism::BROKEN || __s7 == organism::DARKFIRE || __s7 == organism::LIGHTBROWN || __s7 == organism::GREENBROWN || __s7 == organism::LIGHT_BLUE || __s7 == organism::DEADBARK || __s7 == organism::ICE {
+                        if (org.get(|o| o._lavender) > 0) {
+                            if (this.get(|o| o._blackversion) == (-1i32)) {
+                                org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                    org.setf(|o| &mut o._lavender, 1);
+                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                } else {
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                }
+                                Organism::setColor(this, utils::ColorDARK);
+                            } else {
+                                org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                if (org.get(|o| o._lavender) <= 0) {
+                                    org.setf(|o| &mut o._lavender, 0);
+                                } else {
+                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                }
+                                Organism::setColor(this, utils::ColorCREAM);
+                            }
+                        }
+                        if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
+                            if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                Organism::setColor(&org, utils::ColorGREENBROWN);
+                            } else if (this.get(|o| o._creamversion) == 2) {
+                                takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                Organism::setColor(&org, utils::ColorBROKEN);
+                            } else {
+                                takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                Organism::setColor(&org, utils::ColorGREENBROWN);
+                            }
+                            Organism::setColor(this, utils::ColorCREAM);
+                        }
+                        break 's7;
                     } else if __s7 == organism::BROWN {
-                        if ((!(this.get(|o| o.active))) && ((this.get(|o| o._creamversion) == 1))) {
+                        if ((!(this.get(|o| o.active))) && ((this.get(|o| o._creamversion) == 2))) {
                             if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
                                 takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
                                 Organism::setColor(&org, utils::ColorGREENBROWN);
@@ -16815,21 +17441,40 @@ impl Organism {
                     } else {
                         if (org.get(|o| o._lavender) > 0) {
                             if (this.get(|o| o._blackversion) == (-1i32)) {
-                                org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * 20i64)) as i32));
+                                org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) * 2i64)) as i32));
+                                if ((!(org.get(|o| o._hasgoodvision))) && ((org.get(|o| o._lavender) >= 1))) {
+                                    org.setf(|o| &mut o._lavender, 1);
+                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                } else {
+                                    if (org.get(|o| o._lavender) <= 0) {
+                                        org.setf(|o| &mut o._lavender, 0);
+                                    } else {
+                                        Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                    }
+                                }
+                                Organism::setColor(this, utils::ColorDARK);
                             } else {
-                                org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) as i32));
+                                org.setf(|o| &mut o._lavender, (((org.get(|o| o._lavender) as i64) - (((180i64 + jmath::round_f64(this.get(|__o| __o._m.at(seg))))) * (((1 + (i32::wrapping_div(this.get(|o| o._symmetry), 2)))) as i64))) as i32));
+                                if (org.get(|o| o._lavender) <= 0) {
+                                    org.setf(|o| &mut o._lavender, 0);
+                                } else {
+                                    Organism::setColor(&org, utils::ColorLIGHT_BLUE);
+                                }
+                                Organism::setColor(this, utils::ColorCREAM);
                             }
-                            if (org.get(|o| o._lavender) <= 0) {
-                                org.setf(|o| &mut o._lavender, 0);
-                            } else {
-                                Organism::setColor(&org, utils::ColorLIGHT_BLUE);
-                            }
-                            Organism::setColor(this, utils::ColorCREAM);
                         }
                         if (org.get(|o| o._lavender) <= 0) {
                             if Organism::useEnergy(this, utils::CREAM_ENERGY_CONSUMPTION()) {
-                                takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
-                                Organism::setColor(&org, utils::ColorGREENBROWN);
+                                if (((this.get(|o| o._creamversion) == 3)) || (!(this.get(|o| o.active)))) {
+                                    takenEnergyCream = utils::between3_1((((0.1f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                } else if (this.get(|o| o._creamversion) == 2) {
+                                    takenEnergyCream = utils::between3_1((((0.067f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorBROKEN);
+                                } else {
+                                    takenEnergyCream = utils::between3_1((((0.024f64 * this.get(|__o| __o._m.at(seg)))) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorGREENBROWN);
+                                }
                                 Organism::setColor(this, utils::ColorCREAM);
                             }
                         }
@@ -16840,12 +17485,14 @@ impl Organism {
                     this.setf(|o| &mut o._energy, (this.get(|o| o._energy) + takenEnergyCream));
                     if this.get(|o| o.active) {
                         if (this.get(|o| o._creamversion) == 2) {
-                            takenEnergyCream = (takenEnergyCream * utils::ORGANIC_SUBS_PRODUCED());
+                            takenEnergyCream = ((takenEnergyCream * 0.005f64) * utils::CREAM_ORGANIC_SUBS_PRODUCED());
+                        } else if (this.get(|o| o._creamversion) == 3) {
+                            takenEnergyCream = ((takenEnergyCream * 0.5f64) * utils::CREAM_ORGANIC_SUBS_PRODUCED());
                         } else {
                             takenEnergyCream = (takenEnergyCream * utils::CREAM_ORGANIC_SUBS_PRODUCED());
                         }
                     } else {
-                        takenEnergyCream = ((takenEnergyCream * 0.01f64) * utils::CREAM_ORGANIC_SUBS_PRODUCED());
+                        takenEnergyCream = ((takenEnergyCream * 0.005f64) * utils::CREAM_ORGANIC_SUBS_PRODUCED());
                     }
                     Organism::useBreathing(this, takenEnergyCream);
                 }
@@ -16857,7 +17504,20 @@ impl Organism {
                 }
                 's8: {
                     let __s8 = organism::getTypeColor(org.get(|__o| __o._segColor.at(oseg)));
-                    if __s8 == organism::SPIKEPOINT || __s8 == organism::OLDBARK || __s8 == organism::CREAM {
+                    if __s8 == organism::SPIKEPOINT || __s8 == organism::OLDBARK {
+                        break 's8;
+                    } else if __s8 == organism::CREAM {
+                        if this.get(|o| o._isenhanced) {
+                            break 's8;
+                        } else {
+                            if this.get(|o| o._hasgoodvision) {
+                                if Organism::useEnergy(this, utils::SPIKE_ENERGY_CONSUMPTION()) {
+                                    takenEnergySpike = utils::between3_1((((2f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                    Organism::setColor(&org, utils::ColorDARKLILAC);
+                                    Organism::setColor(this, utils::ColorSPIKE);
+                                }
+                            }
+                        }
                         break 's8;
                     } else if __s8 == organism::SPIKE {
                         if ((org.get(|o| o._isaplant)) || (org.get(|o| o._isenhanced))) {
@@ -17350,7 +18010,11 @@ impl Organism {
                             if this.get(|o| o._isaplant) {
                                 if Organism::useEnergy(this, utils::SPIKE_ENERGY_CONSUMPTION()) {
                                     if org.get(|o| o._isenhanced) {
-                                        takenEnergySpike = utils::between3_1((((3f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        if (((org.get(|o| o._maroonversion) == this.get(|o| o._symmetry))) || (((this.get(|o| o._ishox4)) && ((org.get(|o| o._maroonversion) == 10))))) {
+                                            takenEnergySpike = utils::between3_1((((2f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        } else {
+                                            takenEnergySpike = utils::between3_1((((3.5f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
+                                        }
                                     } else {
                                         takenEnergySpike = utils::between3_1((((5f64 * (this.get(|__o| __o._m.at(seg))).sqrt())) * utils::ORGANIC_OBTAINED_ENERGY()), 0f64, org.get(|o| o._energy));
                                     }
@@ -17898,7 +18562,7 @@ impl Organism {
                 's10: {
                     let __s10 = organism::getTypeColor(org.get(|__o| __o._segColor.at(oseg)));
                     if __s10 == organism::SILVER {
-                        if ((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) {
+                        if (((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) && (!(this.get(|o| o._isakiller)))) {
                             if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && ((org.get(|o| o._nTotalKills) > 0))))) {
                                 if Organism::useEnergy(this, utils::SILVER_ENERGY_CONSUMPTION()) {
                                     Organism::infectedBy1_1(&org, this.clone());
@@ -17932,7 +18596,7 @@ impl Organism {
                         }
                         break 's10;
                     } else if __s10 == organism::WHITE || __s10 == organism::PLAGUE {
-                        if ((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) {
+                        if (((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) && (!(this.get(|o| o._isakiller)))) {
                             if ((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) {
                                 if Organism::useEnergy(this, utils::SILVER_ENERGY_CONSUMPTION()) {
                                     Organism::infectedBy1_1(&org, this.clone());
@@ -18032,7 +18696,7 @@ impl Organism {
                         }
                         break 's10;
                     } else if __s10 == organism::LEAF {
-                        if ((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (((!(this.get(|o| o._isenhanced))) || (!(org.get(|o| o._modifiesleaf)))))) {
+                        if ((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (((((!(this.get(|o| o._isenhanced))) && (!(this.get(|o| o._isakiller))))) || (!(org.get(|o| o._modifiesleaf)))))) {
                             if ((org.get(|o| o._dodge)) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                                 org.setf(|o| &mut o._hasdodged, true);
                                 Organism::setColor(&org, utils::ColorTEAL);
@@ -18382,7 +19046,7 @@ impl Organism {
                         }
                         break 's10;
                     } else if __s10 == organism::BLUE {
-                        if ((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) {
+                        if (((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) && (!(this.get(|o| o._isakiller)))) {
                             if ((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) {
                                 if Organism::useEnergy(this, utils::SILVER_ENERGY_CONSUMPTION()) {
                                     Organism::infectedBy1_1(&org, this.clone());
@@ -18413,7 +19077,7 @@ impl Organism {
                         }
                         break 's10;
                     } else if __s10 == organism::CREAM {
-                        if ((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) {
+                        if (((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) && (!(this.get(|o| o._isakiller)))) {
                             if org.get(|o| o._isaplant) {
                                 if Organism::useEnergy(this, utils::SILVER_ENERGY_CONSUMPTION()) {
                                     Organism::infectedBy1_1(&org, this.clone());
@@ -18424,7 +19088,7 @@ impl Organism {
                         }
                         break 's10;
                     } else if __s10 == organism::CORAL || __s10 == organism::OCHRE || __s10 == organism::SKY || __s10 == organism::OLIVE || __s10 == organism::OLDBARK || __s10 == organism::FALLOW {
-                        if ((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) {
+                        if (((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) && (!(this.get(|o| o._isakiller)))) {
                             if ((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) {
                                 if Organism::useEnergy(this, utils::SILVER_ENERGY_CONSUMPTION()) {
                                     Organism::infectedBy1_1(&org, this.clone());
@@ -18451,7 +19115,7 @@ impl Organism {
                             org.setf(|o| &mut o._photosynthesis, (org.get(|o| o._photosynthesis) - (org.get(|__o| __o._mphoto.at(oseg)) * utils::__scale.with(|__o| __o.at((org.get(|o| o._growthRatio) - 1))))));
                             org.get(|__o| __o._mphoto.put(oseg, -0.5f64));
                         }
-                        if ((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) {
+                        if (((((!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() })))) && ((org.get(|o| o._nTotalInfected) < this.get(|o| o._nTotalInfected)))) && (!(this.get(|o| o._isenhanced)))) && (!(this.get(|o| o._isakiller)))) {
                             if (((!(this.get(|o| o._isaplant))) && (!(this.get(|o| o._isaconsumer)))) && (!(this.get(|o| o._isafungus)))) {
                                 if Organism::useEnergy(this, utils::SILVER_ENERGY_CONSUMPTION()) {
                                     Organism::infectedBy1_1(&org, this.clone());
@@ -19165,17 +19829,17 @@ impl Organism {
             if (this.get(|o| o._nitrogenStored) < this.get(|o| o._nitrogenMax)) {
                 if ((((Color::equals((this.get(|__o| __o._segColor.at(seg))), utils::ColorSPIKEPOINT)) && (!(this.get(|o| o._isenhanced))))) || (Color::equals((this.get(|__o| __o._segColor.at(seg))), utils::ColorLILAC))) {
                 } else {
-                    this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5f64 * org.get(|o| o._nitrogenStored))));
-                    org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5f64 * org.get(|o| o._nitrogenStored))));
+                    this.setf(|o| &mut o._nitrogenStored, (this.get(|o| o._nitrogenStored) + (0.5625f64 * org.get(|o| o._nitrogenStored))));
+                    org.setf(|o| &mut o._nitrogenStored, (org.get(|o| o._nitrogenStored) - (0.5625f64 * org.get(|o| o._nitrogenStored))));
                     if (this.get(|o| o._nitrogenStored) > this.get(|o| o._nitrogenMax)) {
                         if (i32::wrapping_rem(org.get(|o| o._nitrogenType), 2) == 0) {
-                            if (org.get(|o| o._nitrogenType) == 4) {
-                                Organism::useAmmonia(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                            if (org.get(|o| o._nitrogenType) == 6) {
+                                Organism::useAmmonia(this, (0.25f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                             }
                             Organism::useNitrogen(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                         } else {
                             if (org.get(|o| o._nitrogenType) == 1) {
-                                Organism::useNitrogen(this, (0.875f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
+                                Organism::useNitrogen(this, (0.9f64 * ((this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)))));
                             }
                             Organism::useAmmonia(this, (this.get(|o| o._nitrogenStored) - this.get(|o| o._nitrogenMax)));
                         }
@@ -19186,7 +19850,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:21750 void touchEffects2(Organism, int, int)
+    /// Java: Organism.java:22476 void touchEffects2(Organism, int, int)
     pub fn touchEffects2(this: &JRef<Self>, mut org: JRef<Organism>, mut seg: i32, mut oseg: i32) {
         's1: {
             let __s1 = organism::getTypeColor(this.get(|__o| __o._segColor.at(seg)));
@@ -19808,7 +20472,7 @@ impl Organism {
                                 }
                             }
                         } else {
-                            if ((this.get(|o| o._hasgoodvision)) && ((org.get(|o| o._indigo) == 0))) {
+                            if (((this.get(|o| o._hasgoodvision)) && ((org.get(|o| o._creamversion) != 2))) && ((org.get(|o| o._indigo) == 0))) {
                                 if (((!(this.get(|o| o._isaplant))) && (!(this.get(|o| o._isaconsumer)))) && (!(this.get(|o| o._isafungus)))) {
                                     if (!JRef::ptr_eq(&(org.get(|o| o._infectedGeneticCode.clone())), &*this.get(|o| unsafe { o._geneticCode.share() }))) {
                                         if Organism::useEnergy(this, utils::VIRUS_ENERGY_CONSUMPTION()) {
@@ -21976,7 +22640,7 @@ impl Organism {
                     if __k16 <= 0 {
                         if ((org.get(|o| o._isakiller)) || (org.get(|o| o._isblond))) {
                             if (((((org.get(|o| o._fallowversion) != this.get(|o| o._fallowversion))) || (org.get(|o| o._isinfectious))) || (((!(this.get(|o| o._isaconsumer))) && (!(this.get(|o| o._isafungus)))))) || (this.get(|o| o._isenhanced))) {
-                                if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && ((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))))))) {
+                                if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && (((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))) || (org.get(|o| o._issilver))))))) {
                                     if (org.get(|o| o._lavender) > 0) {
                                         if (this.get(|o| o._blackversion) == (-1i32)) {
                                             Organism::weaklavendershield(&org);
@@ -22072,7 +22736,7 @@ impl Organism {
                     }
                     if __k16 <= 1 {
                         if (((((org.get(|o| o._fallowversion) != this.get(|o| o._fallowversion))) || (org.get(|o| o._isinfectious))) || (((!(this.get(|o| o._isaconsumer))) && (!(this.get(|o| o._isafungus)))))) || (this.get(|o| o._isenhanced))) {
-                            if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && ((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))))))) {
+                            if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && (((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))) || (org.get(|o| o._issilver))))))) {
                                 if ((org.get(|o| o._dodge)) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                                     Organism::setColor(&org, utils::ColorTEAL);
                                     Organism::setColor(this, utils::ColorFALLOW);
@@ -22320,7 +22984,7 @@ impl Organism {
                             break 's16;
                         } else {
                             if (((((org.get(|o| o._fallowversion) != this.get(|o| o._fallowversion))) || (org.get(|o| o._isinfectious))) || (((!(this.get(|o| o._isaconsumer))) && (!(this.get(|o| o._isafungus)))))) || (this.get(|o| o._isenhanced))) {
-                                if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && ((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))))))) {
+                                if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && (((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))) || (org.get(|o| o._issilver))))))) {
                                     if ((org.get(|o| o._dodge)) && (Organism::useEnergy(&org, utils::DODGE_ENERGY_CONSUMPTION()))) {
                                         Organism::setColor(&org, utils::ColorTEAL);
                                         Organism::setColor(this, utils::ColorFALLOW);
@@ -22426,7 +23090,7 @@ impl Organism {
                     }
                     if __k16 <= 4 {
                         if (((((org.get(|o| o._fallowversion) != this.get(|o| o._fallowversion))) || (org.get(|o| o._isinfectious))) || (((!(this.get(|o| o._isaconsumer))) && (!(this.get(|o| o._isafungus)))))) || (this.get(|o| o._isenhanced))) {
-                            if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && ((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))))))) {
+                            if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && (((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))) || (org.get(|o| o._issilver))))))) {
                                 if Organism::useEnergy(&org, utils::BLUE_ENERGY_CONSUMPTION()) {
                                     Organism::setColor(this, utils::ColorFALLOW);
                                     Organism::setColor(&org, Color::BLUE);
@@ -22620,7 +23284,7 @@ impl Organism {
                         break 's16;
                     }
                     if __k16 <= 6 {
-                        if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && ((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))))))) {
+                        if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && (((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))) || (org.get(|o| o._issilver))))))) {
                             if org.get(|o| o._isenhanced) {
                                 Organism::useEnergy(this, utils::between3_1((1f64 / utils::LAVENDER_ENERGY_CONSUMPTION()), 0f64, this.get(|o| o._energy)));
                                 if (org.get(|o| o._lavender) < utils::LAVENDER_SHIELD()) {
@@ -22803,7 +23467,7 @@ impl Organism {
                             }
                         } else {
                             if (((((org.get(|o| o._fallowversion) != this.get(|o| o._fallowversion))) || (org.get(|o| o._isinfectious))) || (((!(this.get(|o| o._isaconsumer))) && (!(this.get(|o| o._isafungus)))))) || (this.get(|o| o._isenhanced))) {
-                                if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && ((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))))))) {
+                                if (((org.get(|o| o._isaplant)) || (org.get(|o| o._isaconsumer))) || (((org.get(|o| o._isafungus)) && (((((((this.get(|o| o._fallowversion) == 2)) && ((org.get(|o| o._antiviral) == 0)))) || (!(this.get(|o| o._isaplant)))) || (org.get(|o| o._issilver))))))) {
                                     if (org.get(|o| o._lavender) > 0) {
                                         if (this.get(|o| o._blackversion) == (-1i32)) {
                                             Organism::weaklavendershield(&org);
@@ -24884,7 +25548,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:27669 void rubbingFramesEffects()
+    /// Java: Organism.java:28395 void rubbingFramesEffects()
     pub fn rubbingFramesEffects(this: &JRef<Self>) {
         this.setf(|o| &mut o.dx, (this.get(|o| o.dx) * utils::RUBBING()));
         if ((this.get(|o| o.dx)).abs() < utils::tol) {
@@ -24900,7 +25564,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:27680 void segmentsFrameEffects()
+    /// Java: Organism.java:28406 void segmentsFrameEffects()
     pub fn segmentsFrameEffects(this: &JRef<Self>) {
         let mut i: i32 = 0;
         {
@@ -24924,7 +25588,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:27703 void blockAutotrophyEffects()
+    /// Java: Organism.java:28429 void blockAutotrophyEffects()
     pub fn blockAutotrophyEffects(this: &JRef<Self>) {
         if (this.get(|o| o._methanotrophy) > 0f64) {
             if (((this.get(|o| o._age) & 7)) == 0) {
@@ -24986,7 +25650,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:27777 void jadeExtraEffects()
+    /// Java: Organism.java:28503 void jadeExtraEffects()
     pub fn jadeExtraEffects(this: &JRef<Self>) {
         let mut specialphoto: f64 = 0f64;
         let mut i: i32 = 0;
@@ -25287,7 +25951,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:28092 void segmentsHealingEffects()
+    /// Java: Organism.java:28818 void segmentsHealingEffects()
     pub fn segmentsHealingEffects(this: &JRef<Self>) {
         let mut i: i32 = 0;
         {
@@ -25398,7 +26062,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:28206 void segmentsExtraEffects()
+    /// Java: Organism.java:28932 void segmentsExtraEffects()
     pub fn segmentsExtraEffects(this: &JRef<Self>) {
         let mut i: i32 = 0;
         {
@@ -25476,7 +26140,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:28283 void segmentsExtraPlantsEffects()
+    /// Java: Organism.java:29009 void segmentsExtraPlantsEffects()
     pub fn segmentsExtraPlantsEffects(this: &JRef<Self>) {
         let mut i: i32 = 0;
         {
@@ -25534,7 +26198,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:28341 void plantsUpdateEffects()
+    /// Java: Organism.java:29067 void plantsUpdateEffects()
     pub fn plantsUpdateEffects(this: &JRef<Self>) {
         let mut i: i32 = 0;
         let mut addmaintenance: f64 = this.get(|o| o._mass);
@@ -25831,7 +26495,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:28663 void plantsExtraUpdateEffects()
+    /// Java: Organism.java:29389 void plantsExtraUpdateEffects()
     pub fn plantsExtraUpdateEffects(this: &JRef<Self>) {
         let mut i: i32 = 0;
         let mut addmaintenance: f64 = this.get(|o| o._mass);
@@ -26388,7 +27052,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:29253 void c4UpdateEffects()
+    /// Java: Organism.java:29979 void c4UpdateEffects()
     pub fn c4UpdateEffects(this: &JRef<Self>) {
         let mut i: i32 = 0;
         let mut addmaintenance: f64 = this.get(|o| o._mass);
@@ -26486,7 +27150,7 @@ impl Organism {
                                     break 's3;
                                 } else if __s3 == organism::BLUE {
                                     if (((this.get(|o| o._isonlyivy) >= 2)) && ((this.get(|o| o._isonlyc4) <= 0))) {
-                                        addmaintenance = (addmaintenance - (0.48f64 * this.get(|__o| __o._m.at(i))));
+                                        addmaintenance = (addmaintenance - (0.5f64 * this.get(|__o| __o._m.at(i))));
                                     }
                                     break 's3;
                                 } else if __s3 == organism::GOLD {
@@ -26592,7 +27256,7 @@ impl Organism {
                                             break 's5;
                                         } else if __s5 == organism::DARKOLIVE {
                                             if (((this.get(|o| o._isonlyivy) >= 2)) && ((this.get(|o| o._isonlyc4) <= 0))) {
-                                                addmaintenance = (addmaintenance - (0.48f64 * this.get(|__o| __o._m.at(i))));
+                                                addmaintenance = (addmaintenance - (0.5f64 * this.get(|__o| __o._m.at(i))));
                                             }
                                             if (Random::nextInt_bound(&(*utils::__random.get_ref()), 100) < 8) {
                                                 this.get(|__o| __o._segColor.put(i, utils::ColorOLIVE));
@@ -26611,7 +27275,7 @@ impl Organism {
                                             break 's5;
                                         } else if __s5 == organism::DEEPSKY {
                                             if (((this.get(|o| o._isonlyivy) >= 2)) && ((this.get(|o| o._isonlyc4) <= 0))) {
-                                                addmaintenance = (addmaintenance - (0.48f64 * this.get(|__o| __o._m.at(i))));
+                                                addmaintenance = (addmaintenance - (0.5f64 * this.get(|__o| __o._m.at(i))));
                                             }
                                             if (Random::nextInt_bound(&(*utils::__random.get_ref()), 100) < 8) {
                                                 this.get(|__o| __o._segColor.put(i, utils::ColorSKY));
@@ -26629,22 +27293,22 @@ impl Organism {
                                             break 's6;
                                         } else if __s6 == organism::VIOLET {
                                             if (((this.get(|o| o._isonlyivy) >= 2)) && ((this.get(|o| o._isonlyc4) <= 0))) {
-                                                addmaintenance = (addmaintenance - (0.48f64 * this.get(|__o| __o._m.at(i))));
+                                                addmaintenance = (addmaintenance - (0.5f64 * this.get(|__o| __o._m.at(i))));
                                             }
                                             break 's6;
                                         } else if __s6 == organism::OCHRE {
                                             if (((this.get(|o| o._isonlyivy) >= 2)) && ((this.get(|o| o._isonlyc4) <= 0))) {
-                                                addmaintenance = (addmaintenance - (0.48f64 * this.get(|__o| __o._m.at(i))));
+                                                addmaintenance = (addmaintenance - (0.5f64 * this.get(|__o| __o._m.at(i))));
                                             }
                                             break 's6;
                                         } else if __s6 == organism::OLIVE {
                                             if (((this.get(|o| o._isonlyivy) >= 2)) && ((this.get(|o| o._isonlyc4) <= 0))) {
-                                                addmaintenance = (addmaintenance - (0.48f64 * this.get(|__o| __o._m.at(i))));
+                                                addmaintenance = (addmaintenance - (0.5f64 * this.get(|__o| __o._m.at(i))));
                                             }
                                             break 's6;
                                         } else if __s6 == organism::SKY {
                                             if (((this.get(|o| o._isonlyivy) >= 2)) && ((this.get(|o| o._isonlyc4) <= 0))) {
-                                                addmaintenance = (addmaintenance - (0.48f64 * this.get(|__o| __o._m.at(i))));
+                                                addmaintenance = (addmaintenance - (0.5f64 * this.get(|__o| __o._m.at(i))));
                                             }
                                             break 's6;
                                         } else if __s6 == organism::CORAL {
@@ -26724,7 +27388,7 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:29620 void segmentsUpdateEffects()
+    /// Java: Organism.java:30346 void segmentsUpdateEffects()
     pub fn segmentsUpdateEffects(this: &JRef<Self>) {
         let mut i: i32 = 0;
         let mut addmaintenance: f64 = this.get(|o| o._mass);
@@ -26950,7 +27614,7 @@ impl Organism {
         this.setf(|o| &mut o._maintenance, (addmaintenance / (utils::SEGMENT_COST_DIVISOR() as f64)));
     }
 
-    /// Java: Organism.java:29869 void darkfireRestoreEffects()
+    /// Java: Organism.java:30595 void darkfireRestoreEffects()
     pub fn darkfireRestoreEffects(this: &JRef<Self>) {
         let mut i: i32 = 0;
         this.setf(|o| &mut o._healing, 0);
@@ -27006,36 +27670,36 @@ impl Organism {
         }
     }
 
-    /// Java: Organism.java:30138 void setColor(Color)
+    /// Java: Organism.java:30864 void setColor(Color)
     pub fn setColor(this: &JRef<Self>, mut c: Color) {
         this.setf(|o| &mut o._color, c);
         this.setf(|o| &mut o._framesColor, 10);
     }
 
-    /// Java: Organism.java:30143 void setColortwoFrames(Color)
+    /// Java: Organism.java:30869 void setColortwoFrames(Color)
     pub fn setColortwoFrames(this: &JRef<Self>, mut c: Color) {
         this.setf(|o| &mut o._color, c);
         this.setf(|o| &mut o._framesColor, 2);
     }
 
-    /// Java: Organism.java:30148 void setColorforLeaf(Color)
+    /// Java: Organism.java:30874 void setColorforLeaf(Color)
     pub fn setColorforLeaf(this: &JRef<Self>, mut c: Color) {
         this.setf(|o| &mut o._color, c);
         this.setf(|o| &mut o._framesColor, (-10i32));
     }
 
-    /// Java: Organism.java:30153 void setColorfourFrames(Color)
+    /// Java: Organism.java:30879 void setColorfourFrames(Color)
     pub fn setColorfourFrames(this: &JRef<Self>, mut c: Color) {
         this.setf(|o| &mut o._color, c);
         this.setf(|o| &mut o._framesColor, 4);
     }
 
-    /// Java: Organism.java:30170 int hashCode()
+    /// Java: Organism.java:30896 int hashCode()
     pub fn hashCode(this: &JRef<Self>) -> i32 {
         return this.get(|o| o._ID);
     }
 
-    /// Java: Organism.java:30175 boolean equals(Object)
+    /// Java: Organism.java:30901 boolean equals(Object)
     pub fn equals(this: &JRef<Self>, mut obj: JRef<Organism>) -> bool {
         if !obj.is_null() {
             return (this.get(|o| o._ID) == ((obj.clone())).get(|o| o._ID));
@@ -28034,7 +28698,7 @@ impl JLoad for JRef<Organism> {
 
 // ---- statics
 
-/// Java: Organism.java:29992 int getTypeColor(Color)
+/// Java: Organism.java:30718 int getTypeColor(Color)
 pub fn getTypeColor(mut c: Color) -> i32 {
     if Color::equals((c), Color::GREEN) {
         return organism::GREEN;
@@ -28245,143 +28909,143 @@ pub fn getTypeColor(mut c: Color) -> i32 {
     }
     return organism::NOCOLOR;
 }
-/// Java: Organism.java:29931
+/// Java: Organism.java:30657
 pub const JADE: i32 = 8;
-/// Java: Organism.java:29976
+/// Java: Organism.java:30702
 pub const DARKJADE: i32 = 53;
-/// Java: Organism.java:29925
+/// Java: Organism.java:30651
 pub const IVY: i32 = 2;
-/// Java: Organism.java:29926
+/// Java: Organism.java:30652
 pub const SPRING: i32 = 3;
-/// Java: Organism.java:29977
+/// Java: Organism.java:30703
 pub const DARKGREEN: i32 = 54;
-/// Java: Organism.java:29963
+/// Java: Organism.java:30689
 pub const DRIFT: i32 = 40;
-/// Java: Organism.java:29964
+/// Java: Organism.java:30690
 pub const SPIN: i32 = 41;
-/// Java: Organism.java:29962
+/// Java: Organism.java:30688
 pub const TEAL: i32 = 39;
-/// Java: Organism.java:29961
+/// Java: Organism.java:30687
 pub const CYAN: i32 = 38;
-/// Java: Organism.java:29936
+/// Java: Organism.java:30662
 pub const RED: i32 = 13;
-/// Java: Organism.java:29937
+/// Java: Organism.java:30663
 pub const FIRE: i32 = 14;
-/// Java: Organism.java:29938
+/// Java: Organism.java:30664
 pub const ORANGE: i32 = 15;
-/// Java: Organism.java:29942
+/// Java: Organism.java:30668
 pub const CREAM: i32 = 19;
-/// Java: Organism.java:29943
+/// Java: Organism.java:30669
 pub const SILVER: i32 = 20;
-/// Java: Organism.java:29982
+/// Java: Organism.java:30708
 pub const SPIKEPOINT: i32 = 59;
-/// Java: Organism.java:29945
+/// Java: Organism.java:30671
 pub const LILAC: i32 = 22;
-/// Java: Organism.java:29946
+/// Java: Organism.java:30672
 pub const GRAY: i32 = 23;
-/// Java: Organism.java:29944
+/// Java: Organism.java:30670
 pub const SPIKE: i32 = 21;
-/// Java: Organism.java:29939
+/// Java: Organism.java:30665
 pub const MAROON: i32 = 16;
-/// Java: Organism.java:29940
+/// Java: Organism.java:30666
 pub const CRIMSON: i32 = 17;
-/// Java: Organism.java:29941
+/// Java: Organism.java:30667
 pub const PINK: i32 = 18;
-/// Java: Organism.java:29954
+/// Java: Organism.java:30680
 pub const WHITE: i32 = 31;
-/// Java: Organism.java:29955
+/// Java: Organism.java:30681
 pub const PLAGUE: i32 = 32;
-/// Java: Organism.java:29983
+/// Java: Organism.java:30709
 pub const FRUIT: i32 = 60;
-/// Java: Organism.java:29956
+/// Java: Organism.java:30682
 pub const CORAL: i32 = 33;
-/// Java: Organism.java:29947
+/// Java: Organism.java:30673
 pub const VIOLET: i32 = 24;
-/// Java: Organism.java:29951
+/// Java: Organism.java:30677
 pub const OCHRE: i32 = 28;
-/// Java: Organism.java:29948
+/// Java: Organism.java:30674
 pub const OLIVE: i32 = 25;
-/// Java: Organism.java:29952
+/// Java: Organism.java:30678
 pub const FALLOW: i32 = 29;
-/// Java: Organism.java:29981
+/// Java: Organism.java:30707
 pub const DARKOLIVE: i32 = 58;
-/// Java: Organism.java:29979
+/// Java: Organism.java:30705
 pub const DARKLILAC: i32 = 56;
-/// Java: Organism.java:29950
+/// Java: Organism.java:30676
 pub const BLUE: i32 = 27;
-/// Java: Organism.java:29972
+/// Java: Organism.java:30698
 pub const DARK: i32 = 49;
-/// Java: Organism.java:29970
+/// Java: Organism.java:30696
 pub const DARKGRAY: i32 = 47;
-/// Java: Organism.java:29953
+/// Java: Organism.java:30679
 pub const SPORE: i32 = 30;
-/// Java: Organism.java:29968
+/// Java: Organism.java:30694
 pub const BLOND: i32 = 45;
-/// Java: Organism.java:29969
+/// Java: Organism.java:30695
 pub const FLOWER: i32 = 46;
-/// Java: Organism.java:29971
+/// Java: Organism.java:30697
 pub const GOLD: i32 = 48;
-/// Java: Organism.java:29966
+/// Java: Organism.java:30692
 pub const AUBURN: i32 = 43;
-/// Java: Organism.java:29965
+/// Java: Organism.java:30691
 pub const YELLOW: i32 = 42;
-/// Java: Organism.java:29967
+/// Java: Organism.java:30693
 pub const INDIGO: i32 = 44;
-/// Java: Organism.java:29958
+/// Java: Organism.java:30684
 pub const LAVENDER: i32 = 35;
-/// Java: Organism.java:29957
+/// Java: Organism.java:30683
 pub const MINT: i32 = 34;
-/// Java: Organism.java:29959
+/// Java: Organism.java:30685
 pub const MAGENTA: i32 = 36;
-/// Java: Organism.java:29960
+/// Java: Organism.java:30686
 pub const ROSE: i32 = 37;
-/// Java: Organism.java:29949
+/// Java: Organism.java:30675
 pub const SKY: i32 = 26;
-/// Java: Organism.java:29980
+/// Java: Organism.java:30706
 pub const DEEPSKY: i32 = 57;
-/// Java: Organism.java:29984
+/// Java: Organism.java:30710
 pub const VISION: i32 = 61;
-/// Java: Organism.java:29987
+/// Java: Organism.java:30713
 pub const LIGHTBROWN: i32 = 64;
-/// Java: Organism.java:29988
+/// Java: Organism.java:30714
 pub const GREENBROWN: i32 = 65;
-/// Java: Organism.java:29978
+/// Java: Organism.java:30704
 pub const DARKFIRE: i32 = 55;
-/// Java: Organism.java:29986
+/// Java: Organism.java:30712
 pub const LIGHT_BLUE: i32 = 63;
-/// Java: Organism.java:29989
+/// Java: Organism.java:30715
 pub const BROKEN: i32 = 66;
-/// Java: Organism.java:29985
+/// Java: Organism.java:30711
 pub const ICE: i32 = 62;
-/// Java: Organism.java:29990
+/// Java: Organism.java:30716
 pub const DEADBARK: i32 = 67;
-/// Java: Organism.java:29923
+/// Java: Organism.java:30649
 pub const GREEN: i32 = 0;
-/// Java: Organism.java:29932
+/// Java: Organism.java:30658
 pub const GRASS: i32 = 9;
-/// Java: Organism.java:29933
+/// Java: Organism.java:30659
 pub const BARK: i32 = 10;
-/// Java: Organism.java:29975
+/// Java: Organism.java:30701
 pub const OLDBARK: i32 = 52;
-/// Java: Organism.java:29927
+/// Java: Organism.java:30653
 pub const SUMMER: i32 = 4;
-/// Java: Organism.java:29974
+/// Java: Organism.java:30700
 pub const WINTER: i32 = 51;
-/// Java: Organism.java:29929
+/// Java: Organism.java:30655
 pub const LEAF: i32 = 6;
-/// Java: Organism.java:29924
+/// Java: Organism.java:30650
 pub const FOREST: i32 = 1;
-/// Java: Organism.java:29928
+/// Java: Organism.java:30654
 pub const LIME: i32 = 5;
-/// Java: Organism.java:29930
+/// Java: Organism.java:30656
 pub const C4: i32 = 7;
-/// Java: Organism.java:29934
+/// Java: Organism.java:30660
 pub const PURPLE: i32 = 11;
-/// Java: Organism.java:29935
+/// Java: Organism.java:30661
 pub const PLANKTON: i32 = 12;
-/// Java: Organism.java:29973
+/// Java: Organism.java:30699
 pub const EYE: i32 = 50;
-/// Java: Organism.java:29991
+/// Java: Organism.java:30717
 pub const BROWN: i32 = 68;
-/// Java: Organism.java:29922
+/// Java: Organism.java:30648
 pub const NOCOLOR: i32 = (-1i32);
