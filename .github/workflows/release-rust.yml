@@ -1,6 +1,6 @@
 name: Release (Rust)
 
-# Draft release of the Rust translation's GUI (rust/gui) for Linux, macOS and
+# Draft release of the Rust port's viewer (rust-fast) for Linux, macOS and
 # Windows, with the Java jars alongside so testers can compare the two.
 
 on:
@@ -14,9 +14,9 @@ jobs:
       matrix:
         include:
           # 22.04 rather than ubuntu-latest: the binary then needs only glibc 2.35.
-          - { os: ubuntu-22.04,   name: linux-x86_64,   exe: biogenesis-rust }
-          - { os: macos-latest,   name: macos-arm64,    exe: biogenesis-rust }
-          - { os: windows-latest, name: windows-x86_64, exe: biogenesis-rust.exe }
+          - { os: ubuntu-22.04,   name: linux-x86_64,   built: biogenesis, exe: biogenesis-rust }
+          - { os: macos-latest,   name: macos-arm64,    built: biogenesis, exe: biogenesis-rust }
+          - { os: windows-latest, name: windows-x86_64, built: biogenesis.exe, exe: biogenesis-rust.exe }
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -24,17 +24,16 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: rust/gui
+          workspaces: rust-fast
 
-      # Math.sin etc. from the platform rather than StrictMath, which is slower
-      # (as the jars, built without STRICT_MATH).
-      - run: cargo build --release --manifest-path rust/gui/Cargo.toml --features platform-math
+      - run: cargo build --release --locked --manifest-path rust-fast/Cargo.toml -p biogenesis-app
 
       - name: Package
         shell: bash
         run: |
           mkdir dist
-          cp rust/gui/target/release/${{ matrix.exe }} LICENSE dist/
+          cp rust-fast/target/release/${{ matrix.built }} dist/${{ matrix.exe }}
+          cp LICENSE dist/
           tar czf biogenesis-rust-${{ matrix.name }}.tar.gz -C dist .
 
       - uses: actions/upload-artifact@v4
