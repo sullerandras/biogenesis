@@ -57,7 +57,7 @@ public class CladeParser {
     int mirror = o.get("_mirror").getAsInt();
 
     GeneticCode x = new GeneticCode(genes, symmetry, hox, mirror, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, false, false, false, false,
-        false, false, false, false, false, false, false, false, false, false, false, false);
+        false, false, false, false, false, false, false, false, false, false, false, false, false);
 
     synchronized (geneticCodeCache) {
       geneticCodeCache.put(str, new SoftReference<GeneticCode>(x));
