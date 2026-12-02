@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+
+  # Dependabot reads this file from the default branch (andras-patches), but
+  # release-rust.yml only exists on rust-translation.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "rust-translation"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

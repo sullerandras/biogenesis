@@ -4,53 +4,80 @@ on:
   push:
     branches:
       - andras-patches
+    # Workflow-only changes (e.g. Dependabot's) do not need a new release.
+    paths-ignore:
+      - '.github/**'
+
+# Default-deny: each job must declare the permissions it needs.
+permissions: {}
 
 jobs:
-  build-and-create-release:
-    permissions:
-      contents: write # allows the action to create a release
+  build-java:
     runs-on: ubuntu-latest
-    env:
-      IMAGE_TAG: ${{ github.sha }}
-      REPOSITORY: ${{ github.repository }}
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.version.outputs.version }}
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-java@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
           java-version: '8'
 
-      - name: Get current date and time
-        id: date
+      - name: Choose version
+        id: version
         run: |
-          echo "date=$(date +'%Y-%m-%d--%H-%M')" >> "$GITHUB_ENV"
+          version="v$(date +'%Y-%m-%d--%H-%M')"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Set version
         run: |
-          echo "package biogenesis;" > src/biogenesis/Version.java
-          echo "public interface Version {" >> src/biogenesis/Version.java
-          echo "	public static final String VERSION = \"v${{ env.date }}\";" >> src/biogenesis/Version.java
-          echo "}" >> src/biogenesis/Version.java
+          {
+            echo "package biogenesis;"
+            echo "public interface Version {"
+            echo "	public static final String VERSION = \"$VERSION\";"
+            echo "}"
+          } > src/biogenesis/Version.java
 
       - run: make build build-analyzer
 
-      - name: Create tag
-        run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git tag "v${{ env.date }}"
-          git tag
-          git push origin "v${{ env.date }}"
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          draft: false
-          prerelease: true
-          name: "v${{ env.date }}"
-          tag_name: "v${{ env.date }}"
-          files: |
+          name: java
+          path: |
             LICENSE
             biogenesis.jar
             biogenesis-analyzer.jar
+          if-no-files-found: error
+          retention-days: 1
+
+  # Only this job gets write access. It checks out and builds nothing, and runs
+  # no third-party code besides download-artifact.
+  release:
+    needs: build-java
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: java
+
+      # Publishing the release also creates the tag.
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build-java.outputs.version }}
+        run: |
+          gh release create "$VERSION" \
+            --title "$VERSION" \
+            --target "$GITHUB_SHA" \
+            --notes "" \
+            --prerelease \
+            LICENSE biogenesis.jar biogenesis-analyzer.jar
