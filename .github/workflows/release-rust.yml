@@ -26,6 +26,13 @@ jobs:
         with:
           workspaces: rust-fast
 
+      # The file dialogs (rfd -> ashpd -> wayland-sys) link to libwayland-client.
+      - name: Install Wayland headers
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwayland-dev pkg-config
+
       - run: cargo build --release --locked --manifest-path rust-fast/Cargo.toml -p biogenesis-app
 
       - name: Package
