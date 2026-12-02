@@ -3,9 +3,13 @@
   private int[][] slotLists;
   private int[] slotCounts;
 
-  /** World.time() calls this right after creating the buckets, before any insert. */
+  /** World.time() calls this every frame, after creating or clearing the buckets, before any insert. */
   public void setMirror(CollisionMirror mirror) {
     this.mirror = mirror;
+    if (slotCounts != null) {
+      java.util.Arrays.fill(slotCounts, 0); // keep the lists, like OrganismBuckets.clear()
+      return;
+    }
     final int nb = (maxHeight + 1) * (maxWidth + 1);
     slotLists = new int[nb][];
     slotCounts = new int[nb];

@@ -60,8 +60,8 @@ it is there.
    statement). That is how the loop in `calculateBounds()` gets one sync
    after the loop instead of one per segment.
 3. Replaces the body of `World.checkHit()`, attaches the mirror in
-   `World.time()` right after the buckets are created, and hooks
-   `OrganismBuckets.insert()`.
+   `World.time()` right before the loop that fills the (new or cleared)
+   buckets, and hooks `OrganismBuckets.insert()`.
 
 ## Checks (the build stops with a message)
 

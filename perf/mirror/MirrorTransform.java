@@ -862,49 +862,70 @@ public class MirrorTransform {
 			repl.append('}');
 			replace(path, start, end, repl.toString());
 		}
-		// organismBuckets = new OrganismBuckets(...) in time(): attach the mirror right after
-		// (after the if around it, when time() creates the buckets once and clears them
-		// on the other frames: the mirror is attached every frame). Elsewhere, only
-		// organismBuckets = null (genesis() drops the old world's buckets).
+		// time() fills the buckets (new ones or cleared ones) in one loop: attach the mirror, which
+		// also empties its slot lists, right before that loop
 		MethodDeclaration time = method(path, "World", "time", 0);
-		int found = 0;
-		for (AssignExpr a : units.get(path).findAll(AssignExpr.class)) {
-			if (a.getTarget().toString().equals("organismBuckets")) {
-				if (a.getValue() instanceof NullLiteralExpr && a.getParentNode().get() instanceof ExpressionStmt) {
+		Statement fill = null;
+		int fills = 0;
+		for (MethodCallExpr c : units.get(path).findAll(MethodCallExpr.class)) {
+			if (!c.getScope().map(s -> s.toString().equals("organismBuckets")).orElse(false)) {
+				continue;
+			}
+			if (c.getNameAsString().equals("insert")) {
+				Node stmt = c.getParentNode().get();
+				Node loop = stmt.getParentNode().get();
+				if (loop instanceof BlockStmt) {
+					loop = loop.getParentNode().get();
+				}
+				if (time == null || !isAncestor(time, c) || !(stmt instanceof ExpressionStmt)
+						|| !(loop instanceof ForEachStmt) || !(loop.getParentNode().get() instanceof BlockStmt)) {
+					fail(path, c, "organismBuckets.insert() outside a simple for-each loop in World.time()");
 					continue;
 				}
-				if (time == null || !isAncestor(time, a) || !(a.getParentNode().get() instanceof ExpressionStmt)
-						|| !(a.getValue() instanceof ObjectCreationExpr)) {
-					fail(path, a, "unexpected assignment of organismBuckets (only time() may create the buckets)");
-					continue;
-				}
-				found++;
-				Node after = a.getParentNode().get();
-				while (true) {
-					Node p = after.getParentNode().get();
-					if (p instanceof IfStmt) {
-						after = p;
-					} else if (p instanceof BlockStmt && p.getParentNode().get() instanceof IfStmt) {
-						after = p.getParentNode().get();
-					} else {
-						break;
-					}
-				}
-				addEdit(path, endOffset(path, (Statement) after), 0,
-						" collisionMirror = CollisionMirror.prepare(collisionMirror, _organisms.size());"
-								+ " organismBuckets.setMirror(collisionMirror);");
+				fills++;
+				fill = (Statement) loop;
 			}
 		}
-		if (found != 1) {
-			fail(path, time, "expected exactly one 'organismBuckets = new OrganismBuckets(...)' in World.time(), found " + found);
+		if (fills != 1) {
+			fail(path, time, "expected exactly one organismBuckets.insert() loop in World.time(), found " + fills);
+			return;
+		}
+		// Anything that replaces or clears the buckets must come before the attach point, in the
+		// same block, or the slot lists would not match the buckets. (null = created by the next time())
+		int created = 0;
+		for (AssignExpr a : units.get(path).findAll(AssignExpr.class)) {
+			String target = a.getTarget().toString();
+			if (!target.equals("organismBuckets") && !target.equals("this.organismBuckets")) {
+				continue;
+			}
+			if (a.getValue() instanceof NullLiteralExpr && !isAncestor(time, a)) {
+				continue;
+			}
+			if (!(a.getValue() instanceof ObjectCreationExpr) || !resetsBefore(path, fill, a)) {
+				fail(path, a, "unexpected assignment of organismBuckets (only time() may create the buckets,"
+						+ " before the loop that fills them)");
+				continue;
+			}
+			created++;
+		}
+		if (created != 1) {
+			fail(path, time, "expected exactly one 'organismBuckets = new OrganismBuckets(...)' in World.time(), found " + created);
 		}
 		for (MethodCallExpr c : units.get(path).findAll(MethodCallExpr.class)) {
-			if (c.getNameAsString().equals("insert") && c.getScope().map(s -> s.toString().equals("organismBuckets")).orElse(false)
-					&& (time == null || !isAncestor(time, c))) {
-				fail(path, c, "organismBuckets.insert() outside World.time()");
+			if (c.getNameAsString().equals("clear") && c.getScope().map(s -> s.toString().equals("organismBuckets")).orElse(false)
+					&& !resetsBefore(path, fill, c)) {
+				fail(path, c, "organismBuckets.clear() must come before the loop in World.time() that fills the buckets");
 			}
 		}
+		addEdit(path, startOffset(path, fill), 0,
+				"collisionMirror = CollisionMirror.prepare(collisionMirror, _organisms.size());"
+						+ " organismBuckets.setMirror(collisionMirror); ");
 		appendMembers(path, "World", "World.members");
+	}
+
+	/** n is in the block that contains fill, before fill. */
+	static boolean resetsBefore(Path path, Statement fill, Node n) {
+		return isAncestor(fill.getParentNode().get(), n) && startOffset(path, n) < startOffset(path, fill);
 	}
 
 	static void transformBuckets(Path path) {
