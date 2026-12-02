@@ -1,0 +1,15 @@
+[package]
+name = "biogenesis-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "biogenesis-bench"
+path = "src/main.rs"
+
+[dependencies]
+biogenesis-core = { path = "../biogenesis-core" }
+
+[features]
+prof = ["biogenesis-core/prof"]

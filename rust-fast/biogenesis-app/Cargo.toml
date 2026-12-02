@@ -1,0 +1,17 @@
+[package]
+name = "biogenesis-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Biogenesis viewer: the simulation on its own thread, drawn on the GPU"
+
+[[bin]]
+name = "biogenesis"
+path = "src/main.rs"
+
+[dependencies]
+biogenesis-core = { path = "../biogenesis-core" }
+macroquad = { version = "0.4", default-features = false }
+rayon = "1.10"
+egui-macroquad = { version = "0.17", default-features = false }
+rfd = { version = "0.15", default-features = false, features = ["xdg-portal", "async-std"] }

@@ -1,0 +1,16 @@
+[package]
+name = "biogenesis-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Biogenesis (Color Mod) simulation core: Java-exact port with a deterministic parallel executor"
+
+[dependencies]
+rayon = "1.10"
+num_cpus = "1.16"
+flate2 = "1"
+
+[features]
+default = []
+# Counts and times the collision path (exact mode only; slows the simulation a little).
+prof = []
