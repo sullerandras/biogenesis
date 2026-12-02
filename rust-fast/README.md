@@ -1,6 +1,6 @@
 # Biogenesis (Color Mod) in Rust
 
-A port of the Java program in `../src/BiogenesisColor` (Biogenesis by Joan Queralt Molina,
+A port of the Java program in `../src` (Biogenesis by Joan Queralt Molina,
 Color Mod by MarcoDBAA, performance work by Richard David Williams and Andras Suller).
 License: GPL-2.0-or-later, like the original.
 
@@ -130,7 +130,7 @@ In parallel mode the two programs evolve different worlds from the same seed (di
 random streams), so late in a run they are not timing the same crowd. This port is level or
 ahead except while its world is most tightly clustered: inside a cluster nearly every task
 conflicts with its neighbours, and the longest chain of dependent tasks (about 1.5 ms)
-limits the frame. `tools/re/capture-status.ps1` reads the other program's status bar.
+limits the frame.
 
 ## What makes it fast
 

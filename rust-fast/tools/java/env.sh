@@ -1,6 +1,6 @@
 # Sourced by build.sh and run.sh: sets java_root, out, CP (class path for javac/java).
 root="$(cd "$here/../.." && pwd)"
-java_root="${BIOGENESIS_JAVA:-$root/../src/BiogenesisColor}"
+java_root="${BIOGENESIS_JAVA:-$root/..}"
 out="$root/target/java"
 case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*)

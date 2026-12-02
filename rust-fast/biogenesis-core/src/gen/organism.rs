@@ -8210,8 +8210,9 @@ impl Organism {
                     if Organism::isInsideWorld(this) {
                         if World::fastCheckHit((*this.0)._world.nn(), this).is_null() {
                             if GeneticCode::getDisperseChildren((*parent.p())._geneticCode.nn()) {
-                                (*this.0).dx = (Utils::side[(nPos) as usize][0] as f64);
-                                (*this.0).dy = (Utils::side[(nPos) as usize][1] as f64);
+                                let mut scale: f64 = ((rng().nextDouble_() * (0.5f64)) + (0.5f64));
+                                (*this.0).dx = ((Utils::side[(nPos) as usize][0] as f64) * scale);
+                                (*this.0).dy = ((Utils::side[(nPos) as usize][1] as f64) * scale);
                             } else {
                                 (*this.0).dx = (*parent.p()).dx;
                                 (*this.0).dy = (*parent.p()).dy;
