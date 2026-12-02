@@ -20,8 +20,15 @@ fn window_conf() -> Conf {
     }
 }
 
+/// A new seed every time (from the clock).
+pub fn random_seed() -> i64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(1, |d| (d.as_nanos() & 0xFFFF_FFFF_FFFF) as i64)
+}
+
 fn parse_args() -> Settings {
-    let mut s = Settings { threads: 0, ..Default::default() };
+    let mut s = Settings { threads: 0, seed: random_seed(), ..Default::default() };
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         let mut val = || args.next().and_then(|v| v.parse::<i64>().ok());

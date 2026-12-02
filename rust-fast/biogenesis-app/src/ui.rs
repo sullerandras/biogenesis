@@ -662,9 +662,7 @@ impl App {
         if create {
             let mut s = self.new_world.clone();
             if self.new_random_seed {
-                s.seed = std::time::SystemTime::now()
-                    .duration_since(std::time::UNIX_EPOCH)
-                    .map_or(1, |d| (d.as_nanos() & 0xFFFF_FFFF_FFFF) as i64);
+                s.seed = crate::random_seed();
                 self.new_world.seed = s.seed;
             }
             s.threads = self.stats.threads.max(1);
