@@ -6,7 +6,7 @@ package biogenesis;
  * World.atmosphereChanges).
  */
 public class AtmosphereChanges {
-	/** The world the changes are for (set by the first change). */
+	/** The world the changes are for (set by the first change after a flush). */
 	World world;
 	double O2;
 	double CO2;

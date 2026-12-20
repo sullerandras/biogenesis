@@ -83,9 +83,9 @@ public class ParallelExecutor {
         workerThread.start();
         workerThreads.add(workerThread);
       }
-
-      ThreadStartIndexes.initialize(threadCount, lineCount);
     }
+    // Every frame: a new or loaded world can have another width (does nothing if neither count changed).
+    ThreadStartIndexes.initialize(threadCount, lineCount);
     LinesLocker.initialize(lineCount);
 
     // Split the buckets into vertical lines.
