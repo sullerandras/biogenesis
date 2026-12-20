@@ -37,7 +37,7 @@ impl World {
     fn __init(this: &JRef<Self>) {
     }
 
-    /// Java: World.java:895 World(VisibleWorldInterface)
+    /// Java: World.java:897 World(VisibleWorldInterface)
     pub fn new(mut visibleWorld: Stub) -> JRef<Self> {
         let this = &{ thread_local! { static RECYCLER: JRecycler<World, 4> = const { JRecycler::new() }; } RECYCLER.with(|r| r.new_object()) };
         Self::__init(this);
@@ -381,7 +381,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:740 void addAtmosphereChanges(AtmosphereChanges)
+    /// Java: World.java:742 void addAtmosphereChanges(AtmosphereChanges)
     pub fn addAtmosphereChanges(this: &JRef<Self>, mut c: JRef<AtmosphereChanges>) {
         if (c.get(|o| o.O2) != 0f64) {
             {
@@ -434,7 +434,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:786 void changeO2(double)
+    /// Java: World.java:788 void changeO2(double)
     pub fn changeO2(this: &JRef<Self>, mut q: f64) {
         let mut c: JRef<AtmosphereChanges> = world::__atmosphereChanges.get();
         if (!c.is_null()) {
@@ -450,7 +450,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:801 void changeCO2(double)
+    /// Java: World.java:803 void changeCO2(double)
     pub fn changeCO2(this: &JRef<Self>, mut q: f64) {
         let mut c: JRef<AtmosphereChanges> = world::__atmosphereChanges.get();
         if (!c.is_null()) {
@@ -466,7 +466,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:816 void changeCH4(double)
+    /// Java: World.java:818 void changeCH4(double)
     pub fn changeCH4(this: &JRef<Self>, mut q: f64) {
         let mut c: JRef<AtmosphereChanges> = world::__atmosphereChanges.get();
         if (!c.is_null()) {
@@ -482,7 +482,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:831 void changeCO1(double)
+    /// Java: World.java:833 void changeCO1(double)
     pub fn changeCO1(this: &JRef<Self>, mut q: f64) {
         let mut c: JRef<AtmosphereChanges> = world::__atmosphereChanges.get();
         if (!c.is_null()) {
@@ -498,7 +498,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:846 void changeDetritus(double)
+    /// Java: World.java:848 void changeDetritus(double)
     pub fn changeDetritus(this: &JRef<Self>, mut q: f64) {
         let mut c: JRef<AtmosphereChanges> = world::__atmosphereChanges.get();
         if (!c.is_null()) {
@@ -514,7 +514,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:861 void changeN2(double)
+    /// Java: World.java:863 void changeN2(double)
     pub fn changeN2(this: &JRef<Self>, mut q: f64) {
         let mut c: JRef<AtmosphereChanges> = world::__atmosphereChanges.get();
         if (!c.is_null()) {
@@ -530,7 +530,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:876 void changeNH3(double)
+    /// Java: World.java:878 void changeNH3(double)
     pub fn changeNH3(this: &JRef<Self>, mut q: f64) {
         let mut c: JRef<AtmosphereChanges> = world::__atmosphereChanges.get();
         if (!c.is_null()) {
@@ -546,7 +546,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:917 void init(VisibleWorldInterface)
+    /// Java: World.java:919 void init(VisibleWorldInterface)
     pub fn init(this: &JRef<Self>, mut visibleWorld: Stub) {
         ();
         this.setf(|o| &mut o._visibleWorld, visibleWorld);
@@ -555,7 +555,7 @@ impl World {
         { let _ = this.get(|o| o._visibleWorld); () };
     }
 
-    /// Java: World.java:928 void genesis()
+    /// Java: World.java:930 void genesis()
     pub fn genesis(this: &JRef<Self>) {
         this.setf(|o| &mut o.nFrames, 0);
         ();
@@ -590,7 +590,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:965 void disperseAll()
+    /// Java: World.java:967 void disperseAll()
     pub fn disperseAll(this: &JRef<Self>) {
         let __sync = crate::rt::parallel::lock_object(this.identity());
         let mut b: JRef<Organism> = JRef::null();
@@ -609,7 +609,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:980 void killAll()
+    /// Java: World.java:982 void killAll()
     pub fn killAll(this: &JRef<Self>) {
         let __sync = crate::rt::parallel::lock_object(this.identity());
         let mut org: JRef<Organism> = JRef::null();
@@ -627,12 +627,12 @@ impl World {
         }
     }
 
-    /// Java: World.java:997 void draw(Graphics, boolean)
+    /// Java: World.java:999 void draw(Graphics, boolean)
     pub fn draw(this: &JRef<Self>, mut g: &mut dyn crate::rt::Graphics, mut fullRedraw: bool) {
         crate::rt::throw("J2R: skipped biogenesis.World.draw(java.awt.Graphics,boolean)")
     }
 
-    /// Java: World.java:1057 void time()
+    /// Java: World.java:1059 void time()
     pub fn time(this: &JRef<Self>) {
         let __sync = crate::rt::parallel::lock_object(this.identity());
         if this.get(|o| o._corridorexists) {
@@ -719,19 +719,19 @@ impl World {
         }
     }
 
-    /// Java: World.java:1135 void addCorridors(InCorridor, OutCorridor)
+    /// Java: World.java:1137 void addCorridors(InCorridor, OutCorridor)
     pub fn addCorridors(this: &JRef<Self>, mut r#in: Stub, mut out: Stub) {
         (*this.get(|o| unsafe { o.inCorridors.share() })).add(r#in);
         (*this.get(|o| unsafe { o.outCorridors.share() })).add(out);
         this.setf(|o| &mut o._corridorexists, true);
     }
 
-    /// Java: World.java:1149 void removeCorridors(InCorridor, OutCorridor)
+    /// Java: World.java:1151 void removeCorridors(InCorridor, OutCorridor)
     pub fn removeCorridors(this: &JRef<Self>, mut r#in: Stub, mut out: Stub) {
         crate::rt::throw("J2R: skipped biogenesis.World.removeCorridors(biogenesis.InCorridor,biogenesis.OutCorridor)")
     }
 
-    /// Java: World.java:1168 OutCorridor checkHitCorridor(Organism)
+    /// Java: World.java:1170 OutCorridor checkHitCorridor(Organism)
     pub fn checkHitCorridor(this: &JRef<Self>, mut org: JRef<Organism>) -> Stub {
         let mut c: Stub = Stub::NULL;
         {
@@ -749,7 +749,7 @@ impl World {
         return Stub::NULL;
     }
 
-    /// Java: World.java:1188 Organism genesisCheckHit(Organism)
+    /// Java: World.java:1190 Organism genesisCheckHit(Organism)
     pub fn genesisCheckHit(this: &JRef<Self>, mut b1: JRef<Organism>) -> JRef<Organism> {
         let mut b: JRef<Organism> = JRef::null();
         {
@@ -769,7 +769,7 @@ impl World {
         return JRef::null();
     }
 
-    /// Java: World.java:1215 Organism fastCheckHit(Organism)
+    /// Java: World.java:1217 Organism fastCheckHit(Organism)
     pub fn fastCheckHit(this: &JRef<Self>, mut b1: JRef<Organism>) -> JRef<Organism> {
         return OrganismBuckets::findFirst(&(*this.get(|o| unsafe { o.organismBuckets.share() })), b1.clone(), &|mut org: JRef<Organism>| -> bool {
         if (!JRef::ptr_eq(&b1, &org)) {
@@ -781,7 +781,7 @@ impl World {
     });
     }
 
-    /// Java: World.java:1237 Organism transformCheckHit(Organism)
+    /// Java: World.java:1239 Organism transformCheckHit(Organism)
     pub fn transformCheckHit(this: &JRef<Self>, mut b1: JRef<Organism>) -> JRef<Organism> {
         return OrganismBuckets::findFirst(&(*this.get(|o| unsafe { o.organismBuckets.share() })), b1.clone(), &|mut org: JRef<Organism>| -> bool {
         if ((((!JRef::ptr_eq(&b1, &org))) && ((b1.get(|o| o._ID) != org.get(|o| o._parentID)))) && ((b1.get(|o| o._parentID) != org.get(|o| o._ID)))) {
@@ -793,7 +793,7 @@ impl World {
     });
     }
 
-    /// Java: World.java:1254 Organism checkHit(Organism)
+    /// Java: World.java:1256 Organism checkHit(Organism)
     pub fn checkHit(this: &JRef<Self>, mut org1: JRef<Organism>) -> JRef<Organism> {
         return OrganismBuckets::findFirst(&(*this.get(|o| unsafe { o.organismBuckets.share() })), org1.clone(), &|mut collidingOrganism: JRef<Organism>| -> bool {
         if (!JRef::ptr_eq(&collidingOrganism, &org1)) {
@@ -809,7 +809,7 @@ impl World {
     });
     }
 
-    /// Java: World.java:1280 void addOrganism(Organism, Organism)
+    /// Java: World.java:1282 void addOrganism(Organism, Organism)
     pub fn addOrganism(this: &JRef<Self>, mut child: JRef<Organism>, mut parent: JRef<Organism>) {
         (*this.get(|o| unsafe { o._organisms.alias() })).add(child.clone());
         if (JRef::ptr_eq(&parent, &({ let _ = this.get(|o| o._visibleWorld); <JRef<Organism>>::default() }))) {
@@ -822,7 +822,7 @@ impl World {
         World::increasePopulation(this);
     }
 
-    /// Java: World.java:1296 void organismHasDied(Organism, Organism)
+    /// Java: World.java:1298 void organismHasDied(Organism, Organism)
     pub fn organismHasDied(this: &JRef<Self>, mut dyingOrganism: JRef<Organism>, mut killingOrganism: JRef<Organism>) {
         WorldStatistics::eventOrganismDie(&(*this.get(|o| unsafe { o.worldStatistics.share() })), dyingOrganism.clone(), killingOrganism.clone());
         if (JRef::ptr_eq(&killingOrganism, &({ let _ = this.get(|o| o._visibleWorld); <JRef<Organism>>::default() }))) {
@@ -833,7 +833,7 @@ impl World {
         }
     }
 
-    /// Java: World.java:1309 void organismHasBeenInfected(Organism, Organism)
+    /// Java: World.java:1311 void organismHasBeenInfected(Organism, Organism)
     pub fn organismHasBeenInfected(this: &JRef<Self>, mut infectedOrganism: JRef<Organism>, mut infectingOrganism: JRef<Organism>) {
         WorldStatistics::eventOrganismInfects(&(*this.get(|o| unsafe { o.worldStatistics.share() })), infectedOrganism.clone(), infectingOrganism.clone());
         if (JRef::ptr_eq(&infectingOrganism, &({ let _ = this.get(|o| o._visibleWorld); <JRef<Organism>>::default() }))) {
@@ -994,6 +994,7 @@ pub fn flushAtmosphereChanges() {
     let mut c: JRef<AtmosphereChanges> = world::__atmosphereChanges.get();
     if ((!c.is_null()) && (!c.get(|o| o.world.is_null()))) {
         World::addAtmosphereChanges(&(c.get(|o| o.world.clone())), c.clone());
+        c.setf(|o| &mut o.world, JRef::null());
     }
 }
 /// Java: World.java:95
