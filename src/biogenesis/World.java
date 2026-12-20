@@ -734,6 +734,8 @@ public class World implements Serializable{
 		AtmosphereChanges c = atmosphereChanges.get();
 		if (c != null && c.world != null) {
 			c.world.addAtmosphereChanges(c);
+			// The worker threads outlive the world: the next change may be for another one (a loaded game).
+			c.world = null;
 		}
 	}
 
